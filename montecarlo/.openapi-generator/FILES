@@ -1,4 +1,5 @@
 api_account_analytics.go
+api_audit_log.go
 api_bi_containers.go
 api_collection_agents.go
 api_collection_data_stores.go
@@ -27,6 +28,14 @@ docs/AthenaCredentialsIn.md
 docs/AthenaCredentialsOut.md
 docs/AthenaCredentialsPatch.md
 docs/AthenaCredentialsValidateIn.md
+docs/AuditLogAPI.md
+docs/AuditLogActorType.md
+docs/AuditLogAgentActivityOut.md
+docs/AuditLogApiProtocol.md
+docs/AuditLogEntryOut.md
+docs/AuditLogEventType.md
+docs/AuditLogObjectRefOut.md
+docs/AuditLogOutcome.md
 docs/AuthHeadersCredentialsIn.md
 docs/AuthenticationType.md
 docs/AwsCollectionAgentIn.md
@@ -286,6 +295,7 @@ docs/OracleCredentialsIn.md
 docs/OracleCredentialsOut.md
 docs/OracleCredentialsPatch.md
 docs/OracleCredentialsValidateIn.md
+docs/PagedAuditLogEntryOut.md
 docs/PagedConnectionOut.md
 docs/PagedCredentialsSummaryOut.md
 docs/PagedWarehouseOut.md
@@ -402,6 +412,13 @@ model_athena_credentials_in.go
 model_athena_credentials_out.go
 model_athena_credentials_patch.go
 model_athena_credentials_validate_in.go
+model_audit_log_actor_type.go
+model_audit_log_agent_activity_out.go
+model_audit_log_api_protocol.go
+model_audit_log_entry_out.go
+model_audit_log_event_type.go
+model_audit_log_object_ref_out.go
+model_audit_log_outcome.go
 model_auth_headers_credentials_in.go
 model_authentication_type.go
 model_aws_collection_agent_in.go
@@ -650,6 +667,7 @@ model_oracle_credentials_in.go
 model_oracle_credentials_out.go
 model_oracle_credentials_patch.go
 model_oracle_credentials_validate_in.go
+model_paged_audit_log_entry_out.go
 model_paged_connection_out.go
 model_paged_credentials_summary_out.go
 model_paged_warehouse_out.go

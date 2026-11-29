@@ -50,6 +50,8 @@ type APIClient struct {
 
 	AccountAnalyticsAPI *AccountAnalyticsAPIService
 
+	AuditLogAPI *AuditLogAPIService
+
 	BiContainersAPI *BiContainersAPIService
 
 	CollectionAgentsAPI *CollectionAgentsAPIService
@@ -96,6 +98,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.AccountAnalyticsAPI = (*AccountAnalyticsAPIService)(&c.common)
+	c.AuditLogAPI = (*AuditLogAPIService)(&c.common)
 	c.BiContainersAPI = (*BiContainersAPIService)(&c.common)
 	c.CollectionAgentsAPI = (*CollectionAgentsAPIService)(&c.common)
 	c.CollectionDataStoresAPI = (*CollectionDataStoresAPIService)(&c.common)

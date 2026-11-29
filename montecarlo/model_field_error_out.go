@@ -28,7 +28,7 @@ type FieldErrorOut struct {
 	Message string `json:"message"`
 	// Values that parameterize `message`, for a client that renders its own text instead of showing `message` directly. Absent when there is nothing to report.
 	Extra map[string]string `json:"extra,omitempty"`
-	// Position to continue from, as returned in `next_cursor` by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one.
+	// Comma-separated emails. Only entries by these identities. Every Monte Carlo AI agent is listed under one shared address, which matches them all; `actor_types=agent` does too. At most 100 emails.
 	UserMessage          NullableString `json:"user_message,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
