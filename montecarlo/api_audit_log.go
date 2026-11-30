@@ -35,6 +35,7 @@ type ApiListAuditLogEntriesRequest struct {
 	includeReadOnlyCalls *bool
 	cursor               *string
 	limit                *int32
+	withCount            *bool
 }
 
 // The start of the time range, inclusive, as ISO 8601.
@@ -97,6 +98,12 @@ func (r ApiListAuditLogEntriesRequest) Limit(limit int32) ApiListAuditLogEntries
 	return r
 }
 
+// Whether to also return the total number of items across every page, in &#x60;count&#x60;. Off by default: counting costs an extra query.
+func (r ApiListAuditLogEntriesRequest) WithCount(withCount bool) ApiListAuditLogEntriesRequest {
+	r.withCount = &withCount
+	return r
+}
+
 func (r ApiListAuditLogEntriesRequest) Execute() (*PagedAuditLogEntryOut, *http.Response, error) {
 	return r.ApiService.ListAuditLogEntriesExecute(r)
 }
@@ -116,6 +123,10 @@ request with other filters is refused with a 422 on `cursor`. Entries older than
 
 A read that takes too long, or whose store fails, answers 503 `audit_log_unavailable`:
 retry, or narrow the time range. Requires the audit logging feature of your plan.
+
+With `with_count=true`, `count` holds the number of entries the filters match across the
+whole range. It is counted on each request, so it can change between pages as entries
+arrive. It is null when counting took too long; the entries are still returned.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiListAuditLogEntriesRequest
@@ -187,6 +198,13 @@ func (a *AuditLogAPIService) ListAuditLogEntriesExecute(r ApiListAuditLogEntries
 		var defaultValue int32 = 50
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
+	}
+	if r.withCount != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "with_count", r.withCount, "form", "")
+	} else {
+		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "with_count", defaultValue, "form", "")
+		r.withCount = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

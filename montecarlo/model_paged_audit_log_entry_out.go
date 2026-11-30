@@ -26,7 +26,7 @@ type PagedAuditLogEntryOut struct {
 	NextCursor NullableString `json:"next_cursor"`
 	// Whether there are more items after this page.
 	HasMore bool `json:"has_more"`
-	// Total number of items across every page. Always null: this list does not count its items.
+	// Total number of items across every page, counted when this page was read. Only returned when the request set `with_count=true`; null otherwise, or when counting took too long. Items added between pages can make it differ from what paging returns.
 	Count                NullableInt32 `json:"count"`
 	AdditionalProperties map[string]interface{}
 }

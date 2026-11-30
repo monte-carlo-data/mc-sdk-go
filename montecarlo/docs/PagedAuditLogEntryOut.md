@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Items** | [**[]AuditLogEntryOut**](AuditLogEntryOut.md) | The items on this page, in the list&#39;s sort order. | 
 **NextCursor** | **NullableString** | Pass this as &#x60;cursor&#x60; to fetch the next page. Null when this is the last page. | 
 **HasMore** | **bool** | Whether there are more items after this page. | 
-**Count** | **NullableInt32** | Total number of items across every page. Always null: this list does not count its items. | 
+**Count** | **NullableInt32** | Total number of items across every page, counted when this page was read. Only returned when the request set &#x60;with_count&#x3D;true&#x60;; null otherwise, or when counting took too long. Items added between pages can make it differ from what paging returns. | 
 
 ## Methods
 
