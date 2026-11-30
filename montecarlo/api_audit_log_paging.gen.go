@@ -10,6 +10,8 @@ import "iter"
 //
 // Pages are fetched at 100 items, the most this operation serves. A page size
 // set with Limit overrides that.
+//
+// A total requested with WithCount is not reported: a full walk yields every item.
 func (r ApiListAuditLogEntriesRequest) All() iter.Seq2[AuditLogEntryOut, error] {
 	return paginate(func(cursor string) ([]AuditLogEntryOut, string, bool, error) {
 		page := r
@@ -19,6 +21,7 @@ func (r ApiListAuditLogEntriesRequest) All() iter.Seq2[AuditLogEntryOut, error] 
 		if page.limit == nil {
 			page = page.Limit(100)
 		}
+		page.withCount = nil
 		out, _, err := page.Execute()
 		if err != nil {
 			return nil, "", false, err

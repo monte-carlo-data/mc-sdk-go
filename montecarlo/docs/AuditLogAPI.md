@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## ListAuditLogEntries
 
-> PagedAuditLogEntryOut ListAuditLogEntries(ctx).StartTime(startTime).EndTime(endTime).ActorEmails(actorEmails).ActorTypes(actorTypes).EventTypes(eventTypes).Outcomes(outcomes).ObjectRefs(objectRefs).IncludeReadOnlyCalls(includeReadOnlyCalls).Cursor(cursor).Limit(limit).Execute()
+> PagedAuditLogEntryOut ListAuditLogEntries(ctx).StartTime(startTime).EndTime(endTime).ActorEmails(actorEmails).ActorTypes(actorTypes).EventTypes(eventTypes).Outcomes(outcomes).ObjectRefs(objectRefs).IncludeReadOnlyCalls(includeReadOnlyCalls).Cursor(cursor).Limit(limit).WithCount(withCount).Execute()
 
 List your account's audit log entries
 
@@ -40,10 +40,11 @@ func main() {
 	includeReadOnlyCalls := true // bool | `true` to include read-only API calls. `false`, the default, leaves them out. (optional) (default to false)
 	cursor := "cursor_example" // string | Position to continue from, as returned in `next_cursor` by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one. (optional)
 	limit := int32(56) // int32 | Maximum number of items to return, between 1 and 100. (optional) (default to 50)
+	withCount := true // bool | Whether to also return the total number of items across every page, in `count`. Off by default: counting costs an extra query. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AuditLogAPI.ListAuditLogEntries(context.Background()).StartTime(startTime).EndTime(endTime).ActorEmails(actorEmails).ActorTypes(actorTypes).EventTypes(eventTypes).Outcomes(outcomes).ObjectRefs(objectRefs).IncludeReadOnlyCalls(includeReadOnlyCalls).Cursor(cursor).Limit(limit).Execute()
+	resp, r, err := apiClient.AuditLogAPI.ListAuditLogEntries(context.Background()).StartTime(startTime).EndTime(endTime).ActorEmails(actorEmails).ActorTypes(actorTypes).EventTypes(eventTypes).Outcomes(outcomes).ObjectRefs(objectRefs).IncludeReadOnlyCalls(includeReadOnlyCalls).Cursor(cursor).Limit(limit).WithCount(withCount).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AuditLogAPI.ListAuditLogEntries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -74,6 +75,7 @@ Name | Type | Description  | Notes
  **includeReadOnlyCalls** | **bool** | &#x60;true&#x60; to include read-only API calls. &#x60;false&#x60;, the default, leaves them out. | [default to false]
  **cursor** | **string** | Position to continue from, as returned in &#x60;next_cursor&#x60; by the previous page. Omit it to start from the first page. The value is opaque; do not build or modify one. | 
  **limit** | **int32** | Maximum number of items to return, between 1 and 100. | [default to 50]
+ **withCount** | **bool** | Whether to also return the total number of items across every page, in &#x60;count&#x60;. Off by default: counting costs an extra query. | [default to false]
 
 ### Return type
 
