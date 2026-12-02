@@ -7,13 +7,14 @@ Name | Type | Description | Notes
 **Items** | [**[]AuditLogEntryOut**](AuditLogEntryOut.md) | The items on this page, in the list&#39;s sort order. | 
 **NextCursor** | **NullableString** | Pass this as &#x60;cursor&#x60; to fetch the next page. Null when this is the last page. | 
 **HasMore** | **bool** | Whether there are more items after this page. | 
-**Count** | **NullableInt32** | Total number of items across every page, counted when this page was read. Only returned when the request set &#x60;with_count&#x3D;true&#x60;; null otherwise, or when counting took too long. Items added between pages can make it differ from what paging returns. | 
+**Count** | **NullableInt32** | Total number of items across every page, counted when this page was read. Only returned when the request set &#x60;with_count&#x3D;true&#x60;; null otherwise, when counting took too long, or when &#x60;count_at_least&#x60; is set. Items added between pages can make it differ from what paging returns. | 
+**CountAtLeast** | **NullableInt32** | Set instead of &#x60;count&#x60; when at least this many items match, so counting stopped. Null otherwise. | 
 
 ## Methods
 
 ### NewPagedAuditLogEntryOut
 
-`func NewPagedAuditLogEntryOut(items []AuditLogEntryOut, nextCursor NullableString, hasMore bool, count NullableInt32, ) *PagedAuditLogEntryOut`
+`func NewPagedAuditLogEntryOut(items []AuditLogEntryOut, nextCursor NullableString, hasMore bool, count NullableInt32, countAtLeast NullableInt32, ) *PagedAuditLogEntryOut`
 
 NewPagedAuditLogEntryOut instantiates a new PagedAuditLogEntryOut object
 This constructor will assign default values to properties that have it defined,
@@ -128,6 +129,36 @@ SetCount sets Count field to given value.
 `func (o *PagedAuditLogEntryOut) UnsetCount()`
 
 UnsetCount ensures that no value is present for Count, not even an explicit nil
+### GetCountAtLeast
+
+`func (o *PagedAuditLogEntryOut) GetCountAtLeast() int32`
+
+GetCountAtLeast returns the CountAtLeast field if non-nil, zero value otherwise.
+
+### GetCountAtLeastOk
+
+`func (o *PagedAuditLogEntryOut) GetCountAtLeastOk() (*int32, bool)`
+
+GetCountAtLeastOk returns a tuple with the CountAtLeast field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCountAtLeast
+
+`func (o *PagedAuditLogEntryOut) SetCountAtLeast(v int32)`
+
+SetCountAtLeast sets CountAtLeast field to given value.
+
+
+### SetCountAtLeastNil
+
+`func (o *PagedAuditLogEntryOut) SetCountAtLeastNil(b bool)`
+
+ SetCountAtLeastNil sets the value for CountAtLeast to be an explicit nil
+
+### UnsetCountAtLeast
+`func (o *PagedAuditLogEntryOut) UnsetCountAtLeast()`
+
+UnsetCountAtLeast ensures that no value is present for CountAtLeast, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
