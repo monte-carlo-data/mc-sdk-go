@@ -26,8 +26,10 @@ type PagedAuditLogEntryOut struct {
 	NextCursor NullableString `json:"next_cursor"`
 	// Whether there are more items after this page.
 	HasMore bool `json:"has_more"`
-	// Total number of items across every page, counted when this page was read. Only returned when the request set `with_count=true`; null otherwise, or when counting took too long. Items added between pages can make it differ from what paging returns.
-	Count                NullableInt32 `json:"count"`
+	// Total number of items across every page, counted when this page was read. Only returned when the request set `with_count=true`; null otherwise, when counting took too long, or when `count_at_least` is set. Items added between pages can make it differ from what paging returns.
+	Count NullableInt32 `json:"count"`
+	// Set instead of `count` when at least this many items match, so counting stopped. Null otherwise.
+	CountAtLeast         NullableInt32 `json:"count_at_least"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,12 +39,13 @@ type _PagedAuditLogEntryOut PagedAuditLogEntryOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPagedAuditLogEntryOut(items []AuditLogEntryOut, nextCursor NullableString, hasMore bool, count NullableInt32) *PagedAuditLogEntryOut {
+func NewPagedAuditLogEntryOut(items []AuditLogEntryOut, nextCursor NullableString, hasMore bool, count NullableInt32, countAtLeast NullableInt32) *PagedAuditLogEntryOut {
 	this := PagedAuditLogEntryOut{}
 	this.Items = items
 	this.NextCursor = nextCursor
 	this.HasMore = hasMore
 	this.Count = count
+	this.CountAtLeast = countAtLeast
 	return &this
 }
 
@@ -154,6 +157,32 @@ func (o *PagedAuditLogEntryOut) SetCount(v int32) {
 	o.Count.Set(&v)
 }
 
+// GetCountAtLeast returns the CountAtLeast field value
+// If the value is explicit nil, the zero value for int32 will be returned
+func (o *PagedAuditLogEntryOut) GetCountAtLeast() int32 {
+	if o == nil || o.CountAtLeast.Get() == nil {
+		var ret int32
+		return ret
+	}
+
+	return *o.CountAtLeast.Get()
+}
+
+// GetCountAtLeastOk returns a tuple with the CountAtLeast field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PagedAuditLogEntryOut) GetCountAtLeastOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CountAtLeast.Get(), o.CountAtLeast.IsSet()
+}
+
+// SetCountAtLeast sets field value
+func (o *PagedAuditLogEntryOut) SetCountAtLeast(v int32) {
+	o.CountAtLeast.Set(&v)
+}
+
 func (o PagedAuditLogEntryOut) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -168,6 +197,7 @@ func (o PagedAuditLogEntryOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["next_cursor"] = o.NextCursor.Get()
 	toSerialize["has_more"] = o.HasMore
 	toSerialize["count"] = o.Count.Get()
+	toSerialize["count_at_least"] = o.CountAtLeast.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -185,6 +215,7 @@ func (o *PagedAuditLogEntryOut) UnmarshalJSON(data []byte) (err error) {
 		"next_cursor",
 		"has_more",
 		"count",
+		"count_at_least",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -218,6 +249,7 @@ func (o *PagedAuditLogEntryOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "next_cursor")
 		delete(additionalProperties, "has_more")
 		delete(additionalProperties, "count")
+		delete(additionalProperties, "count_at_least")
 		o.AdditionalProperties = additionalProperties
 	}
 
