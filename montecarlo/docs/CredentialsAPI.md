@@ -373,7 +373,7 @@ import (
 )
 
 func main() {
-	athenaCredentialsIn := *openapiclient.NewAthenaCredentialsIn("AssumableRole_example") // AthenaCredentialsIn | 
+	athenaCredentialsIn := *openapiclient.NewAthenaCredentialsIn() // AthenaCredentialsIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1561,7 +1561,7 @@ import (
 )
 
 func main() {
-	glueCredentialsIn := *openapiclient.NewGlueCredentialsIn("AssumableRole_example") // GlueCredentialsIn | 
+	glueCredentialsIn := *openapiclient.NewGlueCredentialsIn() // GlueCredentialsIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -13763,7 +13763,7 @@ import (
 )
 
 func main() {
-	athenaCredentialsValidateIn := *openapiclient.NewAthenaCredentialsValidateIn("DeploymentId_example", "AssumableRole_example") // AthenaCredentialsValidateIn | 
+	athenaCredentialsValidateIn := *openapiclient.NewAthenaCredentialsValidateIn("DeploymentId_example") // AthenaCredentialsValidateIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -16247,7 +16247,7 @@ import (
 )
 
 func main() {
-	glueCredentialsValidateIn := *openapiclient.NewGlueCredentialsValidateIn("DeploymentId_example", "AssumableRole_example") // GlueCredentialsValidateIn | 
+	glueCredentialsValidateIn := *openapiclient.NewGlueCredentialsValidateIn("DeploymentId_example") // GlueCredentialsValidateIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

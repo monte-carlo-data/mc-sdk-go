@@ -17,11 +17,13 @@ import (
 // checks if the GlueCredentialsPatch type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GlueCredentialsPatch{}
 
-// GlueCredentialsPatch A change to existing Glue credentials.  A field left out is unchanged. A field set to null is cleared. `assumable_role` cannot be cleared. Sending an empty body returns the credentials as they are.
+// GlueCredentialsPatch A change to existing Glue credentials.  A field left out is unchanged. A field set to null is cleared. `assumable_role` is cleared only by setting `auth_type` to `iam`. Sending an empty body returns the credentials as they are.
 type GlueCredentialsPatch struct {
-	// ARN of the IAM role in your AWS account that the deployment assumes.
+	// How the deployment authenticates to AWS. `iam_assume_role`, the default, assumes `assumable_role`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. Omit it to keep the current one. `iam` removes the stored `assumable_role` and `external_id`.
+	AuthType NullableAwsAuthType `json:"auth_type,omitempty"`
+	// ARN of the IAM role in your AWS account that the deployment assumes. Setting it switches to `iam_assume_role`. To remove it, set `auth_type` to `iam`.
 	AssumableRole NullableString `json:"assumable_role,omitempty" validate:"regexp=^arn:(aws[a-zA-Z-]*)?:iam::\\\\d{12}:role\\/.+$"`
-	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`.
+	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`. Refused with `iam`.
 	ExternalId NullableString `json:"external_id,omitempty"`
 	// AWS region to call. Omit it to use the deployment's own region.
 	AwsRegion NullableString `json:"aws_region,omitempty" validate:"regexp=^[a-z]{2,4}(-[a-z]+)+-\\\\d+$"`
@@ -44,6 +46,49 @@ func NewGlueCredentialsPatch() *GlueCredentialsPatch {
 func NewGlueCredentialsPatchWithDefaults() *GlueCredentialsPatch {
 	this := GlueCredentialsPatch{}
 	return &this
+}
+
+// GetAuthType returns the AuthType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GlueCredentialsPatch) GetAuthType() AwsAuthType {
+	if o == nil || IsNil(o.AuthType.Get()) {
+		var ret AwsAuthType
+		return ret
+	}
+	return *o.AuthType.Get()
+}
+
+// GetAuthTypeOk returns a tuple with the AuthType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GlueCredentialsPatch) GetAuthTypeOk() (*AwsAuthType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AuthType.Get(), o.AuthType.IsSet()
+}
+
+// HasAuthType returns a boolean if a field has been set.
+func (o *GlueCredentialsPatch) HasAuthType() bool {
+	if o != nil && o.AuthType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthType gets a reference to the given NullableAwsAuthType and assigns it to the AuthType field.
+func (o *GlueCredentialsPatch) SetAuthType(v AwsAuthType) {
+	o.AuthType.Set(&v)
+}
+
+// SetAuthTypeNil sets the value for AuthType to be an explicit nil
+func (o *GlueCredentialsPatch) SetAuthTypeNil() {
+	o.AuthType.Set(nil)
+}
+
+// UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
+func (o *GlueCredentialsPatch) UnsetAuthType() {
+	o.AuthType.Unset()
 }
 
 // GetAssumableRole returns the AssumableRole field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -228,6 +273,9 @@ func (o GlueCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o GlueCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AuthType.IsSet() {
+		toSerialize["auth_type"] = o.AuthType.Get()
+	}
 	if o.AssumableRole.IsSet() {
 		toSerialize["assumable_role"] = o.AssumableRole.Get()
 	}

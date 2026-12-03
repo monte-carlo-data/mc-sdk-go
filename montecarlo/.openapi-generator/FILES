@@ -38,6 +38,7 @@ docs/AuditLogObjectRefOut.md
 docs/AuditLogOutcome.md
 docs/AuthHeadersCredentialsIn.md
 docs/AuthenticationType.md
+docs/AwsAuthType.md
 docs/AwsCollectionAgentIn.md
 docs/AwsCollectionAgentOut.md
 docs/AwsCollectionAgentPatch.md
@@ -421,6 +422,7 @@ model_audit_log_object_ref_out.go
 model_audit_log_outcome.go
 model_auth_headers_credentials_in.go
 model_authentication_type.go
+model_aws_auth_type.go
 model_aws_collection_agent_in.go
 model_aws_collection_agent_out.go
 model_aws_collection_agent_patch.go

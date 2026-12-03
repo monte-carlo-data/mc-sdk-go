@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssumableRole** | **string** | ARN of the IAM role in your AWS account that the deployment assumes. | 
-**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. | [optional] 
+**AuthType** | Pointer to [**NullableAwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. Omit it for &#x60;iam_assume_role&#x60;. | [optional] 
+**AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account that the deployment assumes. Required with &#x60;iam_assume_role&#x60;, and refused with &#x60;iam&#x60;. | [optional] 
+**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Refused with &#x60;iam&#x60;. | [optional] 
 **AwsRegion** | Pointer to **NullableString** | AWS region to call. Omit it to use the deployment&#39;s own region. | [optional] 
 **SslCaData** | Pointer to **NullableString** | PEM text of a CA certificate to check the AWS endpoint&#39;s certificate against. | [optional] 
 
@@ -13,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewGlueCredentialsIn
 
-`func NewGlueCredentialsIn(assumableRole string, ) *GlueCredentialsIn`
+`func NewGlueCredentialsIn() *GlueCredentialsIn`
 
 NewGlueCredentialsIn instantiates a new GlueCredentialsIn object
 This constructor will assign default values to properties that have it defined,
@@ -28,6 +29,41 @@ NewGlueCredentialsInWithDefaults instantiates a new GlueCredentialsIn object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetAuthType
+
+`func (o *GlueCredentialsIn) GetAuthType() AwsAuthType`
+
+GetAuthType returns the AuthType field if non-nil, zero value otherwise.
+
+### GetAuthTypeOk
+
+`func (o *GlueCredentialsIn) GetAuthTypeOk() (*AwsAuthType, bool)`
+
+GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthType
+
+`func (o *GlueCredentialsIn) SetAuthType(v AwsAuthType)`
+
+SetAuthType sets AuthType field to given value.
+
+### HasAuthType
+
+`func (o *GlueCredentialsIn) HasAuthType() bool`
+
+HasAuthType returns a boolean if a field has been set.
+
+### SetAuthTypeNil
+
+`func (o *GlueCredentialsIn) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *GlueCredentialsIn) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAssumableRole
 
 `func (o *GlueCredentialsIn) GetAssumableRole() string`
@@ -47,7 +83,22 @@ and a boolean to check if the value has been set.
 
 SetAssumableRole sets AssumableRole field to given value.
 
+### HasAssumableRole
 
+`func (o *GlueCredentialsIn) HasAssumableRole() bool`
+
+HasAssumableRole returns a boolean if a field has been set.
+
+### SetAssumableRoleNil
+
+`func (o *GlueCredentialsIn) SetAssumableRoleNil(b bool)`
+
+ SetAssumableRoleNil sets the value for AssumableRole to be an explicit nil
+
+### UnsetAssumableRole
+`func (o *GlueCredentialsIn) UnsetAssumableRole()`
+
+UnsetAssumableRole ensures that no value is present for AssumableRole, not even an explicit nil
 ### GetExternalId
 
 `func (o *GlueCredentialsIn) GetExternalId() string`
