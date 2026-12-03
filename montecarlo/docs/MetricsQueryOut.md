@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Columns** | **[]string** | The &#x60;group_by&#x60; names, then the &#x60;metrics&#x60; names, in request order. | 
 **Rows** | **[][]interface{}** | One list of values per row, in &#x60;columns&#x60; order. Metric values are numbers or null. | 
 **DataAsOf** | **NullableTime** | The time the data in this answer reflects. The data is refreshed periodically, not in real time, so later changes are not in it. Null when there is no data to answer from. | 
+**NextDataAsOf** | **NullableTime** | When the next refresh of the data starts. Its data is available a while after that. In the past when a refresh runs late. Null when it is not known. | 
 **Truncated** | **bool** | True when more rows matched than &#x60;limit&#x60;. Add filters, narrow the time range or group by fewer dimensions. Raise &#x60;limit&#x60; only up to 10,000. | 
 **Limit** | **int32** | The most rows this answer could hold, as asked for. | 
 **RowsReturned** | **int32** | The number of rows in &#x60;rows&#x60;. | 
@@ -17,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewMetricsQueryOut
 
-`func NewMetricsQueryOut(columns []string, rows [][]interface{}, dataAsOf NullableTime, truncated bool, limit int32, rowsReturned int32, totalRows NullableInt32, warnings []string, ) *MetricsQueryOut`
+`func NewMetricsQueryOut(columns []string, rows [][]interface{}, dataAsOf NullableTime, nextDataAsOf NullableTime, truncated bool, limit int32, rowsReturned int32, totalRows NullableInt32, warnings []string, ) *MetricsQueryOut`
 
 NewMetricsQueryOut instantiates a new MetricsQueryOut object
 This constructor will assign default values to properties that have it defined,
@@ -102,6 +103,36 @@ SetDataAsOf sets DataAsOf field to given value.
 `func (o *MetricsQueryOut) UnsetDataAsOf()`
 
 UnsetDataAsOf ensures that no value is present for DataAsOf, not even an explicit nil
+### GetNextDataAsOf
+
+`func (o *MetricsQueryOut) GetNextDataAsOf() time.Time`
+
+GetNextDataAsOf returns the NextDataAsOf field if non-nil, zero value otherwise.
+
+### GetNextDataAsOfOk
+
+`func (o *MetricsQueryOut) GetNextDataAsOfOk() (*time.Time, bool)`
+
+GetNextDataAsOfOk returns a tuple with the NextDataAsOf field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNextDataAsOf
+
+`func (o *MetricsQueryOut) SetNextDataAsOf(v time.Time)`
+
+SetNextDataAsOf sets NextDataAsOf field to given value.
+
+
+### SetNextDataAsOfNil
+
+`func (o *MetricsQueryOut) SetNextDataAsOfNil(b bool)`
+
+ SetNextDataAsOfNil sets the value for NextDataAsOf to be an explicit nil
+
+### UnsetNextDataAsOf
+`func (o *MetricsQueryOut) UnsetNextDataAsOf()`
+
+UnsetNextDataAsOf ensures that no value is present for NextDataAsOf, not even an explicit nil
 ### GetTruncated
 
 `func (o *MetricsQueryOut) GetTruncated() bool`
