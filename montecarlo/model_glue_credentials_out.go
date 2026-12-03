@@ -19,7 +19,7 @@ import (
 // checks if the GlueCredentialsOut type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GlueCredentialsOut{}
 
-// GlueCredentialsOut The role Monte Carlo assumes to read your Glue catalog. Glue needs no secret.
+// GlueCredentialsOut How Monte Carlo reads your Glue catalog: a role it assumes, or the collection agent's own AWS role. Glue needs no secret.
 type GlueCredentialsOut struct {
 	// Unique identifier of the credentials.
 	Id string `json:"id"`
@@ -33,6 +33,8 @@ type GlueCredentialsOut struct {
 	AssumableRole NullableString `json:"assumable_role"`
 	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`. Null unless set.
 	ExternalId NullableString `json:"external_id"`
+	// How the deployment authenticates to AWS. `iam_assume_role`, the default, assumes `assumable_role`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent.
+	AuthType AwsAuthType `json:"auth_type"`
 	// AWS region to call. Null means the deployment's own region.
 	AwsRegion NullableString `json:"aws_region"`
 	// PEM text of a CA certificate to check the AWS endpoint's certificate against. Null unless set.
@@ -46,7 +48,7 @@ type _GlueCredentialsOut GlueCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGlueCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, assumableRole NullableString, externalId NullableString, awsRegion NullableString, sslCaData NullableString) *GlueCredentialsOut {
+func NewGlueCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, assumableRole NullableString, externalId NullableString, authType AwsAuthType, awsRegion NullableString, sslCaData NullableString) *GlueCredentialsOut {
 	this := GlueCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -54,6 +56,7 @@ func NewGlueCredentialsOut(id string, connectionType string, storageType Credent
 	this.CreatedTime = createdTime
 	this.AssumableRole = assumableRole
 	this.ExternalId = externalId
+	this.AuthType = authType
 	this.AwsRegion = awsRegion
 	this.SslCaData = sslCaData
 	return &this
@@ -215,6 +218,30 @@ func (o *GlueCredentialsOut) SetExternalId(v string) {
 	o.ExternalId.Set(&v)
 }
 
+// GetAuthType returns the AuthType field value
+func (o *GlueCredentialsOut) GetAuthType() AwsAuthType {
+	if o == nil {
+		var ret AwsAuthType
+		return ret
+	}
+
+	return o.AuthType
+}
+
+// GetAuthTypeOk returns a tuple with the AuthType field value
+// and a boolean to check if the value has been set.
+func (o *GlueCredentialsOut) GetAuthTypeOk() (*AwsAuthType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AuthType, true
+}
+
+// SetAuthType sets field value
+func (o *GlueCredentialsOut) SetAuthType(v AwsAuthType) {
+	o.AuthType = v
+}
+
 // GetAwsRegion returns the AwsRegion field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *GlueCredentialsOut) GetAwsRegion() string {
@@ -283,6 +310,7 @@ func (o GlueCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_time"] = o.CreatedTime
 	toSerialize["assumable_role"] = o.AssumableRole.Get()
 	toSerialize["external_id"] = o.ExternalId.Get()
+	toSerialize["auth_type"] = o.AuthType
 	toSerialize["aws_region"] = o.AwsRegion.Get()
 	toSerialize["ssl_ca_data"] = o.SslCaData.Get()
 
@@ -304,6 +332,7 @@ func (o *GlueCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"created_time",
 		"assumable_role",
 		"external_id",
+		"auth_type",
 		"aws_region",
 		"ssl_ca_data",
 	}
@@ -341,6 +370,7 @@ func (o *GlueCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "created_time")
 		delete(additionalProperties, "assumable_role")
 		delete(additionalProperties, "external_id")
+		delete(additionalProperties, "auth_type")
 		delete(additionalProperties, "aws_region")
 		delete(additionalProperties, "ssl_ca_data")
 		o.AdditionalProperties = additionalProperties

@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssumableRole** | **string** | ARN of the IAM role in your AWS account that the deployment assumes. | 
-**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. | [optional] 
+**AuthType** | Pointer to [**NullableAwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. Omit it for &#x60;iam_assume_role&#x60;. | [optional] 
+**AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account that the deployment assumes. Required with &#x60;iam_assume_role&#x60;, and refused with &#x60;iam&#x60;. | [optional] 
+**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Refused with &#x60;iam&#x60;. | [optional] 
 **AwsRegion** | Pointer to **NullableString** | AWS region to call. Omit it to use the deployment&#39;s own region. | [optional] 
 **Catalog** | Pointer to **NullableString** | Athena data catalog to query. Omit it to use &#x60;AwsDataCatalog&#x60;. | [optional] 
 **Workgroup** | Pointer to **NullableString** | Athena workgroup to run queries in. Omit it to use the &#x60;primary&#x60; workgroup. The role needs permission to start queries in it. | [optional] 
@@ -14,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewAthenaCredentialsIn
 
-`func NewAthenaCredentialsIn(assumableRole string, ) *AthenaCredentialsIn`
+`func NewAthenaCredentialsIn() *AthenaCredentialsIn`
 
 NewAthenaCredentialsIn instantiates a new AthenaCredentialsIn object
 This constructor will assign default values to properties that have it defined,
@@ -29,6 +30,41 @@ NewAthenaCredentialsInWithDefaults instantiates a new AthenaCredentialsIn object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetAuthType
+
+`func (o *AthenaCredentialsIn) GetAuthType() AwsAuthType`
+
+GetAuthType returns the AuthType field if non-nil, zero value otherwise.
+
+### GetAuthTypeOk
+
+`func (o *AthenaCredentialsIn) GetAuthTypeOk() (*AwsAuthType, bool)`
+
+GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthType
+
+`func (o *AthenaCredentialsIn) SetAuthType(v AwsAuthType)`
+
+SetAuthType sets AuthType field to given value.
+
+### HasAuthType
+
+`func (o *AthenaCredentialsIn) HasAuthType() bool`
+
+HasAuthType returns a boolean if a field has been set.
+
+### SetAuthTypeNil
+
+`func (o *AthenaCredentialsIn) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *AthenaCredentialsIn) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAssumableRole
 
 `func (o *AthenaCredentialsIn) GetAssumableRole() string`
@@ -48,7 +84,22 @@ and a boolean to check if the value has been set.
 
 SetAssumableRole sets AssumableRole field to given value.
 
+### HasAssumableRole
 
+`func (o *AthenaCredentialsIn) HasAssumableRole() bool`
+
+HasAssumableRole returns a boolean if a field has been set.
+
+### SetAssumableRoleNil
+
+`func (o *AthenaCredentialsIn) SetAssumableRoleNil(b bool)`
+
+ SetAssumableRoleNil sets the value for AssumableRole to be an explicit nil
+
+### UnsetAssumableRole
+`func (o *AthenaCredentialsIn) UnsetAssumableRole()`
+
+UnsetAssumableRole ensures that no value is present for AssumableRole, not even an explicit nil
 ### GetExternalId
 
 `func (o *AthenaCredentialsIn) GetExternalId() string`

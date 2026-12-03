@@ -19,7 +19,7 @@ import (
 // checks if the AthenaCredentialsOut type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AthenaCredentialsOut{}
 
-// AthenaCredentialsOut The role Monte Carlo assumes to run Athena queries. Athena needs no secret.
+// AthenaCredentialsOut How Monte Carlo runs Athena queries: as a role it assumes, or as the collection agent's own AWS role. Athena needs no secret.
 type AthenaCredentialsOut struct {
 	// Unique identifier of the credentials.
 	Id string `json:"id"`
@@ -33,6 +33,8 @@ type AthenaCredentialsOut struct {
 	AssumableRole NullableString `json:"assumable_role"`
 	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`. Null unless set.
 	ExternalId NullableString `json:"external_id"`
+	// How the deployment authenticates to AWS. `iam_assume_role`, the default, assumes `assumable_role`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent.
+	AuthType AwsAuthType `json:"auth_type"`
 	// AWS region to call. Null means the deployment's own region.
 	AwsRegion NullableString `json:"aws_region"`
 	// Athena data catalog to query. Null means `AwsDataCatalog`.
@@ -48,7 +50,7 @@ type _AthenaCredentialsOut AthenaCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAthenaCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, assumableRole NullableString, externalId NullableString, awsRegion NullableString, catalog NullableString, workgroup NullableString) *AthenaCredentialsOut {
+func NewAthenaCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, assumableRole NullableString, externalId NullableString, authType AwsAuthType, awsRegion NullableString, catalog NullableString, workgroup NullableString) *AthenaCredentialsOut {
 	this := AthenaCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -56,6 +58,7 @@ func NewAthenaCredentialsOut(id string, connectionType string, storageType Crede
 	this.CreatedTime = createdTime
 	this.AssumableRole = assumableRole
 	this.ExternalId = externalId
+	this.AuthType = authType
 	this.AwsRegion = awsRegion
 	this.Catalog = catalog
 	this.Workgroup = workgroup
@@ -218,6 +221,30 @@ func (o *AthenaCredentialsOut) SetExternalId(v string) {
 	o.ExternalId.Set(&v)
 }
 
+// GetAuthType returns the AuthType field value
+func (o *AthenaCredentialsOut) GetAuthType() AwsAuthType {
+	if o == nil {
+		var ret AwsAuthType
+		return ret
+	}
+
+	return o.AuthType
+}
+
+// GetAuthTypeOk returns a tuple with the AuthType field value
+// and a boolean to check if the value has been set.
+func (o *AthenaCredentialsOut) GetAuthTypeOk() (*AwsAuthType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AuthType, true
+}
+
+// SetAuthType sets field value
+func (o *AthenaCredentialsOut) SetAuthType(v AwsAuthType) {
+	o.AuthType = v
+}
+
 // GetAwsRegion returns the AwsRegion field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *AthenaCredentialsOut) GetAwsRegion() string {
@@ -312,6 +339,7 @@ func (o AthenaCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_time"] = o.CreatedTime
 	toSerialize["assumable_role"] = o.AssumableRole.Get()
 	toSerialize["external_id"] = o.ExternalId.Get()
+	toSerialize["auth_type"] = o.AuthType
 	toSerialize["aws_region"] = o.AwsRegion.Get()
 	toSerialize["catalog"] = o.Catalog.Get()
 	toSerialize["workgroup"] = o.Workgroup.Get()
@@ -334,6 +362,7 @@ func (o *AthenaCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"created_time",
 		"assumable_role",
 		"external_id",
+		"auth_type",
 		"aws_region",
 		"catalog",
 		"workgroup",
@@ -372,6 +401,7 @@ func (o *AthenaCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "created_time")
 		delete(additionalProperties, "assumable_role")
 		delete(additionalProperties, "external_id")
+		delete(additionalProperties, "auth_type")
 		delete(additionalProperties, "aws_region")
 		delete(additionalProperties, "catalog")
 		delete(additionalProperties, "workgroup")

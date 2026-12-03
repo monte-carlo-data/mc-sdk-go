@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **CreatedTime** | **time.Time** | When the credentials were created. | 
 **AssumableRole** | **NullableString** | ARN of the IAM role in your AWS account that the deployment assumes. Null unless set. | 
 **ExternalId** | **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Null unless set. | 
+**AuthType** | [**AwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. | 
 **AwsRegion** | **NullableString** | AWS region to call. Null means the deployment&#39;s own region. | 
 **SslCaData** | **NullableString** | PEM text of a CA certificate to check the AWS endpoint&#39;s certificate against. Null unless set. | 
 
@@ -17,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewGlueCredentialsOut
 
-`func NewGlueCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, assumableRole NullableString, externalId NullableString, awsRegion NullableString, sslCaData NullableString, ) *GlueCredentialsOut`
+`func NewGlueCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, assumableRole NullableString, externalId NullableString, authType AwsAuthType, awsRegion NullableString, sslCaData NullableString, ) *GlueCredentialsOut`
 
 NewGlueCredentialsOut instantiates a new GlueCredentialsOut object
 This constructor will assign default values to properties that have it defined,
@@ -172,6 +173,26 @@ SetExternalId sets ExternalId field to given value.
 `func (o *GlueCredentialsOut) UnsetExternalId()`
 
 UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+### GetAuthType
+
+`func (o *GlueCredentialsOut) GetAuthType() AwsAuthType`
+
+GetAuthType returns the AuthType field if non-nil, zero value otherwise.
+
+### GetAuthTypeOk
+
+`func (o *GlueCredentialsOut) GetAuthTypeOk() (*AwsAuthType, bool)`
+
+GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthType
+
+`func (o *GlueCredentialsOut) SetAuthType(v AwsAuthType)`
+
+SetAuthType sets AuthType field to given value.
+
+
 ### GetAwsRegion
 
 `func (o *GlueCredentialsOut) GetAwsRegion() string`

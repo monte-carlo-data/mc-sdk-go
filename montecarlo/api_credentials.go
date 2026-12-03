@@ -223,8 +223,10 @@ func (r ApiCreateAthenaCredentialsRequest) Execute() (*AthenaCredentialsOut, *ht
 /*
 CreateAthenaCredentials Create Athena credentials
 
-Store the IAM role Monte Carlo assumes to run Athena queries.
+Store how Monte Carlo runs your Athena queries.
 
+Monte Carlo assumes `assumable_role`, or with `auth_type` `iam` uses your collection
+agent's own AWS role. `iam` needs a deployment with an AWS collection agent.
 Athena needs no secret. Create the credentials first, then create a connection that
 references them on a `data-lake` warehouse. Nothing is checked against AWS here.
 
@@ -3577,8 +3579,10 @@ func (r ApiCreateGlueCredentialsRequest) Execute() (*GlueCredentialsOut, *http.R
 /*
 CreateGlueCredentials Create Glue credentials
 
-Store the IAM role Monte Carlo assumes to read your Glue catalog.
+Store how Monte Carlo reads your Glue catalog.
 
+Monte Carlo assumes `assumable_role`, or with `auth_type` `iam` uses your collection
+agent's own AWS role. `iam` needs a deployment with an AWS collection agent.
 Glue needs no secret. Create the credentials first, then create a connection that
 references them on a `data-lake` warehouse. Nothing is checked against AWS here.
 
@@ -24679,6 +24683,16 @@ func (a *CredentialsAPIService) UpdateAthenaCredentialsExecute(r ApiUpdateAthena
 			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ProblemOut
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil || len(localVarBody) == 0 {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ProblemOut
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -28065,6 +28079,16 @@ func (a *CredentialsAPIService) UpdateGlueCredentialsExecute(r ApiUpdateGlueCred
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 503 {
+			var v ProblemOut
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil || len(localVarBody) == 0 {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
 			var v ProblemOut
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil || len(localVarBody) == 0 {

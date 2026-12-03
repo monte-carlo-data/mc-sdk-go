@@ -5,8 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account that the deployment assumes. | [optional] 
-**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. | [optional] 
+**AuthType** | Pointer to [**NullableAwsAuthType**](AwsAuthType.md) | How the deployment authenticates to AWS. &#x60;iam_assume_role&#x60;, the default, assumes &#x60;assumable_role&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. Omit it to keep the current one. &#x60;iam&#x60; removes the stored &#x60;assumable_role&#x60; and &#x60;external_id&#x60;. | [optional] 
+**AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account that the deployment assumes. Setting it switches to &#x60;iam_assume_role&#x60;. To remove it, set &#x60;auth_type&#x60; to &#x60;iam&#x60;. | [optional] 
+**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. Refused with &#x60;iam&#x60;. | [optional] 
 **AwsRegion** | Pointer to **NullableString** | AWS region to call. Omit it to use the deployment&#39;s own region. | [optional] 
 **SslCaData** | Pointer to **NullableString** | PEM text of a CA certificate to check the AWS endpoint&#39;s certificate against. | [optional] 
 
@@ -49,6 +50,41 @@ and a boolean to check if the value has been set.
 SetDeploymentId sets DeploymentId field to given value.
 
 
+### GetAuthType
+
+`func (o *GlueCredentialsChangeValidateIn) GetAuthType() AwsAuthType`
+
+GetAuthType returns the AuthType field if non-nil, zero value otherwise.
+
+### GetAuthTypeOk
+
+`func (o *GlueCredentialsChangeValidateIn) GetAuthTypeOk() (*AwsAuthType, bool)`
+
+GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthType
+
+`func (o *GlueCredentialsChangeValidateIn) SetAuthType(v AwsAuthType)`
+
+SetAuthType sets AuthType field to given value.
+
+### HasAuthType
+
+`func (o *GlueCredentialsChangeValidateIn) HasAuthType() bool`
+
+HasAuthType returns a boolean if a field has been set.
+
+### SetAuthTypeNil
+
+`func (o *GlueCredentialsChangeValidateIn) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *GlueCredentialsChangeValidateIn) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAssumableRole
 
 `func (o *GlueCredentialsChangeValidateIn) GetAssumableRole() string`

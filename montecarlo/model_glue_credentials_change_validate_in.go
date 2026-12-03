@@ -23,9 +23,11 @@ var _ MappedNullable = &GlueCredentialsChangeValidateIn{}
 type GlueCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
-	// ARN of the IAM role in your AWS account that the deployment assumes.
+	// How the deployment authenticates to AWS. `iam_assume_role`, the default, assumes `assumable_role`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. Omit it to keep the current one. `iam` removes the stored `assumable_role` and `external_id`.
+	AuthType NullableAwsAuthType `json:"auth_type,omitempty"`
+	// ARN of the IAM role in your AWS account that the deployment assumes. Setting it switches to `iam_assume_role`. To remove it, set `auth_type` to `iam`.
 	AssumableRole NullableString `json:"assumable_role,omitempty" validate:"regexp=^arn:(aws[a-zA-Z-]*)?:iam::\\\\d{12}:role\\/.+$"`
-	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`.
+	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`. Refused with `iam`.
 	ExternalId NullableString `json:"external_id,omitempty"`
 	// AWS region to call. Omit it to use the deployment's own region.
 	AwsRegion NullableString `json:"aws_region,omitempty" validate:"regexp=^[a-z]{2,4}(-[a-z]+)+-\\\\d+$"`
@@ -75,6 +77,49 @@ func (o *GlueCredentialsChangeValidateIn) GetDeploymentIdOk() (*string, bool) {
 // SetDeploymentId sets field value
 func (o *GlueCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
+}
+
+// GetAuthType returns the AuthType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GlueCredentialsChangeValidateIn) GetAuthType() AwsAuthType {
+	if o == nil || IsNil(o.AuthType.Get()) {
+		var ret AwsAuthType
+		return ret
+	}
+	return *o.AuthType.Get()
+}
+
+// GetAuthTypeOk returns a tuple with the AuthType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GlueCredentialsChangeValidateIn) GetAuthTypeOk() (*AwsAuthType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AuthType.Get(), o.AuthType.IsSet()
+}
+
+// HasAuthType returns a boolean if a field has been set.
+func (o *GlueCredentialsChangeValidateIn) HasAuthType() bool {
+	if o != nil && o.AuthType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthType gets a reference to the given NullableAwsAuthType and assigns it to the AuthType field.
+func (o *GlueCredentialsChangeValidateIn) SetAuthType(v AwsAuthType) {
+	o.AuthType.Set(&v)
+}
+
+// SetAuthTypeNil sets the value for AuthType to be an explicit nil
+func (o *GlueCredentialsChangeValidateIn) SetAuthTypeNil() {
+	o.AuthType.Set(nil)
+}
+
+// UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
+func (o *GlueCredentialsChangeValidateIn) UnsetAuthType() {
+	o.AuthType.Unset()
 }
 
 // GetAssumableRole returns the AssumableRole field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -260,6 +305,9 @@ func (o GlueCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 func (o GlueCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
+	if o.AuthType.IsSet() {
+		toSerialize["auth_type"] = o.AuthType.Get()
+	}
 	if o.AssumableRole.IsSet() {
 		toSerialize["assumable_role"] = o.AssumableRole.Get()
 	}
