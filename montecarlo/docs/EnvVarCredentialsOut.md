@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **CreatedTime** | **time.Time** | When the credentials were created. | 
 **BqProjectId** | **NullableString** | BigQuery project the connection reads from. Null unless set. | 
 **SqlWarehouseId** | **NullableString** | Databricks SQL warehouse the connection runs queries on. Null unless set. | 
+**Catalog** | **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Null means the default: &#x60;AwsDataCatalog&#x60; for Athena. | 
+**Workgroup** | **NullableString** | Athena workgroup to run queries in. Null means the &#x60;primary&#x60; workgroup. | 
 **EnvVarName** | **string** | Name of the environment variable on the deployment that holds the connection&#39;s credentials. Must start with &#x60;MCD_&#x60;. | 
 **KmsKeyId** | **NullableString** | AWS KMS key the value is encrypted with. Null for a value in the clear. | 
 
@@ -17,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewEnvVarCredentialsOut
 
-`func NewEnvVarCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, envVarName string, kmsKeyId NullableString, ) *EnvVarCredentialsOut`
+`func NewEnvVarCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, envVarName string, kmsKeyId NullableString, ) *EnvVarCredentialsOut`
 
 NewEnvVarCredentialsOut instantiates a new EnvVarCredentialsOut object
 This constructor will assign default values to properties that have it defined,
@@ -172,6 +174,66 @@ SetSqlWarehouseId sets SqlWarehouseId field to given value.
 `func (o *EnvVarCredentialsOut) UnsetSqlWarehouseId()`
 
 UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
+### GetCatalog
+
+`func (o *EnvVarCredentialsOut) GetCatalog() string`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *EnvVarCredentialsOut) GetCatalogOk() (*string, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *EnvVarCredentialsOut) SetCatalog(v string)`
+
+SetCatalog sets Catalog field to given value.
+
+
+### SetCatalogNil
+
+`func (o *EnvVarCredentialsOut) SetCatalogNil(b bool)`
+
+ SetCatalogNil sets the value for Catalog to be an explicit nil
+
+### UnsetCatalog
+`func (o *EnvVarCredentialsOut) UnsetCatalog()`
+
+UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+### GetWorkgroup
+
+`func (o *EnvVarCredentialsOut) GetWorkgroup() string`
+
+GetWorkgroup returns the Workgroup field if non-nil, zero value otherwise.
+
+### GetWorkgroupOk
+
+`func (o *EnvVarCredentialsOut) GetWorkgroupOk() (*string, bool)`
+
+GetWorkgroupOk returns a tuple with the Workgroup field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkgroup
+
+`func (o *EnvVarCredentialsOut) SetWorkgroup(v string)`
+
+SetWorkgroup sets Workgroup field to given value.
+
+
+### SetWorkgroupNil
+
+`func (o *EnvVarCredentialsOut) SetWorkgroupNil(b bool)`
+
+ SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+
+### UnsetWorkgroup
+`func (o *EnvVarCredentialsOut) UnsetWorkgroup()`
+
+UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
 ### GetEnvVarName
 
 `func (o *EnvVarCredentialsOut) GetEnvVarName() string`

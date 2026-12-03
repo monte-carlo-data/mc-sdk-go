@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
 **BqProjectId** | Pointer to **NullableString** | BigQuery project the connection reads from. Only for a BigQuery connection. | [optional] 
 **SqlWarehouseId** | Pointer to **NullableString** | Databricks SQL warehouse the connection runs queries on. Required for a &#x60;databricks-sql-warehouse&#x60; or &#x60;databricks-metastore-sql-warehouse&#x60; connection. | [optional] 
+**Catalog** | Pointer to **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Omit it to use the default, &#x60;AwsDataCatalog&#x60; for Athena. | [optional] 
+**Workgroup** | Pointer to **NullableString** | Athena workgroup to run queries in. Only for an &#x60;athena&#x60; connection. Omit it to use the &#x60;primary&#x60; workgroup. | [optional] 
 **AkvSecret** | Pointer to **NullableString** | Name of the Azure Key Vault secret holding the connection&#39;s credentials. | [optional] 
 **AkvVaultName** | Pointer to **NullableString** | Name of the key vault. Send this, &#x60;akv_vault_url&#x60;, or both. | [optional] 
 **AkvVaultUrl** | Pointer to **NullableString** | URL of the key vault. Send this, &#x60;akv_vault_name&#x60;, or both. | [optional] 
@@ -120,6 +122,76 @@ HasSqlWarehouseId returns a boolean if a field has been set.
 `func (o *AzureKeyVaultCredentialsChangeValidateIn) UnsetSqlWarehouseId()`
 
 UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
+### GetCatalog
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) GetCatalog() string`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) GetCatalogOk() (*string, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) SetCatalog(v string)`
+
+SetCatalog sets Catalog field to given value.
+
+### HasCatalog
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) HasCatalog() bool`
+
+HasCatalog returns a boolean if a field has been set.
+
+### SetCatalogNil
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) SetCatalogNil(b bool)`
+
+ SetCatalogNil sets the value for Catalog to be an explicit nil
+
+### UnsetCatalog
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) UnsetCatalog()`
+
+UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+### GetWorkgroup
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) GetWorkgroup() string`
+
+GetWorkgroup returns the Workgroup field if non-nil, zero value otherwise.
+
+### GetWorkgroupOk
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) GetWorkgroupOk() (*string, bool)`
+
+GetWorkgroupOk returns a tuple with the Workgroup field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkgroup
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) SetWorkgroup(v string)`
+
+SetWorkgroup sets Workgroup field to given value.
+
+### HasWorkgroup
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) HasWorkgroup() bool`
+
+HasWorkgroup returns a boolean if a field has been set.
+
+### SetWorkgroupNil
+
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) SetWorkgroupNil(b bool)`
+
+ SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+
+### UnsetWorkgroup
+`func (o *AzureKeyVaultCredentialsChangeValidateIn) UnsetWorkgroup()`
+
+UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
 ### GetAkvSecret
 
 `func (o *AzureKeyVaultCredentialsChangeValidateIn) GetAkvSecret() string`

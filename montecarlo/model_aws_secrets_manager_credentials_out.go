@@ -33,6 +33,10 @@ type AwsSecretsManagerCredentialsOut struct {
 	BqProjectId NullableString `json:"bq_project_id"`
 	// Databricks SQL warehouse the connection runs queries on. Null unless set.
 	SqlWarehouseId NullableString `json:"sql_warehouse_id"`
+	// Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.
+	Catalog NullableString `json:"catalog"`
+	// Athena workgroup to run queries in. Null means the `primary` workgroup.
+	Workgroup NullableString `json:"workgroup"`
 	// Name or ARN of the AWS Secrets Manager secret holding the connection's credentials.
 	AwsSecret string `json:"aws_secret"`
 	// AWS region of the secret. Null when unset.
@@ -50,7 +54,7 @@ type _AwsSecretsManagerCredentialsOut AwsSecretsManagerCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAwsSecretsManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, awsSecret string, awsRegion NullableString, assumableRole NullableString, externalId NullableString) *AwsSecretsManagerCredentialsOut {
+func NewAwsSecretsManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, awsSecret string, awsRegion NullableString, assumableRole NullableString, externalId NullableString) *AwsSecretsManagerCredentialsOut {
 	this := AwsSecretsManagerCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -58,6 +62,8 @@ func NewAwsSecretsManagerCredentialsOut(id string, connectionType string, storag
 	this.CreatedTime = createdTime
 	this.BqProjectId = bqProjectId
 	this.SqlWarehouseId = sqlWarehouseId
+	this.Catalog = catalog
+	this.Workgroup = workgroup
 	this.AwsSecret = awsSecret
 	this.AwsRegion = awsRegion
 	this.AssumableRole = assumableRole
@@ -221,6 +227,58 @@ func (o *AwsSecretsManagerCredentialsOut) SetSqlWarehouseId(v string) {
 	o.SqlWarehouseId.Set(&v)
 }
 
+// GetCatalog returns the Catalog field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AwsSecretsManagerCredentialsOut) GetCatalog() string {
+	if o == nil || o.Catalog.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Catalog.Get()
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AwsSecretsManagerCredentialsOut) GetCatalogOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Catalog.Get(), o.Catalog.IsSet()
+}
+
+// SetCatalog sets field value
+func (o *AwsSecretsManagerCredentialsOut) SetCatalog(v string) {
+	o.Catalog.Set(&v)
+}
+
+// GetWorkgroup returns the Workgroup field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AwsSecretsManagerCredentialsOut) GetWorkgroup() string {
+	if o == nil || o.Workgroup.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Workgroup.Get()
+}
+
+// GetWorkgroupOk returns a tuple with the Workgroup field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AwsSecretsManagerCredentialsOut) GetWorkgroupOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workgroup.Get(), o.Workgroup.IsSet()
+}
+
+// SetWorkgroup sets field value
+func (o *AwsSecretsManagerCredentialsOut) SetWorkgroup(v string) {
+	o.Workgroup.Set(&v)
+}
+
 // GetAwsSecret returns the AwsSecret field value
 func (o *AwsSecretsManagerCredentialsOut) GetAwsSecret() string {
 	if o == nil {
@@ -339,6 +397,8 @@ func (o AwsSecretsManagerCredentialsOut) ToMap() (map[string]interface{}, error)
 	toSerialize["created_time"] = o.CreatedTime
 	toSerialize["bq_project_id"] = o.BqProjectId.Get()
 	toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	toSerialize["catalog"] = o.Catalog.Get()
+	toSerialize["workgroup"] = o.Workgroup.Get()
 	toSerialize["aws_secret"] = o.AwsSecret
 	toSerialize["aws_region"] = o.AwsRegion.Get()
 	toSerialize["assumable_role"] = o.AssumableRole.Get()
@@ -362,6 +422,8 @@ func (o *AwsSecretsManagerCredentialsOut) UnmarshalJSON(data []byte) (err error)
 		"created_time",
 		"bq_project_id",
 		"sql_warehouse_id",
+		"catalog",
+		"workgroup",
 		"aws_secret",
 		"aws_region",
 		"assumable_role",
@@ -401,6 +463,8 @@ func (o *AwsSecretsManagerCredentialsOut) UnmarshalJSON(data []byte) (err error)
 		delete(additionalProperties, "created_time")
 		delete(additionalProperties, "bq_project_id")
 		delete(additionalProperties, "sql_warehouse_id")
+		delete(additionalProperties, "catalog")
+		delete(additionalProperties, "workgroup")
 		delete(additionalProperties, "aws_secret")
 		delete(additionalProperties, "aws_region")
 		delete(additionalProperties, "assumable_role")

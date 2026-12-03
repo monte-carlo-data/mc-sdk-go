@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **ConnectionType** | **string** | The connection type the credentials are for, such as &#x60;snowflake&#x60; or &#x60;bigquery&#x60;, or one of your custom connector types. Fixed once created. | 
 **BqProjectId** | Pointer to **NullableString** | BigQuery project the connection reads from. Only for a BigQuery connection. | [optional] 
 **SqlWarehouseId** | Pointer to **NullableString** | Databricks SQL warehouse the connection runs queries on. Required for a &#x60;databricks-sql-warehouse&#x60; or &#x60;databricks-metastore-sql-warehouse&#x60; connection. | [optional] 
+**Catalog** | Pointer to **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Omit it to use the default, &#x60;AwsDataCatalog&#x60; for Athena. | [optional] 
+**Workgroup** | Pointer to **NullableString** | Athena workgroup to run queries in. Only for an &#x60;athena&#x60; connection. Omit it to use the &#x60;primary&#x60; workgroup. | [optional] 
 **FilePath** | **string** | Path of the file on the deployment that holds the connection&#39;s credentials. | 
 
 ## Methods
@@ -118,6 +120,76 @@ HasSqlWarehouseId returns a boolean if a field has been set.
 `func (o *FileCredentialsIn) UnsetSqlWarehouseId()`
 
 UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
+### GetCatalog
+
+`func (o *FileCredentialsIn) GetCatalog() string`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *FileCredentialsIn) GetCatalogOk() (*string, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *FileCredentialsIn) SetCatalog(v string)`
+
+SetCatalog sets Catalog field to given value.
+
+### HasCatalog
+
+`func (o *FileCredentialsIn) HasCatalog() bool`
+
+HasCatalog returns a boolean if a field has been set.
+
+### SetCatalogNil
+
+`func (o *FileCredentialsIn) SetCatalogNil(b bool)`
+
+ SetCatalogNil sets the value for Catalog to be an explicit nil
+
+### UnsetCatalog
+`func (o *FileCredentialsIn) UnsetCatalog()`
+
+UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+### GetWorkgroup
+
+`func (o *FileCredentialsIn) GetWorkgroup() string`
+
+GetWorkgroup returns the Workgroup field if non-nil, zero value otherwise.
+
+### GetWorkgroupOk
+
+`func (o *FileCredentialsIn) GetWorkgroupOk() (*string, bool)`
+
+GetWorkgroupOk returns a tuple with the Workgroup field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkgroup
+
+`func (o *FileCredentialsIn) SetWorkgroup(v string)`
+
+SetWorkgroup sets Workgroup field to given value.
+
+### HasWorkgroup
+
+`func (o *FileCredentialsIn) HasWorkgroup() bool`
+
+HasWorkgroup returns a boolean if a field has been set.
+
+### SetWorkgroupNil
+
+`func (o *FileCredentialsIn) SetWorkgroupNil(b bool)`
+
+ SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+
+### UnsetWorkgroup
+`func (o *FileCredentialsIn) UnsetWorkgroup()`
+
+UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
 ### GetFilePath
 
 `func (o *FileCredentialsIn) GetFilePath() string`

@@ -29,6 +29,10 @@ type GcpSecretManagerCredentialsValidateIn struct {
 	BqProjectId NullableString `json:"bq_project_id,omitempty"`
 	// Databricks SQL warehouse the connection runs queries on. Required for a `databricks-sql-warehouse` or `databricks-metastore-sql-warehouse` connection.
 	SqlWarehouseId NullableString `json:"sql_warehouse_id,omitempty"`
+	// Data catalog to query, for an `athena` or `presto` connection. Omit it to use the default, `AwsDataCatalog` for Athena.
+	Catalog NullableString `json:"catalog,omitempty"`
+	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
+	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Name of the GCP Secret Manager secret holding the connection's credentials.
 	GcpSecret string `json:"gcp_secret"`
 }
@@ -189,6 +193,92 @@ func (o *GcpSecretManagerCredentialsValidateIn) UnsetSqlWarehouseId() {
 	o.SqlWarehouseId.Unset()
 }
 
+// GetCatalog returns the Catalog field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GcpSecretManagerCredentialsValidateIn) GetCatalog() string {
+	if o == nil || IsNil(o.Catalog.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Catalog.Get()
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GcpSecretManagerCredentialsValidateIn) GetCatalogOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Catalog.Get(), o.Catalog.IsSet()
+}
+
+// HasCatalog returns a boolean if a field has been set.
+func (o *GcpSecretManagerCredentialsValidateIn) HasCatalog() bool {
+	if o != nil && o.Catalog.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalog gets a reference to the given NullableString and assigns it to the Catalog field.
+func (o *GcpSecretManagerCredentialsValidateIn) SetCatalog(v string) {
+	o.Catalog.Set(&v)
+}
+
+// SetCatalogNil sets the value for Catalog to be an explicit nil
+func (o *GcpSecretManagerCredentialsValidateIn) SetCatalogNil() {
+	o.Catalog.Set(nil)
+}
+
+// UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+func (o *GcpSecretManagerCredentialsValidateIn) UnsetCatalog() {
+	o.Catalog.Unset()
+}
+
+// GetWorkgroup returns the Workgroup field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GcpSecretManagerCredentialsValidateIn) GetWorkgroup() string {
+	if o == nil || IsNil(o.Workgroup.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Workgroup.Get()
+}
+
+// GetWorkgroupOk returns a tuple with the Workgroup field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GcpSecretManagerCredentialsValidateIn) GetWorkgroupOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workgroup.Get(), o.Workgroup.IsSet()
+}
+
+// HasWorkgroup returns a boolean if a field has been set.
+func (o *GcpSecretManagerCredentialsValidateIn) HasWorkgroup() bool {
+	if o != nil && o.Workgroup.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkgroup gets a reference to the given NullableString and assigns it to the Workgroup field.
+func (o *GcpSecretManagerCredentialsValidateIn) SetWorkgroup(v string) {
+	o.Workgroup.Set(&v)
+}
+
+// SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+func (o *GcpSecretManagerCredentialsValidateIn) SetWorkgroupNil() {
+	o.Workgroup.Set(nil)
+}
+
+// UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
+func (o *GcpSecretManagerCredentialsValidateIn) UnsetWorkgroup() {
+	o.Workgroup.Unset()
+}
+
 // GetGcpSecret returns the GcpSecret field value
 func (o *GcpSecretManagerCredentialsValidateIn) GetGcpSecret() string {
 	if o == nil {
@@ -230,6 +320,12 @@ func (o GcpSecretManagerCredentialsValidateIn) ToMap() (map[string]interface{}, 
 	}
 	if o.SqlWarehouseId.IsSet() {
 		toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	}
+	if o.Catalog.IsSet() {
+		toSerialize["catalog"] = o.Catalog.Get()
+	}
+	if o.Workgroup.IsSet() {
+		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
 	toSerialize["gcp_secret"] = o.GcpSecret
 	return toSerialize, nil

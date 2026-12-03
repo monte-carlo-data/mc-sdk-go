@@ -23,6 +23,10 @@ type EnvVarCredentialsPatch struct {
 	BqProjectId NullableString `json:"bq_project_id,omitempty"`
 	// Databricks SQL warehouse the connection runs queries on. Required for a `databricks-sql-warehouse` or `databricks-metastore-sql-warehouse` connection.
 	SqlWarehouseId NullableString `json:"sql_warehouse_id,omitempty"`
+	// Data catalog to query, for an `athena` or `presto` connection. Omit it to use the default, `AwsDataCatalog` for Athena.
+	Catalog NullableString `json:"catalog,omitempty"`
+	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
+	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Name of the environment variable on the deployment that holds the connection's credentials. Must start with `MCD_`.
 	EnvVarName NullableString `json:"env_var_name,omitempty"`
 	// AWS KMS key the variable's value is encrypted with. Omit it for a value stored in the clear.
@@ -132,6 +136,92 @@ func (o *EnvVarCredentialsPatch) UnsetSqlWarehouseId() {
 	o.SqlWarehouseId.Unset()
 }
 
+// GetCatalog returns the Catalog field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EnvVarCredentialsPatch) GetCatalog() string {
+	if o == nil || IsNil(o.Catalog.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Catalog.Get()
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EnvVarCredentialsPatch) GetCatalogOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Catalog.Get(), o.Catalog.IsSet()
+}
+
+// HasCatalog returns a boolean if a field has been set.
+func (o *EnvVarCredentialsPatch) HasCatalog() bool {
+	if o != nil && o.Catalog.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalog gets a reference to the given NullableString and assigns it to the Catalog field.
+func (o *EnvVarCredentialsPatch) SetCatalog(v string) {
+	o.Catalog.Set(&v)
+}
+
+// SetCatalogNil sets the value for Catalog to be an explicit nil
+func (o *EnvVarCredentialsPatch) SetCatalogNil() {
+	o.Catalog.Set(nil)
+}
+
+// UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+func (o *EnvVarCredentialsPatch) UnsetCatalog() {
+	o.Catalog.Unset()
+}
+
+// GetWorkgroup returns the Workgroup field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EnvVarCredentialsPatch) GetWorkgroup() string {
+	if o == nil || IsNil(o.Workgroup.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Workgroup.Get()
+}
+
+// GetWorkgroupOk returns a tuple with the Workgroup field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EnvVarCredentialsPatch) GetWorkgroupOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workgroup.Get(), o.Workgroup.IsSet()
+}
+
+// HasWorkgroup returns a boolean if a field has been set.
+func (o *EnvVarCredentialsPatch) HasWorkgroup() bool {
+	if o != nil && o.Workgroup.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkgroup gets a reference to the given NullableString and assigns it to the Workgroup field.
+func (o *EnvVarCredentialsPatch) SetWorkgroup(v string) {
+	o.Workgroup.Set(&v)
+}
+
+// SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+func (o *EnvVarCredentialsPatch) SetWorkgroupNil() {
+	o.Workgroup.Set(nil)
+}
+
+// UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
+func (o *EnvVarCredentialsPatch) UnsetWorkgroup() {
+	o.Workgroup.Unset()
+}
+
 // GetEnvVarName returns the EnvVarName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *EnvVarCredentialsPatch) GetEnvVarName() string {
 	if o == nil || IsNil(o.EnvVarName.Get()) {
@@ -233,6 +323,12 @@ func (o EnvVarCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	}
 	if o.SqlWarehouseId.IsSet() {
 		toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	}
+	if o.Catalog.IsSet() {
+		toSerialize["catalog"] = o.Catalog.Get()
+	}
+	if o.Workgroup.IsSet() {
+		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
 	if o.EnvVarName.IsSet() {
 		toSerialize["env_var_name"] = o.EnvVarName.Get()
