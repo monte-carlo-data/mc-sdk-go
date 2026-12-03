@@ -27,6 +27,8 @@ type MetricsQueryOut struct {
 	Rows [][]interface{} `json:"rows"`
 	// The time the data in this answer reflects. The data is refreshed periodically, not in real time, so later changes are not in it. Null when there is no data to answer from.
 	DataAsOf NullableTime `json:"data_as_of"`
+	// When the next refresh of the data starts. Its data is available a while after that. In the past when a refresh runs late. Null when it is not known.
+	NextDataAsOf NullableTime `json:"next_data_as_of"`
 	// True when more rows matched than `limit`. Add filters, narrow the time range or group by fewer dimensions. Raise `limit` only up to 10,000.
 	Truncated bool `json:"truncated"`
 	// The most rows this answer could hold, as asked for.
@@ -46,11 +48,12 @@ type _MetricsQueryOut MetricsQueryOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMetricsQueryOut(columns []string, rows [][]interface{}, dataAsOf NullableTime, truncated bool, limit int32, rowsReturned int32, totalRows NullableInt32, warnings []string) *MetricsQueryOut {
+func NewMetricsQueryOut(columns []string, rows [][]interface{}, dataAsOf NullableTime, nextDataAsOf NullableTime, truncated bool, limit int32, rowsReturned int32, totalRows NullableInt32, warnings []string) *MetricsQueryOut {
 	this := MetricsQueryOut{}
 	this.Columns = columns
 	this.Rows = rows
 	this.DataAsOf = dataAsOf
+	this.NextDataAsOf = nextDataAsOf
 	this.Truncated = truncated
 	this.Limit = limit
 	this.RowsReturned = rowsReturned
@@ -139,6 +142,32 @@ func (o *MetricsQueryOut) GetDataAsOfOk() (*time.Time, bool) {
 // SetDataAsOf sets field value
 func (o *MetricsQueryOut) SetDataAsOf(v time.Time) {
 	o.DataAsOf.Set(&v)
+}
+
+// GetNextDataAsOf returns the NextDataAsOf field value
+// If the value is explicit nil, the zero value for time.Time will be returned
+func (o *MetricsQueryOut) GetNextDataAsOf() time.Time {
+	if o == nil || o.NextDataAsOf.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return *o.NextDataAsOf.Get()
+}
+
+// GetNextDataAsOfOk returns a tuple with the NextDataAsOf field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MetricsQueryOut) GetNextDataAsOfOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NextDataAsOf.Get(), o.NextDataAsOf.IsSet()
+}
+
+// SetNextDataAsOf sets field value
+func (o *MetricsQueryOut) SetNextDataAsOf(v time.Time) {
+	o.NextDataAsOf.Set(&v)
 }
 
 // GetTruncated returns the Truncated field value
@@ -276,6 +305,7 @@ func (o MetricsQueryOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["columns"] = o.Columns
 	toSerialize["rows"] = o.Rows
 	toSerialize["data_as_of"] = o.DataAsOf.Get()
+	toSerialize["next_data_as_of"] = o.NextDataAsOf.Get()
 	toSerialize["truncated"] = o.Truncated
 	toSerialize["limit"] = o.Limit
 	toSerialize["rows_returned"] = o.RowsReturned
@@ -297,6 +327,7 @@ func (o *MetricsQueryOut) UnmarshalJSON(data []byte) (err error) {
 		"columns",
 		"rows",
 		"data_as_of",
+		"next_data_as_of",
 		"truncated",
 		"limit",
 		"rows_returned",
@@ -334,6 +365,7 @@ func (o *MetricsQueryOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "columns")
 		delete(additionalProperties, "rows")
 		delete(additionalProperties, "data_as_of")
+		delete(additionalProperties, "next_data_as_of")
 		delete(additionalProperties, "truncated")
 		delete(additionalProperties, "limit")
 		delete(additionalProperties, "rows_returned")
