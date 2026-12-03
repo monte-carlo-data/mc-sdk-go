@@ -33,6 +33,10 @@ type GcpSecretManagerCredentialsOut struct {
 	BqProjectId NullableString `json:"bq_project_id"`
 	// Databricks SQL warehouse the connection runs queries on. Null unless set.
 	SqlWarehouseId NullableString `json:"sql_warehouse_id"`
+	// Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.
+	Catalog NullableString `json:"catalog"`
+	// Athena workgroup to run queries in. Null means the `primary` workgroup.
+	Workgroup NullableString `json:"workgroup"`
 	// Name of the GCP Secret Manager secret holding the connection's credentials.
 	GcpSecret            string `json:"gcp_secret"`
 	AdditionalProperties map[string]interface{}
@@ -44,7 +48,7 @@ type _GcpSecretManagerCredentialsOut GcpSecretManagerCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGcpSecretManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, gcpSecret string) *GcpSecretManagerCredentialsOut {
+func NewGcpSecretManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, gcpSecret string) *GcpSecretManagerCredentialsOut {
 	this := GcpSecretManagerCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -52,6 +56,8 @@ func NewGcpSecretManagerCredentialsOut(id string, connectionType string, storage
 	this.CreatedTime = createdTime
 	this.BqProjectId = bqProjectId
 	this.SqlWarehouseId = sqlWarehouseId
+	this.Catalog = catalog
+	this.Workgroup = workgroup
 	this.GcpSecret = gcpSecret
 	return &this
 }
@@ -212,6 +218,58 @@ func (o *GcpSecretManagerCredentialsOut) SetSqlWarehouseId(v string) {
 	o.SqlWarehouseId.Set(&v)
 }
 
+// GetCatalog returns the Catalog field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GcpSecretManagerCredentialsOut) GetCatalog() string {
+	if o == nil || o.Catalog.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Catalog.Get()
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GcpSecretManagerCredentialsOut) GetCatalogOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Catalog.Get(), o.Catalog.IsSet()
+}
+
+// SetCatalog sets field value
+func (o *GcpSecretManagerCredentialsOut) SetCatalog(v string) {
+	o.Catalog.Set(&v)
+}
+
+// GetWorkgroup returns the Workgroup field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GcpSecretManagerCredentialsOut) GetWorkgroup() string {
+	if o == nil || o.Workgroup.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Workgroup.Get()
+}
+
+// GetWorkgroupOk returns a tuple with the Workgroup field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GcpSecretManagerCredentialsOut) GetWorkgroupOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workgroup.Get(), o.Workgroup.IsSet()
+}
+
+// SetWorkgroup sets field value
+func (o *GcpSecretManagerCredentialsOut) SetWorkgroup(v string) {
+	o.Workgroup.Set(&v)
+}
+
 // GetGcpSecret returns the GcpSecret field value
 func (o *GcpSecretManagerCredentialsOut) GetGcpSecret() string {
 	if o == nil {
@@ -252,6 +310,8 @@ func (o GcpSecretManagerCredentialsOut) ToMap() (map[string]interface{}, error) 
 	toSerialize["created_time"] = o.CreatedTime
 	toSerialize["bq_project_id"] = o.BqProjectId.Get()
 	toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	toSerialize["catalog"] = o.Catalog.Get()
+	toSerialize["workgroup"] = o.Workgroup.Get()
 	toSerialize["gcp_secret"] = o.GcpSecret
 
 	for key, value := range o.AdditionalProperties {
@@ -272,6 +332,8 @@ func (o *GcpSecretManagerCredentialsOut) UnmarshalJSON(data []byte) (err error) 
 		"created_time",
 		"bq_project_id",
 		"sql_warehouse_id",
+		"catalog",
+		"workgroup",
 		"gcp_secret",
 	}
 
@@ -308,6 +370,8 @@ func (o *GcpSecretManagerCredentialsOut) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "created_time")
 		delete(additionalProperties, "bq_project_id")
 		delete(additionalProperties, "sql_warehouse_id")
+		delete(additionalProperties, "catalog")
+		delete(additionalProperties, "workgroup")
 		delete(additionalProperties, "gcp_secret")
 		o.AdditionalProperties = additionalProperties
 	}

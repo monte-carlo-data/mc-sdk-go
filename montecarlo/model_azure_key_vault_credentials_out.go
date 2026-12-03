@@ -33,6 +33,10 @@ type AzureKeyVaultCredentialsOut struct {
 	BqProjectId NullableString `json:"bq_project_id"`
 	// Databricks SQL warehouse the connection runs queries on. Null unless set.
 	SqlWarehouseId NullableString `json:"sql_warehouse_id"`
+	// Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.
+	Catalog NullableString `json:"catalog"`
+	// Athena workgroup to run queries in. Null means the `primary` workgroup.
+	Workgroup NullableString `json:"workgroup"`
 	// Name of the Azure Key Vault secret holding the connection's credentials.
 	AkvSecret string `json:"akv_secret"`
 	// Name of the key vault. Null when unset.
@@ -48,7 +52,7 @@ type _AzureKeyVaultCredentialsOut AzureKeyVaultCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAzureKeyVaultCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, akvSecret string, akvVaultName NullableString, akvVaultUrl NullableString) *AzureKeyVaultCredentialsOut {
+func NewAzureKeyVaultCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, akvSecret string, akvVaultName NullableString, akvVaultUrl NullableString) *AzureKeyVaultCredentialsOut {
 	this := AzureKeyVaultCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -56,6 +60,8 @@ func NewAzureKeyVaultCredentialsOut(id string, connectionType string, storageTyp
 	this.CreatedTime = createdTime
 	this.BqProjectId = bqProjectId
 	this.SqlWarehouseId = sqlWarehouseId
+	this.Catalog = catalog
+	this.Workgroup = workgroup
 	this.AkvSecret = akvSecret
 	this.AkvVaultName = akvVaultName
 	this.AkvVaultUrl = akvVaultUrl
@@ -218,6 +224,58 @@ func (o *AzureKeyVaultCredentialsOut) SetSqlWarehouseId(v string) {
 	o.SqlWarehouseId.Set(&v)
 }
 
+// GetCatalog returns the Catalog field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AzureKeyVaultCredentialsOut) GetCatalog() string {
+	if o == nil || o.Catalog.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Catalog.Get()
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AzureKeyVaultCredentialsOut) GetCatalogOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Catalog.Get(), o.Catalog.IsSet()
+}
+
+// SetCatalog sets field value
+func (o *AzureKeyVaultCredentialsOut) SetCatalog(v string) {
+	o.Catalog.Set(&v)
+}
+
+// GetWorkgroup returns the Workgroup field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AzureKeyVaultCredentialsOut) GetWorkgroup() string {
+	if o == nil || o.Workgroup.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Workgroup.Get()
+}
+
+// GetWorkgroupOk returns a tuple with the Workgroup field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AzureKeyVaultCredentialsOut) GetWorkgroupOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workgroup.Get(), o.Workgroup.IsSet()
+}
+
+// SetWorkgroup sets field value
+func (o *AzureKeyVaultCredentialsOut) SetWorkgroup(v string) {
+	o.Workgroup.Set(&v)
+}
+
 // GetAkvSecret returns the AkvSecret field value
 func (o *AzureKeyVaultCredentialsOut) GetAkvSecret() string {
 	if o == nil {
@@ -310,6 +368,8 @@ func (o AzureKeyVaultCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_time"] = o.CreatedTime
 	toSerialize["bq_project_id"] = o.BqProjectId.Get()
 	toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	toSerialize["catalog"] = o.Catalog.Get()
+	toSerialize["workgroup"] = o.Workgroup.Get()
 	toSerialize["akv_secret"] = o.AkvSecret
 	toSerialize["akv_vault_name"] = o.AkvVaultName.Get()
 	toSerialize["akv_vault_url"] = o.AkvVaultUrl.Get()
@@ -332,6 +392,8 @@ func (o *AzureKeyVaultCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"created_time",
 		"bq_project_id",
 		"sql_warehouse_id",
+		"catalog",
+		"workgroup",
 		"akv_secret",
 		"akv_vault_name",
 		"akv_vault_url",
@@ -370,6 +432,8 @@ func (o *AzureKeyVaultCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "created_time")
 		delete(additionalProperties, "bq_project_id")
 		delete(additionalProperties, "sql_warehouse_id")
+		delete(additionalProperties, "catalog")
+		delete(additionalProperties, "workgroup")
 		delete(additionalProperties, "akv_secret")
 		delete(additionalProperties, "akv_vault_name")
 		delete(additionalProperties, "akv_vault_url")

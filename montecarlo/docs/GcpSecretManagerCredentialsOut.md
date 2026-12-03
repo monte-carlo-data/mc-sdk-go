@@ -10,13 +10,15 @@ Name | Type | Description | Notes
 **CreatedTime** | **time.Time** | When the credentials were created. | 
 **BqProjectId** | **NullableString** | BigQuery project the connection reads from. Null unless set. | 
 **SqlWarehouseId** | **NullableString** | Databricks SQL warehouse the connection runs queries on. Null unless set. | 
+**Catalog** | **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Null means the default: &#x60;AwsDataCatalog&#x60; for Athena. | 
+**Workgroup** | **NullableString** | Athena workgroup to run queries in. Null means the &#x60;primary&#x60; workgroup. | 
 **GcpSecret** | **string** | Name of the GCP Secret Manager secret holding the connection&#39;s credentials. | 
 
 ## Methods
 
 ### NewGcpSecretManagerCredentialsOut
 
-`func NewGcpSecretManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, gcpSecret string, ) *GcpSecretManagerCredentialsOut`
+`func NewGcpSecretManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, gcpSecret string, ) *GcpSecretManagerCredentialsOut`
 
 NewGcpSecretManagerCredentialsOut instantiates a new GcpSecretManagerCredentialsOut object
 This constructor will assign default values to properties that have it defined,
@@ -171,6 +173,66 @@ SetSqlWarehouseId sets SqlWarehouseId field to given value.
 `func (o *GcpSecretManagerCredentialsOut) UnsetSqlWarehouseId()`
 
 UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
+### GetCatalog
+
+`func (o *GcpSecretManagerCredentialsOut) GetCatalog() string`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *GcpSecretManagerCredentialsOut) GetCatalogOk() (*string, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *GcpSecretManagerCredentialsOut) SetCatalog(v string)`
+
+SetCatalog sets Catalog field to given value.
+
+
+### SetCatalogNil
+
+`func (o *GcpSecretManagerCredentialsOut) SetCatalogNil(b bool)`
+
+ SetCatalogNil sets the value for Catalog to be an explicit nil
+
+### UnsetCatalog
+`func (o *GcpSecretManagerCredentialsOut) UnsetCatalog()`
+
+UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+### GetWorkgroup
+
+`func (o *GcpSecretManagerCredentialsOut) GetWorkgroup() string`
+
+GetWorkgroup returns the Workgroup field if non-nil, zero value otherwise.
+
+### GetWorkgroupOk
+
+`func (o *GcpSecretManagerCredentialsOut) GetWorkgroupOk() (*string, bool)`
+
+GetWorkgroupOk returns a tuple with the Workgroup field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkgroup
+
+`func (o *GcpSecretManagerCredentialsOut) SetWorkgroup(v string)`
+
+SetWorkgroup sets Workgroup field to given value.
+
+
+### SetWorkgroupNil
+
+`func (o *GcpSecretManagerCredentialsOut) SetWorkgroupNil(b bool)`
+
+ SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+
+### UnsetWorkgroup
+`func (o *GcpSecretManagerCredentialsOut) UnsetWorkgroup()`
+
+UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
 ### GetGcpSecret
 
 `func (o *GcpSecretManagerCredentialsOut) GetGcpSecret() string`

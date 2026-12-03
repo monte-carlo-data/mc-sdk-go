@@ -33,6 +33,10 @@ type EnvVarCredentialsOut struct {
 	BqProjectId NullableString `json:"bq_project_id"`
 	// Databricks SQL warehouse the connection runs queries on. Null unless set.
 	SqlWarehouseId NullableString `json:"sql_warehouse_id"`
+	// Data catalog to query, for an `athena` or `presto` connection. Null means the default: `AwsDataCatalog` for Athena.
+	Catalog NullableString `json:"catalog"`
+	// Athena workgroup to run queries in. Null means the `primary` workgroup.
+	Workgroup NullableString `json:"workgroup"`
 	// Name of the environment variable on the deployment that holds the connection's credentials. Must start with `MCD_`.
 	EnvVarName string `json:"env_var_name"`
 	// AWS KMS key the value is encrypted with. Null for a value in the clear.
@@ -46,7 +50,7 @@ type _EnvVarCredentialsOut EnvVarCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEnvVarCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, envVarName string, kmsKeyId NullableString) *EnvVarCredentialsOut {
+func NewEnvVarCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, envVarName string, kmsKeyId NullableString) *EnvVarCredentialsOut {
 	this := EnvVarCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -54,6 +58,8 @@ func NewEnvVarCredentialsOut(id string, connectionType string, storageType Crede
 	this.CreatedTime = createdTime
 	this.BqProjectId = bqProjectId
 	this.SqlWarehouseId = sqlWarehouseId
+	this.Catalog = catalog
+	this.Workgroup = workgroup
 	this.EnvVarName = envVarName
 	this.KmsKeyId = kmsKeyId
 	return &this
@@ -215,6 +221,58 @@ func (o *EnvVarCredentialsOut) SetSqlWarehouseId(v string) {
 	o.SqlWarehouseId.Set(&v)
 }
 
+// GetCatalog returns the Catalog field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *EnvVarCredentialsOut) GetCatalog() string {
+	if o == nil || o.Catalog.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Catalog.Get()
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EnvVarCredentialsOut) GetCatalogOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Catalog.Get(), o.Catalog.IsSet()
+}
+
+// SetCatalog sets field value
+func (o *EnvVarCredentialsOut) SetCatalog(v string) {
+	o.Catalog.Set(&v)
+}
+
+// GetWorkgroup returns the Workgroup field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *EnvVarCredentialsOut) GetWorkgroup() string {
+	if o == nil || o.Workgroup.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.Workgroup.Get()
+}
+
+// GetWorkgroupOk returns a tuple with the Workgroup field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EnvVarCredentialsOut) GetWorkgroupOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Workgroup.Get(), o.Workgroup.IsSet()
+}
+
+// SetWorkgroup sets field value
+func (o *EnvVarCredentialsOut) SetWorkgroup(v string) {
+	o.Workgroup.Set(&v)
+}
+
 // GetEnvVarName returns the EnvVarName field value
 func (o *EnvVarCredentialsOut) GetEnvVarName() string {
 	if o == nil {
@@ -281,6 +339,8 @@ func (o EnvVarCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["created_time"] = o.CreatedTime
 	toSerialize["bq_project_id"] = o.BqProjectId.Get()
 	toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	toSerialize["catalog"] = o.Catalog.Get()
+	toSerialize["workgroup"] = o.Workgroup.Get()
 	toSerialize["env_var_name"] = o.EnvVarName
 	toSerialize["kms_key_id"] = o.KmsKeyId.Get()
 
@@ -302,6 +362,8 @@ func (o *EnvVarCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"created_time",
 		"bq_project_id",
 		"sql_warehouse_id",
+		"catalog",
+		"workgroup",
 		"env_var_name",
 		"kms_key_id",
 	}
@@ -339,6 +401,8 @@ func (o *EnvVarCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "created_time")
 		delete(additionalProperties, "bq_project_id")
 		delete(additionalProperties, "sql_warehouse_id")
+		delete(additionalProperties, "catalog")
+		delete(additionalProperties, "workgroup")
 		delete(additionalProperties, "env_var_name")
 		delete(additionalProperties, "kms_key_id")
 		o.AdditionalProperties = additionalProperties

@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **CreatedTime** | **time.Time** | When the credentials were created. | 
 **BqProjectId** | **NullableString** | BigQuery project the connection reads from. Null unless set. | 
 **SqlWarehouseId** | **NullableString** | Databricks SQL warehouse the connection runs queries on. Null unless set. | 
+**Catalog** | **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Null means the default: &#x60;AwsDataCatalog&#x60; for Athena. | 
+**Workgroup** | **NullableString** | Athena workgroup to run queries in. Null means the &#x60;primary&#x60; workgroup. | 
 **AwsSecret** | **string** | Name or ARN of the AWS Secrets Manager secret holding the connection&#39;s credentials. | 
 **AwsRegion** | **NullableString** | AWS region of the secret. Null when unset. | 
 **AssumableRole** | **NullableString** | ARN of the role the deployment assumes to read the secret. Null when unset. | 
@@ -19,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewAwsSecretsManagerCredentialsOut
 
-`func NewAwsSecretsManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, awsSecret string, awsRegion NullableString, assumableRole NullableString, externalId NullableString, ) *AwsSecretsManagerCredentialsOut`
+`func NewAwsSecretsManagerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, bqProjectId NullableString, sqlWarehouseId NullableString, catalog NullableString, workgroup NullableString, awsSecret string, awsRegion NullableString, assumableRole NullableString, externalId NullableString, ) *AwsSecretsManagerCredentialsOut`
 
 NewAwsSecretsManagerCredentialsOut instantiates a new AwsSecretsManagerCredentialsOut object
 This constructor will assign default values to properties that have it defined,
@@ -174,6 +176,66 @@ SetSqlWarehouseId sets SqlWarehouseId field to given value.
 `func (o *AwsSecretsManagerCredentialsOut) UnsetSqlWarehouseId()`
 
 UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
+### GetCatalog
+
+`func (o *AwsSecretsManagerCredentialsOut) GetCatalog() string`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *AwsSecretsManagerCredentialsOut) GetCatalogOk() (*string, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *AwsSecretsManagerCredentialsOut) SetCatalog(v string)`
+
+SetCatalog sets Catalog field to given value.
+
+
+### SetCatalogNil
+
+`func (o *AwsSecretsManagerCredentialsOut) SetCatalogNil(b bool)`
+
+ SetCatalogNil sets the value for Catalog to be an explicit nil
+
+### UnsetCatalog
+`func (o *AwsSecretsManagerCredentialsOut) UnsetCatalog()`
+
+UnsetCatalog ensures that no value is present for Catalog, not even an explicit nil
+### GetWorkgroup
+
+`func (o *AwsSecretsManagerCredentialsOut) GetWorkgroup() string`
+
+GetWorkgroup returns the Workgroup field if non-nil, zero value otherwise.
+
+### GetWorkgroupOk
+
+`func (o *AwsSecretsManagerCredentialsOut) GetWorkgroupOk() (*string, bool)`
+
+GetWorkgroupOk returns a tuple with the Workgroup field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkgroup
+
+`func (o *AwsSecretsManagerCredentialsOut) SetWorkgroup(v string)`
+
+SetWorkgroup sets Workgroup field to given value.
+
+
+### SetWorkgroupNil
+
+`func (o *AwsSecretsManagerCredentialsOut) SetWorkgroupNil(b bool)`
+
+ SetWorkgroupNil sets the value for Workgroup to be an explicit nil
+
+### UnsetWorkgroup
+`func (o *AwsSecretsManagerCredentialsOut) UnsetWorkgroup()`
+
+UnsetWorkgroup ensures that no value is present for Workgroup, not even an explicit nil
 ### GetAwsSecret
 
 `func (o *AwsSecretsManagerCredentialsOut) GetAwsSecret() string`
