@@ -2683,7 +2683,7 @@ import (
 )
 
 func main() {
-	redshiftCredentialsIn := *openapiclient.NewRedshiftCredentialsIn("Host_example", int32(123), "User_example", "Password_example", "DbName_example") // RedshiftCredentialsIn | 
+	redshiftCredentialsIn := *openapiclient.NewRedshiftCredentialsIn("Host_example", int32(123), "DbName_example") // RedshiftCredentialsIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -18041,7 +18041,7 @@ import (
 )
 
 func main() {
-	redshiftCredentialsValidateIn := *openapiclient.NewRedshiftCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "User_example", "Password_example", "DbName_example") // RedshiftCredentialsValidateIn | 
+	redshiftCredentialsValidateIn := *openapiclient.NewRedshiftCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "DbName_example") // RedshiftCredentialsValidateIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

@@ -320,6 +320,7 @@ docs/PrestoCredentialsIn.md
 docs/PrestoCredentialsOut.md
 docs/PrestoCredentialsPatch.md
 docs/ProblemOut.md
+docs/RedshiftAuthType.md
 docs/RedshiftCredentialsChangeValidateIn.md
 docs/RedshiftCredentialsIn.md
 docs/RedshiftCredentialsOut.md
@@ -693,6 +694,7 @@ model_presto_credentials_in.go
 model_presto_credentials_out.go
 model_presto_credentials_patch.go
 model_problem_out.go
+model_redshift_auth_type.go
 model_redshift_credentials_change_validate_in.go
 model_redshift_credentials_in.go
 model_redshift_credentials_out.go

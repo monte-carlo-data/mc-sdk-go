@@ -35,8 +35,8 @@ type RedshiftCredentialsOut struct {
 	Port int32 `json:"port"`
 	// Redshift database to connect to.
 	DbName string `json:"db_name"`
-	// Database user Monte Carlo logs in as.
-	User string `json:"user"`
+	// Database user Monte Carlo signs in as. Required with `password`. Optional with `iam` and `iam_assume_role`: without one, Monte Carlo signs in as the IAM identity. Null when none is set.
+	User NullableString `json:"user"`
 	// PEM text of the CA certificate the server's certificate is checked against. Null when none is set.
 	SslCaData NullableString `json:"ssl_ca_data"`
 	// Connect without TLS. Null when unset.
@@ -47,7 +47,19 @@ type RedshiftCredentialsOut struct {
 	SslVerifyIdentity NullableBool `json:"ssl_verify_identity"`
 	// Encrypt the connection without checking the server's certificate. Null when unset.
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification"`
-	AdditionalProperties    map[string]interface{}
+	// How Monte Carlo signs in. `password` uses `user` and `password`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first.
+	AuthType RedshiftAuthType `json:"auth_type"`
+	// ARN of the IAM role in your AWS account to assume. Required with `iam_assume_role`, and refused with `password` and `iam`. Null unless set.
+	AssumableRole NullableString `json:"assumable_role"`
+	// External id your role's trust policy requires, if it requires one. Only with `iam_assume_role`, and refused with `password` and `iam`. Null unless set.
+	ExternalId NullableString `json:"external_id"`
+	// AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from `host`. Null unless set.
+	AwsRegion NullableString `json:"aws_region"`
+	// Provisioned cluster identifier, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `workgroup_name`. Null unless set.
+	ClusterIdentifier NullableString `json:"cluster_identifier"`
+	// Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `cluster_identifier`. Null unless set.
+	WorkgroupName        NullableString `json:"workgroup_name"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RedshiftCredentialsOut RedshiftCredentialsOut
@@ -56,7 +68,7 @@ type _RedshiftCredentialsOut RedshiftCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRedshiftCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user string, sslCaData NullableString, sslDisabled NullableBool, sslVerifyCert NullableBool, sslVerifyIdentity NullableBool, sslSkipCertVerification NullableBool) *RedshiftCredentialsOut {
+func NewRedshiftCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user NullableString, sslCaData NullableString, sslDisabled NullableBool, sslVerifyCert NullableBool, sslVerifyIdentity NullableBool, sslSkipCertVerification NullableBool, authType RedshiftAuthType, assumableRole NullableString, externalId NullableString, awsRegion NullableString, clusterIdentifier NullableString, workgroupName NullableString) *RedshiftCredentialsOut {
 	this := RedshiftCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -71,6 +83,12 @@ func NewRedshiftCredentialsOut(id string, connectionType string, storageType Cre
 	this.SslVerifyCert = sslVerifyCert
 	this.SslVerifyIdentity = sslVerifyIdentity
 	this.SslSkipCertVerification = sslSkipCertVerification
+	this.AuthType = authType
+	this.AssumableRole = assumableRole
+	this.ExternalId = externalId
+	this.AwsRegion = awsRegion
+	this.ClusterIdentifier = clusterIdentifier
+	this.WorkgroupName = workgroupName
 	return &this
 }
 
@@ -251,27 +269,29 @@ func (o *RedshiftCredentialsOut) SetDbName(v string) {
 }
 
 // GetUser returns the User field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *RedshiftCredentialsOut) GetUser() string {
-	if o == nil {
+	if o == nil || o.User.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.User
+	return *o.User.Get()
 }
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RedshiftCredentialsOut) GetUserOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.User, true
+	return o.User.Get(), o.User.IsSet()
 }
 
 // SetUser sets field value
 func (o *RedshiftCredentialsOut) SetUser(v string) {
-	o.User = v
+	o.User.Set(&v)
 }
 
 // GetSslCaData returns the SslCaData field value
@@ -404,6 +424,160 @@ func (o *RedshiftCredentialsOut) SetSslSkipCertVerification(v bool) {
 	o.SslSkipCertVerification.Set(&v)
 }
 
+// GetAuthType returns the AuthType field value
+func (o *RedshiftCredentialsOut) GetAuthType() RedshiftAuthType {
+	if o == nil {
+		var ret RedshiftAuthType
+		return ret
+	}
+
+	return o.AuthType
+}
+
+// GetAuthTypeOk returns a tuple with the AuthType field value
+// and a boolean to check if the value has been set.
+func (o *RedshiftCredentialsOut) GetAuthTypeOk() (*RedshiftAuthType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AuthType, true
+}
+
+// SetAuthType sets field value
+func (o *RedshiftCredentialsOut) SetAuthType(v RedshiftAuthType) {
+	o.AuthType = v
+}
+
+// GetAssumableRole returns the AssumableRole field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *RedshiftCredentialsOut) GetAssumableRole() string {
+	if o == nil || o.AssumableRole.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.AssumableRole.Get()
+}
+
+// GetAssumableRoleOk returns a tuple with the AssumableRole field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsOut) GetAssumableRoleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AssumableRole.Get(), o.AssumableRole.IsSet()
+}
+
+// SetAssumableRole sets field value
+func (o *RedshiftCredentialsOut) SetAssumableRole(v string) {
+	o.AssumableRole.Set(&v)
+}
+
+// GetExternalId returns the ExternalId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *RedshiftCredentialsOut) GetExternalId() string {
+	if o == nil || o.ExternalId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsOut) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// SetExternalId sets field value
+func (o *RedshiftCredentialsOut) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+
+// GetAwsRegion returns the AwsRegion field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *RedshiftCredentialsOut) GetAwsRegion() string {
+	if o == nil || o.AwsRegion.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.AwsRegion.Get()
+}
+
+// GetAwsRegionOk returns a tuple with the AwsRegion field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsOut) GetAwsRegionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AwsRegion.Get(), o.AwsRegion.IsSet()
+}
+
+// SetAwsRegion sets field value
+func (o *RedshiftCredentialsOut) SetAwsRegion(v string) {
+	o.AwsRegion.Set(&v)
+}
+
+// GetClusterIdentifier returns the ClusterIdentifier field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *RedshiftCredentialsOut) GetClusterIdentifier() string {
+	if o == nil || o.ClusterIdentifier.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.ClusterIdentifier.Get()
+}
+
+// GetClusterIdentifierOk returns a tuple with the ClusterIdentifier field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsOut) GetClusterIdentifierOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ClusterIdentifier.Get(), o.ClusterIdentifier.IsSet()
+}
+
+// SetClusterIdentifier sets field value
+func (o *RedshiftCredentialsOut) SetClusterIdentifier(v string) {
+	o.ClusterIdentifier.Set(&v)
+}
+
+// GetWorkgroupName returns the WorkgroupName field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *RedshiftCredentialsOut) GetWorkgroupName() string {
+	if o == nil || o.WorkgroupName.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.WorkgroupName.Get()
+}
+
+// GetWorkgroupNameOk returns a tuple with the WorkgroupName field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsOut) GetWorkgroupNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkgroupName.Get(), o.WorkgroupName.IsSet()
+}
+
+// SetWorkgroupName sets field value
+func (o *RedshiftCredentialsOut) SetWorkgroupName(v string) {
+	o.WorkgroupName.Set(&v)
+}
+
 func (o RedshiftCredentialsOut) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -421,12 +595,18 @@ func (o RedshiftCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["host"] = o.Host
 	toSerialize["port"] = o.Port
 	toSerialize["db_name"] = o.DbName
-	toSerialize["user"] = o.User
+	toSerialize["user"] = o.User.Get()
 	toSerialize["ssl_ca_data"] = o.SslCaData.Get()
 	toSerialize["ssl_disabled"] = o.SslDisabled.Get()
 	toSerialize["ssl_verify_cert"] = o.SslVerifyCert.Get()
 	toSerialize["ssl_verify_identity"] = o.SslVerifyIdentity.Get()
 	toSerialize["ssl_skip_cert_verification"] = o.SslSkipCertVerification.Get()
+	toSerialize["auth_type"] = o.AuthType
+	toSerialize["assumable_role"] = o.AssumableRole.Get()
+	toSerialize["external_id"] = o.ExternalId.Get()
+	toSerialize["aws_region"] = o.AwsRegion.Get()
+	toSerialize["cluster_identifier"] = o.ClusterIdentifier.Get()
+	toSerialize["workgroup_name"] = o.WorkgroupName.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -453,6 +633,12 @@ func (o *RedshiftCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"ssl_verify_cert",
 		"ssl_verify_identity",
 		"ssl_skip_cert_verification",
+		"auth_type",
+		"assumable_role",
+		"external_id",
+		"aws_region",
+		"cluster_identifier",
+		"workgroup_name",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -495,6 +681,12 @@ func (o *RedshiftCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ssl_verify_cert")
 		delete(additionalProperties, "ssl_verify_identity")
 		delete(additionalProperties, "ssl_skip_cert_verification")
+		delete(additionalProperties, "auth_type")
+		delete(additionalProperties, "assumable_role")
+		delete(additionalProperties, "external_id")
+		delete(additionalProperties, "aws_region")
+		delete(additionalProperties, "cluster_identifier")
+		delete(additionalProperties, "workgroup_name")
 		o.AdditionalProperties = additionalProperties
 	}
 

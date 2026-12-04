@@ -27,10 +27,10 @@ type RedshiftCredentialsValidateIn struct {
 	Host string `json:"host"`
 	// Port the database listens on.
 	Port int32 `json:"port"`
-	// Database user Monte Carlo logs in as.
-	User string `json:"user"`
-	// Password of the database user. Used for this check and not kept.
-	Password string `json:"password"`
+	// Database user Monte Carlo signs in as. Required with `password`. Optional with `iam` and `iam_assume_role`: without one, Monte Carlo signs in as the IAM identity.
+	User NullableString `json:"user,omitempty"`
+	// Password of the database user. Required with `password`, and refused otherwise. Used for this check and not kept.
+	Password NullableString `json:"password,omitempty"`
 	// PEM text of the CA certificate the server's certificate is checked against.
 	SslCaData NullableString `json:"ssl_ca_data,omitempty"`
 	// Connect without TLS.
@@ -43,6 +43,18 @@ type RedshiftCredentialsValidateIn struct {
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification,omitempty"`
 	// Redshift database to connect to.
 	DbName string `json:"db_name"`
+	// How Monte Carlo signs in. `password` uses `user` and `password`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first. Omit it for `password`.
+	AuthType NullableRedshiftAuthType `json:"auth_type,omitempty"`
+	// ARN of the IAM role in your AWS account to assume. Required with `iam_assume_role`, and refused with `password` and `iam`.
+	AssumableRole NullableString `json:"assumable_role,omitempty" validate:"regexp=^arn:(aws[a-zA-Z-]*)?:iam::\\\\d{12}:role\\/.+$"`
+	// External id your role's trust policy requires, if it requires one. Only with `iam_assume_role`, and refused with `password` and `iam`.
+	ExternalId NullableString `json:"external_id,omitempty"`
+	// AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from `host`. Refused with `password`.
+	AwsRegion NullableString `json:"aws_region,omitempty" validate:"regexp=^[a-z]{2,4}(-[a-z]+)+-\\\\d+$"`
+	// Provisioned cluster identifier, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `workgroup_name`. Refused with `password`.
+	ClusterIdentifier NullableString `json:"cluster_identifier,omitempty" validate:"regexp=^[a-z0-9][a-z0-9-]{0,63}$"`
+	// Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `cluster_identifier`. Refused with `password`.
+	WorkgroupName NullableString `json:"workgroup_name,omitempty" validate:"regexp=^[a-z0-9][a-z0-9-]{0,63}$"`
 }
 
 type _RedshiftCredentialsValidateIn RedshiftCredentialsValidateIn
@@ -51,13 +63,11 @@ type _RedshiftCredentialsValidateIn RedshiftCredentialsValidateIn
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRedshiftCredentialsValidateIn(deploymentId string, host string, port int32, user string, password string, dbName string) *RedshiftCredentialsValidateIn {
+func NewRedshiftCredentialsValidateIn(deploymentId string, host string, port int32, dbName string) *RedshiftCredentialsValidateIn {
 	this := RedshiftCredentialsValidateIn{}
 	this.DeploymentId = deploymentId
 	this.Host = host
 	this.Port = port
-	this.User = user
-	this.Password = password
 	this.DbName = dbName
 	return &this
 }
@@ -142,52 +152,90 @@ func (o *RedshiftCredentialsValidateIn) SetPort(v int32) {
 	o.Port = v
 }
 
-// GetUser returns the User field value
+// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RedshiftCredentialsValidateIn) GetUser() string {
-	if o == nil {
+	if o == nil || IsNil(o.User.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.User
+	return *o.User.Get()
 }
 
-// GetUserOk returns a tuple with the User field value
+// GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RedshiftCredentialsValidateIn) GetUserOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.User, true
+	return o.User.Get(), o.User.IsSet()
 }
 
-// SetUser sets field value
+// HasUser returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasUser() bool {
+	if o != nil && o.User.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUser gets a reference to the given NullableString and assigns it to the User field.
 func (o *RedshiftCredentialsValidateIn) SetUser(v string) {
-	o.User = v
+	o.User.Set(&v)
 }
 
-// GetPassword returns the Password field value
+// SetUserNil sets the value for User to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetUserNil() {
+	o.User.Set(nil)
+}
+
+// UnsetUser ensures that no value is present for User, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetUser() {
+	o.User.Unset()
+}
+
+// GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RedshiftCredentialsValidateIn) GetPassword() string {
-	if o == nil {
+	if o == nil || IsNil(o.Password.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Password
+	return *o.Password.Get()
 }
 
-// GetPasswordOk returns a tuple with the Password field value
+// GetPasswordOk returns a tuple with the Password field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RedshiftCredentialsValidateIn) GetPasswordOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Password, true
+	return o.Password.Get(), o.Password.IsSet()
 }
 
-// SetPassword sets field value
+// HasPassword returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasPassword() bool {
+	if o != nil && o.Password.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPassword gets a reference to the given NullableString and assigns it to the Password field.
 func (o *RedshiftCredentialsValidateIn) SetPassword(v string) {
-	o.Password = v
+	o.Password.Set(&v)
+}
+
+// SetPasswordNil sets the value for Password to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetPasswordNil() {
+	o.Password.Set(nil)
+}
+
+// UnsetPassword ensures that no value is present for Password, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetPassword() {
+	o.Password.Unset()
 }
 
 // GetSslCaData returns the SslCaData field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -429,6 +477,264 @@ func (o *RedshiftCredentialsValidateIn) SetDbName(v string) {
 	o.DbName = v
 }
 
+// GetAuthType returns the AuthType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RedshiftCredentialsValidateIn) GetAuthType() RedshiftAuthType {
+	if o == nil || IsNil(o.AuthType.Get()) {
+		var ret RedshiftAuthType
+		return ret
+	}
+	return *o.AuthType.Get()
+}
+
+// GetAuthTypeOk returns a tuple with the AuthType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsValidateIn) GetAuthTypeOk() (*RedshiftAuthType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AuthType.Get(), o.AuthType.IsSet()
+}
+
+// HasAuthType returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasAuthType() bool {
+	if o != nil && o.AuthType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthType gets a reference to the given NullableRedshiftAuthType and assigns it to the AuthType field.
+func (o *RedshiftCredentialsValidateIn) SetAuthType(v RedshiftAuthType) {
+	o.AuthType.Set(&v)
+}
+
+// SetAuthTypeNil sets the value for AuthType to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetAuthTypeNil() {
+	o.AuthType.Set(nil)
+}
+
+// UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetAuthType() {
+	o.AuthType.Unset()
+}
+
+// GetAssumableRole returns the AssumableRole field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RedshiftCredentialsValidateIn) GetAssumableRole() string {
+	if o == nil || IsNil(o.AssumableRole.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AssumableRole.Get()
+}
+
+// GetAssumableRoleOk returns a tuple with the AssumableRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsValidateIn) GetAssumableRoleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AssumableRole.Get(), o.AssumableRole.IsSet()
+}
+
+// HasAssumableRole returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasAssumableRole() bool {
+	if o != nil && o.AssumableRole.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssumableRole gets a reference to the given NullableString and assigns it to the AssumableRole field.
+func (o *RedshiftCredentialsValidateIn) SetAssumableRole(v string) {
+	o.AssumableRole.Set(&v)
+}
+
+// SetAssumableRoleNil sets the value for AssumableRole to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetAssumableRoleNil() {
+	o.AssumableRole.Set(nil)
+}
+
+// UnsetAssumableRole ensures that no value is present for AssumableRole, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetAssumableRole() {
+	o.AssumableRole.Unset()
+}
+
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RedshiftCredentialsValidateIn) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsValidateIn) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *RedshiftCredentialsValidateIn) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetExternalId() {
+	o.ExternalId.Unset()
+}
+
+// GetAwsRegion returns the AwsRegion field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RedshiftCredentialsValidateIn) GetAwsRegion() string {
+	if o == nil || IsNil(o.AwsRegion.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AwsRegion.Get()
+}
+
+// GetAwsRegionOk returns a tuple with the AwsRegion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsValidateIn) GetAwsRegionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AwsRegion.Get(), o.AwsRegion.IsSet()
+}
+
+// HasAwsRegion returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasAwsRegion() bool {
+	if o != nil && o.AwsRegion.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAwsRegion gets a reference to the given NullableString and assigns it to the AwsRegion field.
+func (o *RedshiftCredentialsValidateIn) SetAwsRegion(v string) {
+	o.AwsRegion.Set(&v)
+}
+
+// SetAwsRegionNil sets the value for AwsRegion to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetAwsRegionNil() {
+	o.AwsRegion.Set(nil)
+}
+
+// UnsetAwsRegion ensures that no value is present for AwsRegion, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetAwsRegion() {
+	o.AwsRegion.Unset()
+}
+
+// GetClusterIdentifier returns the ClusterIdentifier field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RedshiftCredentialsValidateIn) GetClusterIdentifier() string {
+	if o == nil || IsNil(o.ClusterIdentifier.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ClusterIdentifier.Get()
+}
+
+// GetClusterIdentifierOk returns a tuple with the ClusterIdentifier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsValidateIn) GetClusterIdentifierOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ClusterIdentifier.Get(), o.ClusterIdentifier.IsSet()
+}
+
+// HasClusterIdentifier returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasClusterIdentifier() bool {
+	if o != nil && o.ClusterIdentifier.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClusterIdentifier gets a reference to the given NullableString and assigns it to the ClusterIdentifier field.
+func (o *RedshiftCredentialsValidateIn) SetClusterIdentifier(v string) {
+	o.ClusterIdentifier.Set(&v)
+}
+
+// SetClusterIdentifierNil sets the value for ClusterIdentifier to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetClusterIdentifierNil() {
+	o.ClusterIdentifier.Set(nil)
+}
+
+// UnsetClusterIdentifier ensures that no value is present for ClusterIdentifier, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetClusterIdentifier() {
+	o.ClusterIdentifier.Unset()
+}
+
+// GetWorkgroupName returns the WorkgroupName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RedshiftCredentialsValidateIn) GetWorkgroupName() string {
+	if o == nil || IsNil(o.WorkgroupName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.WorkgroupName.Get()
+}
+
+// GetWorkgroupNameOk returns a tuple with the WorkgroupName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RedshiftCredentialsValidateIn) GetWorkgroupNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkgroupName.Get(), o.WorkgroupName.IsSet()
+}
+
+// HasWorkgroupName returns a boolean if a field has been set.
+func (o *RedshiftCredentialsValidateIn) HasWorkgroupName() bool {
+	if o != nil && o.WorkgroupName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkgroupName gets a reference to the given NullableString and assigns it to the WorkgroupName field.
+func (o *RedshiftCredentialsValidateIn) SetWorkgroupName(v string) {
+	o.WorkgroupName.Set(&v)
+}
+
+// SetWorkgroupNameNil sets the value for WorkgroupName to be an explicit nil
+func (o *RedshiftCredentialsValidateIn) SetWorkgroupNameNil() {
+	o.WorkgroupName.Set(nil)
+}
+
+// UnsetWorkgroupName ensures that no value is present for WorkgroupName, not even an explicit nil
+func (o *RedshiftCredentialsValidateIn) UnsetWorkgroupName() {
+	o.WorkgroupName.Unset()
+}
+
 func (o RedshiftCredentialsValidateIn) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -442,8 +748,12 @@ func (o RedshiftCredentialsValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize["deployment_id"] = o.DeploymentId
 	toSerialize["host"] = o.Host
 	toSerialize["port"] = o.Port
-	toSerialize["user"] = o.User
-	toSerialize["password"] = o.Password
+	if o.User.IsSet() {
+		toSerialize["user"] = o.User.Get()
+	}
+	if o.Password.IsSet() {
+		toSerialize["password"] = o.Password.Get()
+	}
 	if o.SslCaData.IsSet() {
 		toSerialize["ssl_ca_data"] = o.SslCaData.Get()
 	}
@@ -460,6 +770,24 @@ func (o RedshiftCredentialsValidateIn) ToMap() (map[string]interface{}, error) {
 		toSerialize["ssl_skip_cert_verification"] = o.SslSkipCertVerification.Get()
 	}
 	toSerialize["db_name"] = o.DbName
+	if o.AuthType.IsSet() {
+		toSerialize["auth_type"] = o.AuthType.Get()
+	}
+	if o.AssumableRole.IsSet() {
+		toSerialize["assumable_role"] = o.AssumableRole.Get()
+	}
+	if o.ExternalId.IsSet() {
+		toSerialize["external_id"] = o.ExternalId.Get()
+	}
+	if o.AwsRegion.IsSet() {
+		toSerialize["aws_region"] = o.AwsRegion.Get()
+	}
+	if o.ClusterIdentifier.IsSet() {
+		toSerialize["cluster_identifier"] = o.ClusterIdentifier.Get()
+	}
+	if o.WorkgroupName.IsSet() {
+		toSerialize["workgroup_name"] = o.WorkgroupName.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -471,8 +799,6 @@ func (o *RedshiftCredentialsValidateIn) UnmarshalJSON(data []byte) (err error) {
 		"deployment_id",
 		"host",
 		"port",
-		"user",
-		"password",
 		"db_name",
 	}
 
