@@ -53,11 +53,11 @@ type RedshiftCredentialsOut struct {
 	AssumableRole NullableString `json:"assumable_role"`
 	// External id your role's trust policy requires, if it requires one. Only with `iam_assume_role`, and refused with `password` and `iam`. Null unless set.
 	ExternalId NullableString `json:"external_id"`
-	// AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from `host`. Null unless set.
+	// AWS region of the cluster or workgroup, for an IAM mode. When unset, it is derived from `host` if that is a standard Redshift endpoint or a Redshift-managed VPC endpoint. Set it for any other host, such as a PrivateLink or DNS alias host. Null unless set.
 	AwsRegion NullableString `json:"aws_region"`
-	// Provisioned cluster identifier, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `workgroup_name`. Null unless set.
+	// Provisioned cluster identifier, for an IAM mode. When unset, it is derived from `host` if that is a standard Redshift endpoint. Set it, or `workgroup_name`, for a VPC endpoint, PrivateLink or DNS alias host. Cannot be combined with `workgroup_name`. Null unless set.
 	ClusterIdentifier NullableString `json:"cluster_identifier"`
-	// Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `cluster_identifier`. Null unless set.
+	// Redshift Serverless workgroup name, for an IAM mode. When unset, it is derived from `host` if that is a standard Redshift Serverless endpoint. Set it, or `cluster_identifier`, for a VPC endpoint, PrivateLink or DNS alias host. Cannot be combined with `cluster_identifier`. Null unless set.
 	WorkgroupName        NullableString `json:"workgroup_name"`
 	AdditionalProperties map[string]interface{}
 }

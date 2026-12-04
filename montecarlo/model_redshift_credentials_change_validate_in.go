@@ -29,7 +29,7 @@ type RedshiftCredentialsChangeValidateIn struct {
 	Port NullableInt32 `json:"port,omitempty"`
 	// Database to connect to.
 	DbName NullableString `json:"db_name,omitempty"`
-	// Database user Monte Carlo signs in as. Required with `password`. Optional with `iam` and `iam_assume_role`: without one, Monte Carlo signs in as the IAM identity.
+	// Database user Monte Carlo signs in as. Credentials on `password` need one, sent or already stored. With `iam` or `iam_assume_role`, null clears it, and Monte Carlo then signs in as the IAM identity.
 	User NullableString `json:"user,omitempty"`
 	// New password of the database user. Only with `password`.
 	Password NullableString `json:"password,omitempty"`
@@ -43,17 +43,17 @@ type RedshiftCredentialsChangeValidateIn struct {
 	SslVerifyIdentity NullableBool `json:"ssl_verify_identity,omitempty"`
 	// Encrypt the connection without checking the server's certificate.
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification,omitempty"`
-	// How Monte Carlo signs in. `password` uses `user` and `password`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first. Omit it, or send null, to keep the current one.
+	// How Monte Carlo signs in. `password` uses `user` and `password`. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first. Omit it, or send null, to keep the current one. To move IAM credentials back to `password`, set `auth_type` to `password` and send `password`, and `user` if none is stored.
 	AuthType NullableRedshiftAuthType `json:"auth_type,omitempty"`
 	// ARN of the IAM role in your AWS account to assume. Required with `iam_assume_role`, and refused with `password` and `iam`.
 	AssumableRole NullableString `json:"assumable_role,omitempty" validate:"regexp=^arn:(aws[a-zA-Z-]*)?:iam::\\\\d{12}:role\\/.+$"`
 	// External id your role's trust policy requires, if it requires one. Only with `iam_assume_role`, and refused with `password` and `iam`.
 	ExternalId NullableString `json:"external_id,omitempty"`
-	// AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from `host`. Refused with `password`.
+	// AWS region of the cluster or workgroup, for an IAM mode. When unset, it is derived from `host` if that is a standard Redshift endpoint or a Redshift-managed VPC endpoint. Set it for any other host, such as a PrivateLink or DNS alias host. Refused with `password`.
 	AwsRegion NullableString `json:"aws_region,omitempty" validate:"regexp=^[a-z]{2,4}(-[a-z]+)+-\\\\d+$"`
-	// Provisioned cluster identifier, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `workgroup_name`. Refused with `password`.
+	// Provisioned cluster identifier, for an IAM mode. When unset, it is derived from `host` if that is a standard Redshift endpoint. Set it, or `workgroup_name`, for a VPC endpoint, PrivateLink or DNS alias host. Cannot be combined with `workgroup_name`. Refused with `password`.
 	ClusterIdentifier NullableString `json:"cluster_identifier,omitempty" validate:"regexp=^[a-z0-9][a-z0-9-]{0,63}$"`
-	// Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from `host`. Cannot be combined with `cluster_identifier`. Refused with `password`.
+	// Redshift Serverless workgroup name, for an IAM mode. When unset, it is derived from `host` if that is a standard Redshift Serverless endpoint. Set it, or `cluster_identifier`, for a VPC endpoint, PrivateLink or DNS alias host. Cannot be combined with `cluster_identifier`. Refused with `password`.
 	WorkgroupName NullableString `json:"workgroup_name,omitempty" validate:"regexp=^[a-z0-9][a-z0-9-]{0,63}$"`
 }
 
