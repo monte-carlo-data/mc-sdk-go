@@ -8,13 +8,19 @@ Name | Type | Description | Notes
 **Host** | Pointer to **NullableString** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **Port** | Pointer to **NullableInt32** | Port the database listens on. | [optional] 
 **DbName** | Pointer to **NullableString** | Database to connect to. | [optional] 
-**User** | Pointer to **NullableString** | Database user Monte Carlo logs in as. | [optional] 
-**Password** | Pointer to **NullableString** | New password of the database user. | [optional] 
+**User** | Pointer to **NullableString** | Database user Monte Carlo signs in as. Required with &#x60;password&#x60;. Optional with &#x60;iam&#x60; and &#x60;iam_assume_role&#x60;: without one, Monte Carlo signs in as the IAM identity. | [optional] 
+**Password** | Pointer to **NullableString** | New password of the database user. Only with &#x60;password&#x60;. | [optional] 
 **SslCaData** | Pointer to **NullableString** | PEM text of the CA certificate the server&#39;s certificate is checked against. | [optional] 
 **SslDisabled** | Pointer to **NullableBool** | Connect without TLS. | [optional] 
 **SslVerifyCert** | Pointer to **NullableBool** | Check the server&#39;s certificate against the CA. | [optional] 
 **SslVerifyIdentity** | Pointer to **NullableBool** | Check the certificate and that it names the host. | [optional] 
 **SslSkipCertVerification** | Pointer to **NullableBool** | Encrypt the connection without checking the server&#39;s certificate. | [optional] 
+**AuthType** | Pointer to [**NullableRedshiftAuthType**](RedshiftAuthType.md) | How Monte Carlo signs in. &#x60;password&#x60; uses &#x60;user&#x60; and &#x60;password&#x60;. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. &#x60;iam_assume_role&#x60; assumes &#x60;assumable_role&#x60; first. Omit it, or send null, to keep the current one. | [optional] 
+**AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account to assume. Required with &#x60;iam_assume_role&#x60;, and refused with &#x60;password&#x60; and &#x60;iam&#x60;. | [optional] 
+**ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. Only with &#x60;iam_assume_role&#x60;, and refused with &#x60;password&#x60; and &#x60;iam&#x60;. | [optional] 
+**AwsRegion** | Pointer to **NullableString** | AWS region of the cluster or workgroup, for an IAM mode. Omit it to derive it from &#x60;host&#x60;. Refused with &#x60;password&#x60;. | [optional] 
+**ClusterIdentifier** | Pointer to **NullableString** | Provisioned cluster identifier, for an IAM mode. Omit it to derive it from &#x60;host&#x60;. Cannot be combined with &#x60;workgroup_name&#x60;. Refused with &#x60;password&#x60;. | [optional] 
+**WorkgroupName** | Pointer to **NullableString** | Redshift Serverless workgroup name, for an IAM mode. Omit it to derive it from &#x60;host&#x60;. Cannot be combined with &#x60;cluster_identifier&#x60;. Refused with &#x60;password&#x60;. | [optional] 
 
 ## Methods
 
@@ -405,6 +411,216 @@ HasSslSkipCertVerification returns a boolean if a field has been set.
 `func (o *RedshiftCredentialsChangeValidateIn) UnsetSslSkipCertVerification()`
 
 UnsetSslSkipCertVerification ensures that no value is present for SslSkipCertVerification, not even an explicit nil
+### GetAuthType
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetAuthType() RedshiftAuthType`
+
+GetAuthType returns the AuthType field if non-nil, zero value otherwise.
+
+### GetAuthTypeOk
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetAuthTypeOk() (*RedshiftAuthType, bool)`
+
+GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthType
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetAuthType(v RedshiftAuthType)`
+
+SetAuthType sets AuthType field to given value.
+
+### HasAuthType
+
+`func (o *RedshiftCredentialsChangeValidateIn) HasAuthType() bool`
+
+HasAuthType returns a boolean if a field has been set.
+
+### SetAuthTypeNil
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *RedshiftCredentialsChangeValidateIn) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
+### GetAssumableRole
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetAssumableRole() string`
+
+GetAssumableRole returns the AssumableRole field if non-nil, zero value otherwise.
+
+### GetAssumableRoleOk
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetAssumableRoleOk() (*string, bool)`
+
+GetAssumableRoleOk returns a tuple with the AssumableRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAssumableRole
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetAssumableRole(v string)`
+
+SetAssumableRole sets AssumableRole field to given value.
+
+### HasAssumableRole
+
+`func (o *RedshiftCredentialsChangeValidateIn) HasAssumableRole() bool`
+
+HasAssumableRole returns a boolean if a field has been set.
+
+### SetAssumableRoleNil
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetAssumableRoleNil(b bool)`
+
+ SetAssumableRoleNil sets the value for AssumableRole to be an explicit nil
+
+### UnsetAssumableRole
+`func (o *RedshiftCredentialsChangeValidateIn) UnsetAssumableRole()`
+
+UnsetAssumableRole ensures that no value is present for AssumableRole, not even an explicit nil
+### GetExternalId
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetExternalId() string`
+
+GetExternalId returns the ExternalId field if non-nil, zero value otherwise.
+
+### GetExternalIdOk
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetExternalIdOk() (*string, bool)`
+
+GetExternalIdOk returns a tuple with the ExternalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalId
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetExternalId(v string)`
+
+SetExternalId sets ExternalId field to given value.
+
+### HasExternalId
+
+`func (o *RedshiftCredentialsChangeValidateIn) HasExternalId() bool`
+
+HasExternalId returns a boolean if a field has been set.
+
+### SetExternalIdNil
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetExternalIdNil(b bool)`
+
+ SetExternalIdNil sets the value for ExternalId to be an explicit nil
+
+### UnsetExternalId
+`func (o *RedshiftCredentialsChangeValidateIn) UnsetExternalId()`
+
+UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+### GetAwsRegion
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetAwsRegion() string`
+
+GetAwsRegion returns the AwsRegion field if non-nil, zero value otherwise.
+
+### GetAwsRegionOk
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetAwsRegionOk() (*string, bool)`
+
+GetAwsRegionOk returns a tuple with the AwsRegion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAwsRegion
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetAwsRegion(v string)`
+
+SetAwsRegion sets AwsRegion field to given value.
+
+### HasAwsRegion
+
+`func (o *RedshiftCredentialsChangeValidateIn) HasAwsRegion() bool`
+
+HasAwsRegion returns a boolean if a field has been set.
+
+### SetAwsRegionNil
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetAwsRegionNil(b bool)`
+
+ SetAwsRegionNil sets the value for AwsRegion to be an explicit nil
+
+### UnsetAwsRegion
+`func (o *RedshiftCredentialsChangeValidateIn) UnsetAwsRegion()`
+
+UnsetAwsRegion ensures that no value is present for AwsRegion, not even an explicit nil
+### GetClusterIdentifier
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetClusterIdentifier() string`
+
+GetClusterIdentifier returns the ClusterIdentifier field if non-nil, zero value otherwise.
+
+### GetClusterIdentifierOk
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetClusterIdentifierOk() (*string, bool)`
+
+GetClusterIdentifierOk returns a tuple with the ClusterIdentifier field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterIdentifier
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetClusterIdentifier(v string)`
+
+SetClusterIdentifier sets ClusterIdentifier field to given value.
+
+### HasClusterIdentifier
+
+`func (o *RedshiftCredentialsChangeValidateIn) HasClusterIdentifier() bool`
+
+HasClusterIdentifier returns a boolean if a field has been set.
+
+### SetClusterIdentifierNil
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetClusterIdentifierNil(b bool)`
+
+ SetClusterIdentifierNil sets the value for ClusterIdentifier to be an explicit nil
+
+### UnsetClusterIdentifier
+`func (o *RedshiftCredentialsChangeValidateIn) UnsetClusterIdentifier()`
+
+UnsetClusterIdentifier ensures that no value is present for ClusterIdentifier, not even an explicit nil
+### GetWorkgroupName
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetWorkgroupName() string`
+
+GetWorkgroupName returns the WorkgroupName field if non-nil, zero value otherwise.
+
+### GetWorkgroupNameOk
+
+`func (o *RedshiftCredentialsChangeValidateIn) GetWorkgroupNameOk() (*string, bool)`
+
+GetWorkgroupNameOk returns a tuple with the WorkgroupName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkgroupName
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetWorkgroupName(v string)`
+
+SetWorkgroupName sets WorkgroupName field to given value.
+
+### HasWorkgroupName
+
+`func (o *RedshiftCredentialsChangeValidateIn) HasWorkgroupName() bool`
+
+HasWorkgroupName returns a boolean if a field has been set.
+
+### SetWorkgroupNameNil
+
+`func (o *RedshiftCredentialsChangeValidateIn) SetWorkgroupNameNil(b bool)`
+
+ SetWorkgroupNameNil sets the value for WorkgroupName to be an explicit nil
+
+### UnsetWorkgroupName
+`func (o *RedshiftCredentialsChangeValidateIn) UnsetWorkgroupName()`
+
+UnsetWorkgroupName ensures that no value is present for WorkgroupName, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
