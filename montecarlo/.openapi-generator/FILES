@@ -349,6 +349,11 @@ docs/RedshiftCredentialsIn.md
 docs/RedshiftCredentialsOut.md
 docs/RedshiftCredentialsPatch.md
 docs/RedshiftCredentialsValidateIn.md
+docs/RedshiftIamAuthType.md
+docs/RedshiftIamCredentialsChangeValidateIn.md
+docs/RedshiftIamCredentialsIn.md
+docs/RedshiftIamCredentialsPatch.md
+docs/RedshiftIamCredentialsValidateIn.md
 docs/RunStatus.md
 docs/RuntimePlatform.md
 docs/S3CredentialsIn.md
@@ -744,6 +749,11 @@ model_redshift_credentials_in.go
 model_redshift_credentials_out.go
 model_redshift_credentials_patch.go
 model_redshift_credentials_validate_in.go
+model_redshift_iam_auth_type.go
+model_redshift_iam_credentials_change_validate_in.go
+model_redshift_iam_credentials_in.go
+model_redshift_iam_credentials_patch.go
+model_redshift_iam_credentials_validate_in.go
 model_run_status.go
 model_runtime_platform.go
 model_s3_credentials_in.go

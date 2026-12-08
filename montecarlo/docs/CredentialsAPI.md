@@ -41,6 +41,7 @@ Method | HTTP request | Description
 [**CreatePowerBiCredentials**](CredentialsAPI.md#CreatePowerBiCredentials) | **Post** /api/v2/credentials/power-bi | Create Power BI credentials
 [**CreatePrestoCredentials**](CredentialsAPI.md#CreatePrestoCredentials) | **Post** /api/v2/credentials/presto | Create Presto credentials
 [**CreateRedshiftCredentials**](CredentialsAPI.md#CreateRedshiftCredentials) | **Post** /api/v2/credentials/redshift | Create Redshift credentials
+[**CreateRedshiftIamCredentials**](CredentialsAPI.md#CreateRedshiftIamCredentials) | **Post** /api/v2/credentials/redshift/iam | Create Redshift IAM credentials
 [**CreateS3Credentials**](CredentialsAPI.md#CreateS3Credentials) | **Post** /api/v2/credentials/s3 | Create S3 credentials
 [**CreateSalesforceCrmCredentials**](CredentialsAPI.md#CreateSalesforceCrmCredentials) | **Post** /api/v2/credentials/salesforce-crm | Create Salesforce CRM credentials
 [**CreateSalesforceDataCloudCredentials**](CredentialsAPI.md#CreateSalesforceDataCloudCredentials) | **Post** /api/v2/credentials/salesforce-data-cloud | Create Salesforce Data Cloud credentials
@@ -188,6 +189,7 @@ Method | HTTP request | Description
 [**UpdatePowerBiCredentials**](CredentialsAPI.md#UpdatePowerBiCredentials) | **Patch** /api/v2/credentials/power-bi/{credentials_id} | Update Power BI credentials
 [**UpdatePrestoCredentials**](CredentialsAPI.md#UpdatePrestoCredentials) | **Patch** /api/v2/credentials/presto/{credentials_id} | Update Presto credentials
 [**UpdateRedshiftCredentials**](CredentialsAPI.md#UpdateRedshiftCredentials) | **Patch** /api/v2/credentials/redshift/{credentials_id} | Update Redshift credentials
+[**UpdateRedshiftIamCredentials**](CredentialsAPI.md#UpdateRedshiftIamCredentials) | **Patch** /api/v2/credentials/redshift/iam/{credentials_id} | Update Redshift credentials to an IAM mode
 [**UpdateS3Credentials**](CredentialsAPI.md#UpdateS3Credentials) | **Patch** /api/v2/credentials/s3/{credentials_id} | Update S3 credentials
 [**UpdateSalesforceCrmCredentials**](CredentialsAPI.md#UpdateSalesforceCrmCredentials) | **Patch** /api/v2/credentials/salesforce-crm/{credentials_id} | Update Salesforce CRM credentials
 [**UpdateSalesforceDataCloudCredentials**](CredentialsAPI.md#UpdateSalesforceDataCloudCredentials) | **Patch** /api/v2/credentials/salesforce-data-cloud/{credentials_id} | Update Salesforce Data Cloud credentials
@@ -263,6 +265,8 @@ Method | HTTP request | Description
 [**ValidatePowerBiCredentialsChange**](CredentialsAPI.md#ValidatePowerBiCredentialsChange) | **Post** /api/v2/credentials/power-bi/{credentials_id}/validate | Validate a change to Power BI credentials
 [**ValidateRedshiftCredentials**](CredentialsAPI.md#ValidateRedshiftCredentials) | **Post** /api/v2/credentials/redshift/validate | Validate Redshift credentials
 [**ValidateRedshiftCredentialsChange**](CredentialsAPI.md#ValidateRedshiftCredentialsChange) | **Post** /api/v2/credentials/redshift/{credentials_id}/validate | Validate a change to Redshift credentials
+[**ValidateRedshiftIamCredentials**](CredentialsAPI.md#ValidateRedshiftIamCredentials) | **Post** /api/v2/credentials/redshift/iam/validate | Validate Redshift IAM credentials
+[**ValidateRedshiftIamCredentialsChange**](CredentialsAPI.md#ValidateRedshiftIamCredentialsChange) | **Post** /api/v2/credentials/redshift/iam/{credentials_id}/validate | Validate a change of Redshift credentials to an IAM mode
 [**ValidateSalesforceCrmCredentials**](CredentialsAPI.md#ValidateSalesforceCrmCredentials) | **Post** /api/v2/credentials/salesforce-crm/validate | Validate Salesforce CRM credentials
 [**ValidateSalesforceCrmCredentialsChange**](CredentialsAPI.md#ValidateSalesforceCrmCredentialsChange) | **Post** /api/v2/credentials/salesforce-crm/{credentials_id}/validate | Validate a change to Salesforce CRM credentials
 [**ValidateSalesforceDataCloudCredentials**](CredentialsAPI.md#ValidateSalesforceDataCloudCredentials) | **Post** /api/v2/credentials/salesforce-data-cloud/validate | Validate Salesforce Data Cloud credentials
@@ -2709,6 +2713,72 @@ Other parameters are passed through a pointer to a apiCreateRedshiftCredentialsR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **redshiftCredentialsIn** | [**RedshiftCredentialsIn**](RedshiftCredentialsIn.md) |  | 
+
+### Return type
+
+[**RedshiftCredentialsOut**](RedshiftCredentialsOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateRedshiftIamCredentials
+
+> RedshiftCredentialsOut CreateRedshiftIamCredentials(ctx).RedshiftIamCredentialsIn(redshiftIamCredentialsIn).Execute()
+
+Create Redshift IAM credentials
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monte-carlo-data/mc-sdk-go/montecarlo"
+)
+
+func main() {
+	redshiftIamCredentialsIn := *openapiclient.NewRedshiftIamCredentialsIn("Host_example", int32(123), "DbName_example", openapiclient.RedshiftIamAuthType("iam")) // RedshiftIamCredentialsIn | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CredentialsAPI.CreateRedshiftIamCredentials(context.Background()).RedshiftIamCredentialsIn(redshiftIamCredentialsIn).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.CreateRedshiftIamCredentials``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateRedshiftIamCredentials`: RedshiftCredentialsOut
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.CreateRedshiftIamCredentials`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateRedshiftIamCredentialsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **redshiftIamCredentialsIn** | [**RedshiftIamCredentialsIn**](RedshiftIamCredentialsIn.md) |  | 
 
 ### Return type
 
@@ -12950,6 +13020,78 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## UpdateRedshiftIamCredentials
+
+> RedshiftCredentialsOut UpdateRedshiftIamCredentials(ctx, credentialsId).RedshiftIamCredentialsPatch(redshiftIamCredentialsPatch).Execute()
+
+Update Redshift credentials to an IAM mode
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monte-carlo-data/mc-sdk-go/montecarlo"
+)
+
+func main() {
+	credentialsId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Id of the credentials, as returned when they are created or listed.
+	redshiftIamCredentialsPatch := *openapiclient.NewRedshiftIamCredentialsPatch(openapiclient.RedshiftIamAuthType("iam")) // RedshiftIamCredentialsPatch | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CredentialsAPI.UpdateRedshiftIamCredentials(context.Background(), credentialsId).RedshiftIamCredentialsPatch(redshiftIamCredentialsPatch).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.UpdateRedshiftIamCredentials``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateRedshiftIamCredentials`: RedshiftCredentialsOut
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.UpdateRedshiftIamCredentials`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**credentialsId** | **string** | Id of the credentials, as returned when they are created or listed. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateRedshiftIamCredentialsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **redshiftIamCredentialsPatch** | [**RedshiftIamCredentialsPatch**](RedshiftIamCredentialsPatch.md) |  | 
+
+### Return type
+
+[**RedshiftCredentialsOut**](RedshiftCredentialsOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## UpdateS3Credentials
 
 > S3CredentialsOut UpdateS3Credentials(ctx, credentialsId).S3CredentialsPatch(s3CredentialsPatch).Execute()
@@ -18139,6 +18281,144 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **redshiftCredentialsChangeValidateIn** | [**RedshiftCredentialsChangeValidateIn**](RedshiftCredentialsChangeValidateIn.md) |  | 
+
+### Return type
+
+[**ValidationRunOut**](ValidationRunOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ValidateRedshiftIamCredentials
+
+> ValidationRunOut ValidateRedshiftIamCredentials(ctx).RedshiftIamCredentialsValidateIn(redshiftIamCredentialsValidateIn).Execute()
+
+Validate Redshift IAM credentials
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monte-carlo-data/mc-sdk-go/montecarlo"
+)
+
+func main() {
+	redshiftIamCredentialsValidateIn := *openapiclient.NewRedshiftIamCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "DbName_example", openapiclient.RedshiftIamAuthType("iam")) // RedshiftIamCredentialsValidateIn | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CredentialsAPI.ValidateRedshiftIamCredentials(context.Background()).RedshiftIamCredentialsValidateIn(redshiftIamCredentialsValidateIn).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.ValidateRedshiftIamCredentials``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ValidateRedshiftIamCredentials`: ValidationRunOut
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.ValidateRedshiftIamCredentials`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiValidateRedshiftIamCredentialsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **redshiftIamCredentialsValidateIn** | [**RedshiftIamCredentialsValidateIn**](RedshiftIamCredentialsValidateIn.md) |  | 
+
+### Return type
+
+[**ValidationRunOut**](ValidationRunOut.md)
+
+### Authorization
+
+[GatewayAuth](../README.md#GatewayAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ValidateRedshiftIamCredentialsChange
+
+> ValidationRunOut ValidateRedshiftIamCredentialsChange(ctx, credentialsId).RedshiftIamCredentialsChangeValidateIn(redshiftIamCredentialsChangeValidateIn).Execute()
+
+Validate a change of Redshift credentials to an IAM mode
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/monte-carlo-data/mc-sdk-go/montecarlo"
+)
+
+func main() {
+	credentialsId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Id of the credentials, as returned when they are created or listed.
+	redshiftIamCredentialsChangeValidateIn := *openapiclient.NewRedshiftIamCredentialsChangeValidateIn("DeploymentId_example", openapiclient.RedshiftIamAuthType("iam")) // RedshiftIamCredentialsChangeValidateIn | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CredentialsAPI.ValidateRedshiftIamCredentialsChange(context.Background(), credentialsId).RedshiftIamCredentialsChangeValidateIn(redshiftIamCredentialsChangeValidateIn).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CredentialsAPI.ValidateRedshiftIamCredentialsChange``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ValidateRedshiftIamCredentialsChange`: ValidationRunOut
+	fmt.Fprintf(os.Stdout, "Response from `CredentialsAPI.ValidateRedshiftIamCredentialsChange`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**credentialsId** | **string** | Id of the credentials, as returned when they are created or listed. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiValidateRedshiftIamCredentialsChangeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **redshiftIamCredentialsChangeValidateIn** | [**RedshiftIamCredentialsChangeValidateIn**](RedshiftIamCredentialsChangeValidateIn.md) |  | 
 
 ### Return type
 
