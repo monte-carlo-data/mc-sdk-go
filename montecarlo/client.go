@@ -76,6 +76,8 @@ type APIClient struct {
 
 	IntegrationKeysAPI *IntegrationKeysAPIService
 
+	NotificationsAPI *NotificationsAPIService
+
 	UsersAPI *UsersAPIService
 
 	ValidationsAPI *ValidationsAPIService
@@ -113,6 +115,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.EtlContainersAPI = (*EtlContainersAPIService)(&c.common)
 	c.HostingAPI = (*HostingAPIService)(&c.common)
 	c.IntegrationKeysAPI = (*IntegrationKeysAPIService)(&c.common)
+	c.NotificationsAPI = (*NotificationsAPIService)(&c.common)
 	c.UsersAPI = (*UsersAPIService)(&c.common)
 	c.ValidationsAPI = (*ValidationsAPIService)(&c.common)
 	c.WarehousesAPI = (*WarehousesAPIService)(&c.common)
