@@ -26,6 +26,8 @@ const (
 	CREDENTIALSCHECKCODE_NOT_FOUND             CredentialsCheckCode = "not_found"
 	CREDENTIALSCHECKCODE_REFUSED               CredentialsCheckCode = "refused"
 	CREDENTIALSCHECKCODE_FORMAT_CHECKED        CredentialsCheckCode = "format_checked"
+	CREDENTIALSCHECKCODE_IP_ALLOWLIST_DENIED   CredentialsCheckCode = "ip_allowlist_denied"
+	CREDENTIALSCHECKCODE_INVALID_URL           CredentialsCheckCode = "invalid_url"
 )
 
 // All allowed values of CredentialsCheckCode enum
@@ -36,6 +38,8 @@ var AllowedCredentialsCheckCodeEnumValues = []CredentialsCheckCode{
 	"not_found",
 	"refused",
 	"format_checked",
+	"ip_allowlist_denied",
+	"invalid_url",
 }
 
 func (v *CredentialsCheckCode) UnmarshalJSON(src []byte) error {
