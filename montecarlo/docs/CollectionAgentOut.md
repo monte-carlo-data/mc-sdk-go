@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **ImageBuild** | Pointer to **NullableString** | Build of the image the collection agent is running. Null until Monte Carlo has contacted the agent. | [optional] 
 **ImageVersion** | Pointer to **NullableString** | Version of the image the collection agent is running. Null until Monte Carlo has contacted the agent. | [optional] 
 **IsRemoteUpgradeable** | **bool** | Whether Monte Carlo can update the collection agent&#39;s image for you. | 
+**CustomBuild** | **bool** | Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it. | 
+**CustomBuildIntegrations** | **[]string** | Integrations the collection agent&#39;s custom image was built with, as the agent reports them. Empty for a full image. | 
 **Platform** | Pointer to [**NullableRuntimePlatform**](RuntimePlatform.md) | Where the collection agent runs. Use it to build the platform-specific path for any other operation on this agent. Null for an agent whose platform Monte Carlo has not recorded, and no platform-specific path can address one of those. | [optional] 
 **Endpoint** | **NullableString** | Address Monte Carlo reaches the collection agent at, in whatever form its platform uses. On AWS that is the ARN of a Lambda function, on Azure the URL of a function app, and on GCP the URL of a Cloud Run service. Empty until the agent has been registered. Null for a generic or Snowflake agent, which connect to Monte Carlo rather than being reached. | 
 
@@ -21,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewCollectionAgentOut
 
-`func NewCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, endpoint NullableString, ) *CollectionAgentOut`
+`func NewCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, customBuild bool, customBuildIntegrations []string, endpoint NullableString, ) *CollectionAgentOut`
 
 NewCollectionAgentOut instantiates a new CollectionAgentOut object
 This constructor will assign default values to properties that have it defined,
@@ -319,6 +321,46 @@ and a boolean to check if the value has been set.
 `func (o *CollectionAgentOut) SetIsRemoteUpgradeable(v bool)`
 
 SetIsRemoteUpgradeable sets IsRemoteUpgradeable field to given value.
+
+
+### GetCustomBuild
+
+`func (o *CollectionAgentOut) GetCustomBuild() bool`
+
+GetCustomBuild returns the CustomBuild field if non-nil, zero value otherwise.
+
+### GetCustomBuildOk
+
+`func (o *CollectionAgentOut) GetCustomBuildOk() (*bool, bool)`
+
+GetCustomBuildOk returns a tuple with the CustomBuild field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomBuild
+
+`func (o *CollectionAgentOut) SetCustomBuild(v bool)`
+
+SetCustomBuild sets CustomBuild field to given value.
+
+
+### GetCustomBuildIntegrations
+
+`func (o *CollectionAgentOut) GetCustomBuildIntegrations() []string`
+
+GetCustomBuildIntegrations returns the CustomBuildIntegrations field if non-nil, zero value otherwise.
+
+### GetCustomBuildIntegrationsOk
+
+`func (o *CollectionAgentOut) GetCustomBuildIntegrationsOk() (*[]string, bool)`
+
+GetCustomBuildIntegrationsOk returns a tuple with the CustomBuildIntegrations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomBuildIntegrations
+
+`func (o *CollectionAgentOut) SetCustomBuildIntegrations(v []string)`
+
+SetCustomBuildIntegrations sets CustomBuildIntegrations field to given value.
 
 
 ### GetPlatform

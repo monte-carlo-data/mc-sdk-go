@@ -41,6 +41,10 @@ type AzureCollectionAgentOut struct {
 	ImageVersion NullableString `json:"image_version,omitempty"`
 	// Whether Monte Carlo can update the collection agent's image for you.
 	IsRemoteUpgradeable bool `json:"is_remote_upgradeable"`
+	// Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it.
+	CustomBuild bool `json:"custom_build"`
+	// Integrations the collection agent's custom image was built with, as the agent reports them. Empty for a full image.
+	CustomBuildIntegrations []string `json:"custom_build_integrations"`
 	// URL of the function app Monte Carlo calls. Empty until the agent has been registered.
 	FunctionAppUrl       string `json:"function_app_url"`
 	AdditionalProperties map[string]interface{}
@@ -52,13 +56,15 @@ type _AzureCollectionAgentOut AzureCollectionAgentOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAzureCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, functionAppUrl string) *AzureCollectionAgentOut {
+func NewAzureCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, customBuild bool, customBuildIntegrations []string, functionAppUrl string) *AzureCollectionAgentOut {
 	this := AzureCollectionAgentOut{}
 	this.Id = id
 	this.DeploymentId = deploymentId
 	this.AuthenticationType = authenticationType
 	this.Enabled = enabled
 	this.IsRemoteUpgradeable = isRemoteUpgradeable
+	this.CustomBuild = customBuild
+	this.CustomBuildIntegrations = customBuildIntegrations
 	this.FunctionAppUrl = functionAppUrl
 	return &this
 }
@@ -408,6 +414,54 @@ func (o *AzureCollectionAgentOut) SetIsRemoteUpgradeable(v bool) {
 	o.IsRemoteUpgradeable = v
 }
 
+// GetCustomBuild returns the CustomBuild field value
+func (o *AzureCollectionAgentOut) GetCustomBuild() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CustomBuild
+}
+
+// GetCustomBuildOk returns a tuple with the CustomBuild field value
+// and a boolean to check if the value has been set.
+func (o *AzureCollectionAgentOut) GetCustomBuildOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CustomBuild, true
+}
+
+// SetCustomBuild sets field value
+func (o *AzureCollectionAgentOut) SetCustomBuild(v bool) {
+	o.CustomBuild = v
+}
+
+// GetCustomBuildIntegrations returns the CustomBuildIntegrations field value
+func (o *AzureCollectionAgentOut) GetCustomBuildIntegrations() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.CustomBuildIntegrations
+}
+
+// GetCustomBuildIntegrationsOk returns a tuple with the CustomBuildIntegrations field value
+// and a boolean to check if the value has been set.
+func (o *AzureCollectionAgentOut) GetCustomBuildIntegrationsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CustomBuildIntegrations, true
+}
+
+// SetCustomBuildIntegrations sets field value
+func (o *AzureCollectionAgentOut) SetCustomBuildIntegrations(v []string) {
+	o.CustomBuildIntegrations = v
+}
+
 // GetFunctionAppUrl returns the FunctionAppUrl field value
 func (o *AzureCollectionAgentOut) GetFunctionAppUrl() string {
 	if o == nil {
@@ -462,6 +516,8 @@ func (o AzureCollectionAgentOut) ToMap() (map[string]interface{}, error) {
 		toSerialize["image_version"] = o.ImageVersion.Get()
 	}
 	toSerialize["is_remote_upgradeable"] = o.IsRemoteUpgradeable
+	toSerialize["custom_build"] = o.CustomBuild
+	toSerialize["custom_build_integrations"] = o.CustomBuildIntegrations
 	toSerialize["function_app_url"] = o.FunctionAppUrl
 
 	for key, value := range o.AdditionalProperties {
@@ -481,6 +537,8 @@ func (o *AzureCollectionAgentOut) UnmarshalJSON(data []byte) (err error) {
 		"authentication_type",
 		"enabled",
 		"is_remote_upgradeable",
+		"custom_build",
+		"custom_build_integrations",
 		"function_app_url",
 	}
 
@@ -521,6 +579,8 @@ func (o *AzureCollectionAgentOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "image_build")
 		delete(additionalProperties, "image_version")
 		delete(additionalProperties, "is_remote_upgradeable")
+		delete(additionalProperties, "custom_build")
+		delete(additionalProperties, "custom_build_integrations")
 		delete(additionalProperties, "function_app_url")
 		o.AdditionalProperties = additionalProperties
 	}
