@@ -41,6 +41,10 @@ type CollectionAgentOut struct {
 	ImageVersion NullableString `json:"image_version,omitempty"`
 	// Whether Monte Carlo can update the collection agent's image for you.
 	IsRemoteUpgradeable bool `json:"is_remote_upgradeable"`
+	// Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it.
+	CustomBuild bool `json:"custom_build"`
+	// Integrations the collection agent's custom image was built with, as the agent reports them. Empty for a full image.
+	CustomBuildIntegrations []string `json:"custom_build_integrations"`
 	// Where the collection agent runs. Use it to build the platform-specific path for any other operation on this agent. Null for an agent whose platform Monte Carlo has not recorded, and no platform-specific path can address one of those.
 	Platform NullableRuntimePlatform `json:"platform,omitempty"`
 	// Address Monte Carlo reaches the collection agent at, in whatever form its platform uses. On AWS that is the ARN of a Lambda function, on Azure the URL of a function app, and on GCP the URL of a Cloud Run service. Empty until the agent has been registered. Null for a generic or Snowflake agent, which connect to Monte Carlo rather than being reached.
@@ -54,13 +58,15 @@ type _CollectionAgentOut CollectionAgentOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, endpoint NullableString) *CollectionAgentOut {
+func NewCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, customBuild bool, customBuildIntegrations []string, endpoint NullableString) *CollectionAgentOut {
 	this := CollectionAgentOut{}
 	this.Id = id
 	this.DeploymentId = deploymentId
 	this.AuthenticationType = authenticationType
 	this.Enabled = enabled
 	this.IsRemoteUpgradeable = isRemoteUpgradeable
+	this.CustomBuild = customBuild
+	this.CustomBuildIntegrations = customBuildIntegrations
 	this.Endpoint = endpoint
 	return &this
 }
@@ -410,6 +416,54 @@ func (o *CollectionAgentOut) SetIsRemoteUpgradeable(v bool) {
 	o.IsRemoteUpgradeable = v
 }
 
+// GetCustomBuild returns the CustomBuild field value
+func (o *CollectionAgentOut) GetCustomBuild() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CustomBuild
+}
+
+// GetCustomBuildOk returns a tuple with the CustomBuild field value
+// and a boolean to check if the value has been set.
+func (o *CollectionAgentOut) GetCustomBuildOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CustomBuild, true
+}
+
+// SetCustomBuild sets field value
+func (o *CollectionAgentOut) SetCustomBuild(v bool) {
+	o.CustomBuild = v
+}
+
+// GetCustomBuildIntegrations returns the CustomBuildIntegrations field value
+func (o *CollectionAgentOut) GetCustomBuildIntegrations() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.CustomBuildIntegrations
+}
+
+// GetCustomBuildIntegrationsOk returns a tuple with the CustomBuildIntegrations field value
+// and a boolean to check if the value has been set.
+func (o *CollectionAgentOut) GetCustomBuildIntegrationsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CustomBuildIntegrations, true
+}
+
+// SetCustomBuildIntegrations sets field value
+func (o *CollectionAgentOut) SetCustomBuildIntegrations(v []string) {
+	o.CustomBuildIntegrations = v
+}
+
 // GetPlatform returns the Platform field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CollectionAgentOut) GetPlatform() RuntimePlatform {
 	if o == nil || IsNil(o.Platform.Get()) {
@@ -509,6 +563,8 @@ func (o CollectionAgentOut) ToMap() (map[string]interface{}, error) {
 		toSerialize["image_version"] = o.ImageVersion.Get()
 	}
 	toSerialize["is_remote_upgradeable"] = o.IsRemoteUpgradeable
+	toSerialize["custom_build"] = o.CustomBuild
+	toSerialize["custom_build_integrations"] = o.CustomBuildIntegrations
 	if o.Platform.IsSet() {
 		toSerialize["platform"] = o.Platform.Get()
 	}
@@ -531,6 +587,8 @@ func (o *CollectionAgentOut) UnmarshalJSON(data []byte) (err error) {
 		"authentication_type",
 		"enabled",
 		"is_remote_upgradeable",
+		"custom_build",
+		"custom_build_integrations",
 		"endpoint",
 	}
 
@@ -571,6 +629,8 @@ func (o *CollectionAgentOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "image_build")
 		delete(additionalProperties, "image_version")
 		delete(additionalProperties, "is_remote_upgradeable")
+		delete(additionalProperties, "custom_build")
+		delete(additionalProperties, "custom_build_integrations")
 		delete(additionalProperties, "platform")
 		delete(additionalProperties, "endpoint")
 		o.AdditionalProperties = additionalProperties

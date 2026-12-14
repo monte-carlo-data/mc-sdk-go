@@ -41,6 +41,10 @@ type AwsCollectionAgentOut struct {
 	ImageVersion NullableString `json:"image_version,omitempty"`
 	// Whether Monte Carlo can update the collection agent's image for you.
 	IsRemoteUpgradeable bool `json:"is_remote_upgradeable"`
+	// Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it.
+	CustomBuild bool `json:"custom_build"`
+	// Integrations the collection agent's custom image was built with, as the agent reports them. Empty for a full image.
+	CustomBuildIntegrations []string `json:"custom_build_integrations"`
 	// ARN of the Lambda function Monte Carlo invokes. Empty until the agent has been registered.
 	LambdaFunctionArn string `json:"lambda_function_arn"`
 	// Value to supply in the trust policy of the role Monte Carlo assumes to invoke the function. Null until Monte Carlo has generated one, for a caller who is not permitted to register an agent, and if the value could not be read just now. Retry the request in that last case.
@@ -54,13 +58,15 @@ type _AwsCollectionAgentOut AwsCollectionAgentOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAwsCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, lambdaFunctionArn string) *AwsCollectionAgentOut {
+func NewAwsCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, customBuild bool, customBuildIntegrations []string, lambdaFunctionArn string) *AwsCollectionAgentOut {
 	this := AwsCollectionAgentOut{}
 	this.Id = id
 	this.DeploymentId = deploymentId
 	this.AuthenticationType = authenticationType
 	this.Enabled = enabled
 	this.IsRemoteUpgradeable = isRemoteUpgradeable
+	this.CustomBuild = customBuild
+	this.CustomBuildIntegrations = customBuildIntegrations
 	this.LambdaFunctionArn = lambdaFunctionArn
 	return &this
 }
@@ -410,6 +416,54 @@ func (o *AwsCollectionAgentOut) SetIsRemoteUpgradeable(v bool) {
 	o.IsRemoteUpgradeable = v
 }
 
+// GetCustomBuild returns the CustomBuild field value
+func (o *AwsCollectionAgentOut) GetCustomBuild() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.CustomBuild
+}
+
+// GetCustomBuildOk returns a tuple with the CustomBuild field value
+// and a boolean to check if the value has been set.
+func (o *AwsCollectionAgentOut) GetCustomBuildOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CustomBuild, true
+}
+
+// SetCustomBuild sets field value
+func (o *AwsCollectionAgentOut) SetCustomBuild(v bool) {
+	o.CustomBuild = v
+}
+
+// GetCustomBuildIntegrations returns the CustomBuildIntegrations field value
+func (o *AwsCollectionAgentOut) GetCustomBuildIntegrations() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.CustomBuildIntegrations
+}
+
+// GetCustomBuildIntegrationsOk returns a tuple with the CustomBuildIntegrations field value
+// and a boolean to check if the value has been set.
+func (o *AwsCollectionAgentOut) GetCustomBuildIntegrationsOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CustomBuildIntegrations, true
+}
+
+// SetCustomBuildIntegrations sets field value
+func (o *AwsCollectionAgentOut) SetCustomBuildIntegrations(v []string) {
+	o.CustomBuildIntegrations = v
+}
+
 // GetLambdaFunctionArn returns the LambdaFunctionArn field value
 func (o *AwsCollectionAgentOut) GetLambdaFunctionArn() string {
 	if o == nil {
@@ -507,6 +561,8 @@ func (o AwsCollectionAgentOut) ToMap() (map[string]interface{}, error) {
 		toSerialize["image_version"] = o.ImageVersion.Get()
 	}
 	toSerialize["is_remote_upgradeable"] = o.IsRemoteUpgradeable
+	toSerialize["custom_build"] = o.CustomBuild
+	toSerialize["custom_build_integrations"] = o.CustomBuildIntegrations
 	toSerialize["lambda_function_arn"] = o.LambdaFunctionArn
 	if o.ExternalId.IsSet() {
 		toSerialize["external_id"] = o.ExternalId.Get()
@@ -529,6 +585,8 @@ func (o *AwsCollectionAgentOut) UnmarshalJSON(data []byte) (err error) {
 		"authentication_type",
 		"enabled",
 		"is_remote_upgradeable",
+		"custom_build",
+		"custom_build_integrations",
 		"lambda_function_arn",
 	}
 
@@ -569,6 +627,8 @@ func (o *AwsCollectionAgentOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "image_build")
 		delete(additionalProperties, "image_version")
 		delete(additionalProperties, "is_remote_upgradeable")
+		delete(additionalProperties, "custom_build")
+		delete(additionalProperties, "custom_build_integrations")
 		delete(additionalProperties, "lambda_function_arn")
 		delete(additionalProperties, "external_id")
 		o.AdditionalProperties = additionalProperties

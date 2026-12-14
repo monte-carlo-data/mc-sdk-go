@@ -14,13 +14,15 @@ Name | Type | Description | Notes
 **ImageBuild** | Pointer to **NullableString** | Build of the image the collection agent is running. Null until Monte Carlo has contacted the agent. | [optional] 
 **ImageVersion** | Pointer to **NullableString** | Version of the image the collection agent is running. Null until Monte Carlo has contacted the agent. | [optional] 
 **IsRemoteUpgradeable** | **bool** | Whether Monte Carlo can update the collection agent&#39;s image for you. | 
+**CustomBuild** | **bool** | Whether the collection agent runs a custom image, built with only some integrations. Monte Carlo cannot update a custom image for you: build a new one and redeploy it. | 
+**CustomBuildIntegrations** | **[]string** | Integrations the collection agent&#39;s custom image was built with, as the agent reports them. Empty for a full image. | 
 **CloudRunUrl** | **string** | URL of the Cloud Run service Monte Carlo calls. Empty until the agent has been registered. | 
 
 ## Methods
 
 ### NewGcpCollectionAgentOut
 
-`func NewGcpCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, cloudRunUrl string, ) *GcpCollectionAgentOut`
+`func NewGcpCollectionAgentOut(id string, deploymentId string, authenticationType NullableAuthenticationType, enabled bool, isRemoteUpgradeable bool, customBuild bool, customBuildIntegrations []string, cloudRunUrl string, ) *GcpCollectionAgentOut`
 
 NewGcpCollectionAgentOut instantiates a new GcpCollectionAgentOut object
 This constructor will assign default values to properties that have it defined,
@@ -318,6 +320,46 @@ and a boolean to check if the value has been set.
 `func (o *GcpCollectionAgentOut) SetIsRemoteUpgradeable(v bool)`
 
 SetIsRemoteUpgradeable sets IsRemoteUpgradeable field to given value.
+
+
+### GetCustomBuild
+
+`func (o *GcpCollectionAgentOut) GetCustomBuild() bool`
+
+GetCustomBuild returns the CustomBuild field if non-nil, zero value otherwise.
+
+### GetCustomBuildOk
+
+`func (o *GcpCollectionAgentOut) GetCustomBuildOk() (*bool, bool)`
+
+GetCustomBuildOk returns a tuple with the CustomBuild field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomBuild
+
+`func (o *GcpCollectionAgentOut) SetCustomBuild(v bool)`
+
+SetCustomBuild sets CustomBuild field to given value.
+
+
+### GetCustomBuildIntegrations
+
+`func (o *GcpCollectionAgentOut) GetCustomBuildIntegrations() []string`
+
+GetCustomBuildIntegrations returns the CustomBuildIntegrations field if non-nil, zero value otherwise.
+
+### GetCustomBuildIntegrationsOk
+
+`func (o *GcpCollectionAgentOut) GetCustomBuildIntegrationsOk() (*[]string, bool)`
+
+GetCustomBuildIntegrationsOk returns a tuple with the CustomBuildIntegrations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomBuildIntegrations
+
+`func (o *GcpCollectionAgentOut) SetCustomBuildIntegrations(v []string)`
+
+SetCustomBuildIntegrations sets CustomBuildIntegrations field to given value.
 
 
 ### GetCloudRunUrl
