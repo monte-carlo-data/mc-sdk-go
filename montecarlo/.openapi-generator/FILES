@@ -91,6 +91,7 @@ docs/AzureKeyVaultCredentialsIn.md
 docs/AzureKeyVaultCredentialsOut.md
 docs/AzureKeyVaultCredentialsPatch.md
 docs/AzureKeyVaultCredentialsValidateIn.md
+docs/AzureSqlDatabaseAuthMode.md
 docs/AzureSqlDatabaseCredentialsChangeValidateIn.md
 docs/AzureSqlDatabaseCredentialsIn.md
 docs/AzureSqlDatabaseCredentialsOut.md
@@ -371,6 +372,7 @@ docs/PineconeCredentialsIn.md
 docs/PineconeCredentialsOut.md
 docs/PineconeCredentialsPatch.md
 docs/PineconeCredentialsValidateIn.md
+docs/PostgresAuthMode.md
 docs/PostgresCredentialsChangeValidateIn.md
 docs/PostgresCredentialsIn.md
 docs/PostgresCredentialsOut.md
@@ -562,6 +564,7 @@ model_azure_key_vault_credentials_in.go
 model_azure_key_vault_credentials_out.go
 model_azure_key_vault_credentials_patch.go
 model_azure_key_vault_credentials_validate_in.go
+model_azure_sql_database_auth_mode.go
 model_azure_sql_database_credentials_change_validate_in.go
 model_azure_sql_database_credentials_in.go
 model_azure_sql_database_credentials_out.go
@@ -829,6 +832,7 @@ model_pinecone_credentials_in.go
 model_pinecone_credentials_out.go
 model_pinecone_credentials_patch.go
 model_pinecone_credentials_validate_in.go
+model_postgres_auth_mode.go
 model_postgres_credentials_change_validate_in.go
 model_postgres_credentials_in.go
 model_postgres_credentials_out.go

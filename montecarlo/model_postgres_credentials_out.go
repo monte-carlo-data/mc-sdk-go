@@ -48,7 +48,11 @@ type PostgresCredentialsOut struct {
 	// Encrypt the connection without checking the server's certificate. Null when unset.
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification"`
 	// Whether `host` is an Amazon RDS Proxy endpoint. Null when unset.
-	RdsProxy             NullableBool `json:"rds_proxy"`
+	RdsProxy NullableBool `json:"rds_proxy"`
+	// How Monte Carlo signs in. `password` takes `password`. `managed_identity` is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. `user` is then the PostgreSQL role the identity signs in as. Its `host` must end in `.postgres.database.azure.com`, `.postgres.database.usgovcloudapi.net`, `.postgres.database.chinacloudapi.cn`, and it cannot be combined with `rds_proxy` or `ssl_disabled`.
+	AuthMode PostgresAuthMode `json:"auth_mode"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity. Null when none is set.
+	IdentityClientId     NullableString `json:"identity_client_id"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -58,7 +62,7 @@ type _PostgresCredentialsOut PostgresCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostgresCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user string, sslCaData NullableString, sslDisabled NullableBool, sslVerifyCert NullableBool, sslVerifyIdentity NullableBool, sslSkipCertVerification NullableBool, rdsProxy NullableBool) *PostgresCredentialsOut {
+func NewPostgresCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user string, sslCaData NullableString, sslDisabled NullableBool, sslVerifyCert NullableBool, sslVerifyIdentity NullableBool, sslSkipCertVerification NullableBool, rdsProxy NullableBool, authMode PostgresAuthMode, identityClientId NullableString) *PostgresCredentialsOut {
 	this := PostgresCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -74,6 +78,8 @@ func NewPostgresCredentialsOut(id string, connectionType string, storageType Cre
 	this.SslVerifyIdentity = sslVerifyIdentity
 	this.SslSkipCertVerification = sslSkipCertVerification
 	this.RdsProxy = rdsProxy
+	this.AuthMode = authMode
+	this.IdentityClientId = identityClientId
 	return &this
 }
 
@@ -433,6 +439,56 @@ func (o *PostgresCredentialsOut) SetRdsProxy(v bool) {
 	o.RdsProxy.Set(&v)
 }
 
+// GetAuthMode returns the AuthMode field value
+func (o *PostgresCredentialsOut) GetAuthMode() PostgresAuthMode {
+	if o == nil {
+		var ret PostgresAuthMode
+		return ret
+	}
+
+	return o.AuthMode
+}
+
+// GetAuthModeOk returns a tuple with the AuthMode field value
+// and a boolean to check if the value has been set.
+func (o *PostgresCredentialsOut) GetAuthModeOk() (*PostgresAuthMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AuthMode, true
+}
+
+// SetAuthMode sets field value
+func (o *PostgresCredentialsOut) SetAuthMode(v PostgresAuthMode) {
+	o.AuthMode = v
+}
+
+// GetIdentityClientId returns the IdentityClientId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *PostgresCredentialsOut) GetIdentityClientId() string {
+	if o == nil || o.IdentityClientId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PostgresCredentialsOut) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// SetIdentityClientId sets field value
+func (o *PostgresCredentialsOut) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
 func (o PostgresCredentialsOut) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -457,6 +513,8 @@ func (o PostgresCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["ssl_verify_identity"] = o.SslVerifyIdentity.Get()
 	toSerialize["ssl_skip_cert_verification"] = o.SslSkipCertVerification.Get()
 	toSerialize["rds_proxy"] = o.RdsProxy.Get()
+	toSerialize["auth_mode"] = o.AuthMode
+	toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -484,6 +542,8 @@ func (o *PostgresCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"ssl_verify_identity",
 		"ssl_skip_cert_verification",
 		"rds_proxy",
+		"auth_mode",
+		"identity_client_id",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -527,6 +587,8 @@ func (o *PostgresCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ssl_verify_identity")
 		delete(additionalProperties, "ssl_skip_cert_verification")
 		delete(additionalProperties, "rds_proxy")
+		delete(additionalProperties, "auth_mode")
+		delete(additionalProperties, "identity_client_id")
 		o.AdditionalProperties = additionalProperties
 	}
 

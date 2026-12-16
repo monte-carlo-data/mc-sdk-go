@@ -27,8 +27,8 @@ type PostgresCredentialsIn struct {
 	Port int32 `json:"port"`
 	// Database user Monte Carlo logs in as.
 	User string `json:"user"`
-	// Password of the database user. Stored by Monte Carlo and never returned.
-	Password string `json:"password"`
+	// Password of `user`, for `password`. Stored by Monte Carlo and never returned.
+	Password NullableString `json:"password,omitempty"`
 	// Database to connect to.
 	DbName string `json:"db_name"`
 	// PEM text of the CA certificate the server's certificate is checked against.
@@ -43,6 +43,10 @@ type PostgresCredentialsIn struct {
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification,omitempty"`
 	// Whether `host` is an Amazon RDS Proxy endpoint.
 	RdsProxy NullableBool `json:"rds_proxy,omitempty"`
+	// How Monte Carlo signs in. `password` takes `password`. `managed_identity` is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. `user` is then the PostgreSQL role the identity signs in as. Its `host` must end in `.postgres.database.azure.com`, `.postgres.database.usgovcloudapi.net`, `.postgres.database.chinacloudapi.cn`, and it cannot be combined with `rds_proxy` or `ssl_disabled`.
+	AuthMode *PostgresAuthMode `json:"auth_mode,omitempty"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
+	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 }
 
 type _PostgresCredentialsIn PostgresCredentialsIn
@@ -51,13 +55,14 @@ type _PostgresCredentialsIn PostgresCredentialsIn
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostgresCredentialsIn(host string, port int32, user string, password string, dbName string) *PostgresCredentialsIn {
+func NewPostgresCredentialsIn(host string, port int32, user string, dbName string) *PostgresCredentialsIn {
 	this := PostgresCredentialsIn{}
 	this.Host = host
 	this.Port = port
 	this.User = user
-	this.Password = password
 	this.DbName = dbName
+	var authMode PostgresAuthMode = POSTGRESAUTHMODE_PASSWORD
+	this.AuthMode = &authMode
 	return &this
 }
 
@@ -66,6 +71,8 @@ func NewPostgresCredentialsIn(host string, port int32, user string, password str
 // but it doesn't guarantee that properties required by API are set
 func NewPostgresCredentialsInWithDefaults() *PostgresCredentialsIn {
 	this := PostgresCredentialsIn{}
+	var authMode PostgresAuthMode = POSTGRESAUTHMODE_PASSWORD
+	this.AuthMode = &authMode
 	return &this
 }
 
@@ -141,28 +148,47 @@ func (o *PostgresCredentialsIn) SetUser(v string) {
 	o.User = v
 }
 
-// GetPassword returns the Password field value
+// GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PostgresCredentialsIn) GetPassword() string {
-	if o == nil {
+	if o == nil || IsNil(o.Password.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Password
+	return *o.Password.Get()
 }
 
-// GetPasswordOk returns a tuple with the Password field value
+// GetPasswordOk returns a tuple with the Password field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostgresCredentialsIn) GetPasswordOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Password, true
+	return o.Password.Get(), o.Password.IsSet()
 }
 
-// SetPassword sets field value
+// HasPassword returns a boolean if a field has been set.
+func (o *PostgresCredentialsIn) HasPassword() bool {
+	if o != nil && o.Password.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPassword gets a reference to the given NullableString and assigns it to the Password field.
 func (o *PostgresCredentialsIn) SetPassword(v string) {
-	o.Password = v
+	o.Password.Set(&v)
+}
+
+// SetPasswordNil sets the value for Password to be an explicit nil
+func (o *PostgresCredentialsIn) SetPasswordNil() {
+	o.Password.Set(nil)
+}
+
+// UnsetPassword ensures that no value is present for Password, not even an explicit nil
+func (o *PostgresCredentialsIn) UnsetPassword() {
+	o.Password.Unset()
 }
 
 // GetDbName returns the DbName field value
@@ -447,6 +473,81 @@ func (o *PostgresCredentialsIn) UnsetRdsProxy() {
 	o.RdsProxy.Unset()
 }
 
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
+func (o *PostgresCredentialsIn) GetAuthMode() PostgresAuthMode {
+	if o == nil || IsNil(o.AuthMode) {
+		var ret PostgresAuthMode
+		return ret
+	}
+	return *o.AuthMode
+}
+
+// GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PostgresCredentialsIn) GetAuthModeOk() (*PostgresAuthMode, bool) {
+	if o == nil || IsNil(o.AuthMode) {
+		return nil, false
+	}
+	return o.AuthMode, true
+}
+
+// HasAuthMode returns a boolean if a field has been set.
+func (o *PostgresCredentialsIn) HasAuthMode() bool {
+	if o != nil && !IsNil(o.AuthMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthMode gets a reference to the given PostgresAuthMode and assigns it to the AuthMode field.
+func (o *PostgresCredentialsIn) SetAuthMode(v PostgresAuthMode) {
+	o.AuthMode = &v
+}
+
+// GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PostgresCredentialsIn) GetIdentityClientId() string {
+	if o == nil || IsNil(o.IdentityClientId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PostgresCredentialsIn) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// HasIdentityClientId returns a boolean if a field has been set.
+func (o *PostgresCredentialsIn) HasIdentityClientId() bool {
+	if o != nil && o.IdentityClientId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityClientId gets a reference to the given NullableString and assigns it to the IdentityClientId field.
+func (o *PostgresCredentialsIn) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
+// SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+func (o *PostgresCredentialsIn) SetIdentityClientIdNil() {
+	o.IdentityClientId.Set(nil)
+}
+
+// UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
+func (o *PostgresCredentialsIn) UnsetIdentityClientId() {
+	o.IdentityClientId.Unset()
+}
+
 func (o PostgresCredentialsIn) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -460,7 +561,9 @@ func (o PostgresCredentialsIn) ToMap() (map[string]interface{}, error) {
 	toSerialize["host"] = o.Host
 	toSerialize["port"] = o.Port
 	toSerialize["user"] = o.User
-	toSerialize["password"] = o.Password
+	if o.Password.IsSet() {
+		toSerialize["password"] = o.Password.Get()
+	}
 	toSerialize["db_name"] = o.DbName
 	if o.SslCaData.IsSet() {
 		toSerialize["ssl_ca_data"] = o.SslCaData.Get()
@@ -480,6 +583,12 @@ func (o PostgresCredentialsIn) ToMap() (map[string]interface{}, error) {
 	if o.RdsProxy.IsSet() {
 		toSerialize["rds_proxy"] = o.RdsProxy.Get()
 	}
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
+	}
+	if o.IdentityClientId.IsSet() {
+		toSerialize["identity_client_id"] = o.IdentityClientId.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -491,7 +600,6 @@ func (o *PostgresCredentialsIn) UnmarshalJSON(data []byte) (err error) {
 		"host",
 		"port",
 		"user",
-		"password",
 		"db_name",
 	}
 

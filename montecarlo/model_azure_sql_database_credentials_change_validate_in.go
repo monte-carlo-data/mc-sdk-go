@@ -29,10 +29,14 @@ type AzureSqlDatabaseCredentialsChangeValidateIn struct {
 	Port NullableInt32 `json:"port,omitempty"`
 	// Database to connect to.
 	DbName NullableString `json:"db_name,omitempty"`
-	// Database user Monte Carlo logs in as.
+	// SQL login Monte Carlo signs in as, for `sql`.
 	User NullableString `json:"user,omitempty"`
 	// New password of the database user.
 	Password NullableString `json:"password,omitempty"`
+	// How Monte Carlo signs in. `sql` takes `user` and `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.
+	AuthMode NullableAzureSqlDatabaseAuthMode `json:"auth_mode,omitempty"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
+	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 }
 
 type _AzureSqlDatabaseCredentialsChangeValidateIn AzureSqlDatabaseCredentialsChangeValidateIn
@@ -294,6 +298,92 @@ func (o *AzureSqlDatabaseCredentialsChangeValidateIn) UnsetPassword() {
 	o.Password.Unset()
 }
 
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) GetAuthMode() AzureSqlDatabaseAuthMode {
+	if o == nil || IsNil(o.AuthMode.Get()) {
+		var ret AzureSqlDatabaseAuthMode
+		return ret
+	}
+	return *o.AuthMode.Get()
+}
+
+// GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) GetAuthModeOk() (*AzureSqlDatabaseAuthMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AuthMode.Get(), o.AuthMode.IsSet()
+}
+
+// HasAuthMode returns a boolean if a field has been set.
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) HasAuthMode() bool {
+	if o != nil && o.AuthMode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthMode gets a reference to the given NullableAzureSqlDatabaseAuthMode and assigns it to the AuthMode field.
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) SetAuthMode(v AzureSqlDatabaseAuthMode) {
+	o.AuthMode.Set(&v)
+}
+
+// SetAuthModeNil sets the value for AuthMode to be an explicit nil
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) SetAuthModeNil() {
+	o.AuthMode.Set(nil)
+}
+
+// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) UnsetAuthMode() {
+	o.AuthMode.Unset()
+}
+
+// GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) GetIdentityClientId() string {
+	if o == nil || IsNil(o.IdentityClientId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// HasIdentityClientId returns a boolean if a field has been set.
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) HasIdentityClientId() bool {
+	if o != nil && o.IdentityClientId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityClientId gets a reference to the given NullableString and assigns it to the IdentityClientId field.
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
+// SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) SetIdentityClientIdNil() {
+	o.IdentityClientId.Set(nil)
+}
+
+// UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
+func (o *AzureSqlDatabaseCredentialsChangeValidateIn) UnsetIdentityClientId() {
+	o.IdentityClientId.Unset()
+}
+
 func (o AzureSqlDatabaseCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -319,6 +409,12 @@ func (o AzureSqlDatabaseCredentialsChangeValidateIn) ToMap() (map[string]interfa
 	}
 	if o.Password.IsSet() {
 		toSerialize["password"] = o.Password.Get()
+	}
+	if o.AuthMode.IsSet() {
+		toSerialize["auth_mode"] = o.AuthMode.Get()
+	}
+	if o.IdentityClientId.IsSet() {
+		toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 	}
 	return toSerialize, nil
 }

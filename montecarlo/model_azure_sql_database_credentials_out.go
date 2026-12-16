@@ -35,8 +35,12 @@ type AzureSqlDatabaseCredentialsOut struct {
 	Port int32 `json:"port"`
 	// Database to connect to.
 	DbName string `json:"db_name"`
-	// Database user Monte Carlo logs in as.
-	User                 string `json:"user"`
+	// SQL login Monte Carlo signs in as, for `sql`. Null for `managed_identity`.
+	User NullableString `json:"user"`
+	// How Monte Carlo signs in. `sql` takes `user` and `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.
+	AuthMode AzureSqlDatabaseAuthMode `json:"auth_mode"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity. Null when none is set.
+	IdentityClientId     NullableString `json:"identity_client_id"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,7 +50,7 @@ type _AzureSqlDatabaseCredentialsOut AzureSqlDatabaseCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAzureSqlDatabaseCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user string) *AzureSqlDatabaseCredentialsOut {
+func NewAzureSqlDatabaseCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user NullableString, authMode AzureSqlDatabaseAuthMode, identityClientId NullableString) *AzureSqlDatabaseCredentialsOut {
 	this := AzureSqlDatabaseCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -56,6 +60,8 @@ func NewAzureSqlDatabaseCredentialsOut(id string, connectionType string, storage
 	this.Port = port
 	this.DbName = dbName
 	this.User = user
+	this.AuthMode = authMode
+	this.IdentityClientId = identityClientId
 	return &this
 }
 
@@ -236,27 +242,79 @@ func (o *AzureSqlDatabaseCredentialsOut) SetDbName(v string) {
 }
 
 // GetUser returns the User field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *AzureSqlDatabaseCredentialsOut) GetUser() string {
-	if o == nil {
+	if o == nil || o.User.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.User
+	return *o.User.Get()
 }
 
 // GetUserOk returns a tuple with the User field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureSqlDatabaseCredentialsOut) GetUserOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.User, true
+	return o.User.Get(), o.User.IsSet()
 }
 
 // SetUser sets field value
 func (o *AzureSqlDatabaseCredentialsOut) SetUser(v string) {
-	o.User = v
+	o.User.Set(&v)
+}
+
+// GetAuthMode returns the AuthMode field value
+func (o *AzureSqlDatabaseCredentialsOut) GetAuthMode() AzureSqlDatabaseAuthMode {
+	if o == nil {
+		var ret AzureSqlDatabaseAuthMode
+		return ret
+	}
+
+	return o.AuthMode
+}
+
+// GetAuthModeOk returns a tuple with the AuthMode field value
+// and a boolean to check if the value has been set.
+func (o *AzureSqlDatabaseCredentialsOut) GetAuthModeOk() (*AzureSqlDatabaseAuthMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.AuthMode, true
+}
+
+// SetAuthMode sets field value
+func (o *AzureSqlDatabaseCredentialsOut) SetAuthMode(v AzureSqlDatabaseAuthMode) {
+	o.AuthMode = v
+}
+
+// GetIdentityClientId returns the IdentityClientId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *AzureSqlDatabaseCredentialsOut) GetIdentityClientId() string {
+	if o == nil || o.IdentityClientId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AzureSqlDatabaseCredentialsOut) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// SetIdentityClientId sets field value
+func (o *AzureSqlDatabaseCredentialsOut) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
 }
 
 func (o AzureSqlDatabaseCredentialsOut) MarshalJSON() ([]byte, error) {
@@ -276,7 +334,9 @@ func (o AzureSqlDatabaseCredentialsOut) ToMap() (map[string]interface{}, error) 
 	toSerialize["host"] = o.Host
 	toSerialize["port"] = o.Port
 	toSerialize["db_name"] = o.DbName
-	toSerialize["user"] = o.User
+	toSerialize["user"] = o.User.Get()
+	toSerialize["auth_mode"] = o.AuthMode
+	toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -298,6 +358,8 @@ func (o *AzureSqlDatabaseCredentialsOut) UnmarshalJSON(data []byte) (err error) 
 		"port",
 		"db_name",
 		"user",
+		"auth_mode",
+		"identity_client_id",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -335,6 +397,8 @@ func (o *AzureSqlDatabaseCredentialsOut) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "port")
 		delete(additionalProperties, "db_name")
 		delete(additionalProperties, "user")
+		delete(additionalProperties, "auth_mode")
+		delete(additionalProperties, "identity_client_id")
 		o.AdditionalProperties = additionalProperties
 	}
 

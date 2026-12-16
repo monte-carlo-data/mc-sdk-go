@@ -15,19 +15,21 @@ import (
 	"fmt"
 )
 
-// SqlServerAuthMode How Monte Carlo signs in to SQL Server: with a SQL login, or with Windows Authentication (Kerberos) as an Active Directory principal.
+// SqlServerAuthMode How Monte Carlo signs in to SQL Server: with a SQL login, with Windows Authentication (Kerberos) as an Active Directory principal, or with the Azure managed identity of a collection agent running in Azure.
 type SqlServerAuthMode string
 
 // List of SqlServerAuthMode
 const (
-	SQLSERVERAUTHMODE_SQL      SqlServerAuthMode = "sql"
-	SQLSERVERAUTHMODE_KERBEROS SqlServerAuthMode = "kerberos"
+	SQLSERVERAUTHMODE_SQL              SqlServerAuthMode = "sql"
+	SQLSERVERAUTHMODE_KERBEROS         SqlServerAuthMode = "kerberos"
+	SQLSERVERAUTHMODE_MANAGED_IDENTITY SqlServerAuthMode = "managed_identity"
 )
 
 // All allowed values of SqlServerAuthMode enum
 var AllowedSqlServerAuthModeEnumValues = []SqlServerAuthMode{
 	"sql",
 	"kerberos",
+	"managed_identity",
 }
 
 func (v *SqlServerAuthMode) UnmarshalJSON(src []byte) error {

@@ -45,6 +45,10 @@ type PostgresCredentialsChangeValidateIn struct {
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification,omitempty"`
 	// Whether `host` is an Amazon RDS Proxy endpoint.
 	RdsProxy NullableBool `json:"rds_proxy,omitempty"`
+	// How Monte Carlo signs in. `password` takes `password`. `managed_identity` is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. `user` is then the PostgreSQL role the identity signs in as. Its `host` must end in `.postgres.database.azure.com`, `.postgres.database.usgovcloudapi.net`, `.postgres.database.chinacloudapi.cn`, and it cannot be combined with `rds_proxy` or `ssl_disabled`.
+	AuthMode NullablePostgresAuthMode `json:"auth_mode,omitempty"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
+	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 }
 
 type _PostgresCredentialsChangeValidateIn PostgresCredentialsChangeValidateIn
@@ -564,6 +568,92 @@ func (o *PostgresCredentialsChangeValidateIn) UnsetRdsProxy() {
 	o.RdsProxy.Unset()
 }
 
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PostgresCredentialsChangeValidateIn) GetAuthMode() PostgresAuthMode {
+	if o == nil || IsNil(o.AuthMode.Get()) {
+		var ret PostgresAuthMode
+		return ret
+	}
+	return *o.AuthMode.Get()
+}
+
+// GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PostgresCredentialsChangeValidateIn) GetAuthModeOk() (*PostgresAuthMode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AuthMode.Get(), o.AuthMode.IsSet()
+}
+
+// HasAuthMode returns a boolean if a field has been set.
+func (o *PostgresCredentialsChangeValidateIn) HasAuthMode() bool {
+	if o != nil && o.AuthMode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthMode gets a reference to the given NullablePostgresAuthMode and assigns it to the AuthMode field.
+func (o *PostgresCredentialsChangeValidateIn) SetAuthMode(v PostgresAuthMode) {
+	o.AuthMode.Set(&v)
+}
+
+// SetAuthModeNil sets the value for AuthMode to be an explicit nil
+func (o *PostgresCredentialsChangeValidateIn) SetAuthModeNil() {
+	o.AuthMode.Set(nil)
+}
+
+// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
+func (o *PostgresCredentialsChangeValidateIn) UnsetAuthMode() {
+	o.AuthMode.Unset()
+}
+
+// GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PostgresCredentialsChangeValidateIn) GetIdentityClientId() string {
+	if o == nil || IsNil(o.IdentityClientId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PostgresCredentialsChangeValidateIn) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// HasIdentityClientId returns a boolean if a field has been set.
+func (o *PostgresCredentialsChangeValidateIn) HasIdentityClientId() bool {
+	if o != nil && o.IdentityClientId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityClientId gets a reference to the given NullableString and assigns it to the IdentityClientId field.
+func (o *PostgresCredentialsChangeValidateIn) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
+// SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+func (o *PostgresCredentialsChangeValidateIn) SetIdentityClientIdNil() {
+	o.IdentityClientId.Set(nil)
+}
+
+// UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
+func (o *PostgresCredentialsChangeValidateIn) UnsetIdentityClientId() {
+	o.IdentityClientId.Unset()
+}
+
 func (o PostgresCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -607,6 +697,12 @@ func (o PostgresCredentialsChangeValidateIn) ToMap() (map[string]interface{}, er
 	}
 	if o.RdsProxy.IsSet() {
 		toSerialize["rds_proxy"] = o.RdsProxy.Get()
+	}
+	if o.AuthMode.IsSet() {
+		toSerialize["auth_mode"] = o.AuthMode.Get()
+	}
+	if o.IdentityClientId.IsSet() {
+		toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 	}
 	return toSerialize, nil
 }

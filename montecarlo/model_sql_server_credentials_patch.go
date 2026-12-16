@@ -17,7 +17,7 @@ import (
 // checks if the SqlServerCredentialsPatch type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SqlServerCredentialsPatch{}
 
-// SqlServerCredentialsPatch A change to existing SQL Server credentials.  A field left out is unchanged. A secret set to null is unchanged. `db_name` set to null is cleared. `host`, `port` and `auth_mode` cannot be cleared. A new `auth_mode` drops the fields and the secret of the old one, so send the new mode's fields with it. A new `keytab_base64` drops a stored `password`, and a new `password` drops a stored keytab. Sending an empty body returns the credentials as they are.
+// SqlServerCredentialsPatch A change to existing SQL Server credentials.  A field left out is unchanged. A secret set to null is unchanged. `db_name` and `identity_client_id` set to null are cleared. `host`, `port` and `auth_mode` cannot be cleared. A new `auth_mode` drops the fields and the secret of the old one, so send the new mode's fields with it. A new `keytab_base64` drops a stored `password`, and a new `password` drops a stored keytab. Sending an empty body returns the credentials as they are.
 type SqlServerCredentialsPatch struct {
 	// Hostname of the database endpoint. For `kerberos`, the fully qualified name the server's service principal is registered under. Changing it requires sending the credentials' secrets again.
 	Host NullableString `json:"host,omitempty"`
@@ -25,8 +25,10 @@ type SqlServerCredentialsPatch struct {
 	Port NullableInt32 `json:"port,omitempty"`
 	// Database to connect to.
 	DbName NullableString `json:"db_name,omitempty"`
-	// How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`.
+	// How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.
 	AuthMode NullableSqlServerAuthMode `json:"auth_mode,omitempty"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
+	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 	// SQL login Monte Carlo signs in as, for `sql`.
 	User NullableString `json:"user,omitempty"`
 	// Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`.
@@ -228,6 +230,49 @@ func (o *SqlServerCredentialsPatch) SetAuthModeNil() {
 // UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
 func (o *SqlServerCredentialsPatch) UnsetAuthMode() {
 	o.AuthMode.Unset()
+}
+
+// GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SqlServerCredentialsPatch) GetIdentityClientId() string {
+	if o == nil || IsNil(o.IdentityClientId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SqlServerCredentialsPatch) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// HasIdentityClientId returns a boolean if a field has been set.
+func (o *SqlServerCredentialsPatch) HasIdentityClientId() bool {
+	if o != nil && o.IdentityClientId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityClientId gets a reference to the given NullableString and assigns it to the IdentityClientId field.
+func (o *SqlServerCredentialsPatch) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
+// SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+func (o *SqlServerCredentialsPatch) SetIdentityClientIdNil() {
+	o.IdentityClientId.Set(nil)
+}
+
+// UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
+func (o *SqlServerCredentialsPatch) UnsetIdentityClientId() {
+	o.IdentityClientId.Unset()
 }
 
 // GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -509,6 +554,9 @@ func (o SqlServerCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AuthMode.IsSet() {
 		toSerialize["auth_mode"] = o.AuthMode.Get()
+	}
+	if o.IdentityClientId.IsSet() {
+		toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 	}
 	if o.User.IsSet() {
 		toSerialize["user"] = o.User.Get()

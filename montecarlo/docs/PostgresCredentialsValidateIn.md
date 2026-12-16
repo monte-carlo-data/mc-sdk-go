@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Host** | **string** | Hostname of the database endpoint. | 
 **Port** | **int32** | Port the database listens on. | 
 **User** | **string** | Database user Monte Carlo logs in as. | 
-**Password** | **string** | Password of the database user. Used for this check and not kept. | 
+**Password** | Pointer to **NullableString** | Password of &#x60;user&#x60;, for &#x60;password&#x60;. Used for this check and not kept. | [optional] 
 **DbName** | **string** | Database to connect to. | 
 **SslCaData** | Pointer to **NullableString** | PEM text of the CA certificate the server&#39;s certificate is checked against. | [optional] 
 **SslDisabled** | Pointer to **NullableBool** | Connect without TLS. | [optional] 
@@ -16,12 +16,14 @@ Name | Type | Description | Notes
 **SslVerifyIdentity** | Pointer to **NullableBool** | Check the certificate and that it names the host. | [optional] 
 **SslSkipCertVerification** | Pointer to **NullableBool** | Encrypt the connection without checking the server&#39;s certificate. | [optional] 
 **RdsProxy** | Pointer to **NullableBool** | Whether &#x60;host&#x60; is an Amazon RDS Proxy endpoint. | [optional] 
+**AuthMode** | Pointer to [**PostgresAuthMode**](PostgresAuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;password&#x60;. &#x60;managed_identity&#x60; is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. &#x60;user&#x60; is then the PostgreSQL role the identity signs in as. Its &#x60;host&#x60; must end in &#x60;.postgres.database.azure.com&#x60;, &#x60;.postgres.database.usgovcloudapi.net&#x60;, &#x60;.postgres.database.chinacloudapi.cn&#x60;, and it cannot be combined with &#x60;rds_proxy&#x60; or &#x60;ssl_disabled&#x60;. | [optional] [default to POSTGRESAUTHMODE_PASSWORD]
+**IdentityClientId** | Pointer to **NullableString** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. | [optional] 
 
 ## Methods
 
 ### NewPostgresCredentialsValidateIn
 
-`func NewPostgresCredentialsValidateIn(deploymentId string, host string, port int32, user string, password string, dbName string, ) *PostgresCredentialsValidateIn`
+`func NewPostgresCredentialsValidateIn(deploymentId string, host string, port int32, user string, dbName string, ) *PostgresCredentialsValidateIn`
 
 NewPostgresCredentialsValidateIn instantiates a new PostgresCredentialsValidateIn object
 This constructor will assign default values to properties that have it defined,
@@ -135,7 +137,22 @@ and a boolean to check if the value has been set.
 
 SetPassword sets Password field to given value.
 
+### HasPassword
 
+`func (o *PostgresCredentialsValidateIn) HasPassword() bool`
+
+HasPassword returns a boolean if a field has been set.
+
+### SetPasswordNil
+
+`func (o *PostgresCredentialsValidateIn) SetPasswordNil(b bool)`
+
+ SetPasswordNil sets the value for Password to be an explicit nil
+
+### UnsetPassword
+`func (o *PostgresCredentialsValidateIn) UnsetPassword()`
+
+UnsetPassword ensures that no value is present for Password, not even an explicit nil
 ### GetDbName
 
 `func (o *PostgresCredentialsValidateIn) GetDbName() string`
@@ -366,6 +383,66 @@ HasRdsProxy returns a boolean if a field has been set.
 `func (o *PostgresCredentialsValidateIn) UnsetRdsProxy()`
 
 UnsetRdsProxy ensures that no value is present for RdsProxy, not even an explicit nil
+### GetAuthMode
+
+`func (o *PostgresCredentialsValidateIn) GetAuthMode() PostgresAuthMode`
+
+GetAuthMode returns the AuthMode field if non-nil, zero value otherwise.
+
+### GetAuthModeOk
+
+`func (o *PostgresCredentialsValidateIn) GetAuthModeOk() (*PostgresAuthMode, bool)`
+
+GetAuthModeOk returns a tuple with the AuthMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthMode
+
+`func (o *PostgresCredentialsValidateIn) SetAuthMode(v PostgresAuthMode)`
+
+SetAuthMode sets AuthMode field to given value.
+
+### HasAuthMode
+
+`func (o *PostgresCredentialsValidateIn) HasAuthMode() bool`
+
+HasAuthMode returns a boolean if a field has been set.
+
+### GetIdentityClientId
+
+`func (o *PostgresCredentialsValidateIn) GetIdentityClientId() string`
+
+GetIdentityClientId returns the IdentityClientId field if non-nil, zero value otherwise.
+
+### GetIdentityClientIdOk
+
+`func (o *PostgresCredentialsValidateIn) GetIdentityClientIdOk() (*string, bool)`
+
+GetIdentityClientIdOk returns a tuple with the IdentityClientId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdentityClientId
+
+`func (o *PostgresCredentialsValidateIn) SetIdentityClientId(v string)`
+
+SetIdentityClientId sets IdentityClientId field to given value.
+
+### HasIdentityClientId
+
+`func (o *PostgresCredentialsValidateIn) HasIdentityClientId() bool`
+
+HasIdentityClientId returns a boolean if a field has been set.
+
+### SetIdentityClientIdNil
+
+`func (o *PostgresCredentialsValidateIn) SetIdentityClientIdNil(b bool)`
+
+ SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+
+### UnsetIdentityClientId
+`func (o *PostgresCredentialsValidateIn) UnsetIdentityClientId()`
+
+UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
