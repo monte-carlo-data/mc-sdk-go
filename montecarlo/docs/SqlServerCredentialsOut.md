@@ -11,17 +11,18 @@ Name | Type | Description | Notes
 **Host** | **string** | Hostname of the database endpoint. For &#x60;kerberos&#x60;, the fully qualified name the server&#39;s service principal is registered under. | 
 **Port** | **int32** | Port the database listens on. | 
 **DbName** | **NullableString** | Database to connect to. Null when none is set. | 
-**AuthMode** | [**SqlServerAuthMode**](SqlServerAuthMode.md) | How Monte Carlo signs in. &#x60;sql&#x60; takes &#x60;user&#x60; and &#x60;password&#x60;. &#x60;kerberos&#x60; takes &#x60;realm&#x60;, &#x60;kdc&#x60;, &#x60;principal&#x60;, and one of &#x60;keytab_base64&#x60; or &#x60;password&#x60;. | 
-**User** | **NullableString** | SQL login Monte Carlo signs in as, for &#x60;sql&#x60;. Null for &#x60;kerberos&#x60;. | 
-**Realm** | **NullableString** | Kerberos realm, normally the Active Directory domain in capitals, for &#x60;kerberos&#x60;. Null for &#x60;sql&#x60;. | 
-**Kdc** | **NullableString** | Hostname of the key distribution center, optionally with &#x60;:port&#x60;, for &#x60;kerberos&#x60;. Null for &#x60;sql&#x60;. | 
-**Principal** | **NullableString** | Active Directory principal Monte Carlo signs in as, for &#x60;kerberos&#x60;. Null for &#x60;sql&#x60;. | 
+**AuthMode** | [**SqlServerAuthMode**](SqlServerAuthMode.md) | How Monte Carlo signs in. &#x60;sql&#x60; takes &#x60;user&#x60; and &#x60;password&#x60;. &#x60;kerberos&#x60; takes &#x60;realm&#x60;, &#x60;kdc&#x60;, &#x60;principal&#x60;, and one of &#x60;keytab_base64&#x60; or &#x60;password&#x60;. &#x60;managed_identity&#x60; signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. Its &#x60;host&#x60; must end in &#x60;.database.windows.net&#x60;, &#x60;.database.usgovcloudapi.net&#x60; or &#x60;.database.chinacloudapi.cn&#x60;. | 
+**User** | **NullableString** | SQL login Monte Carlo signs in as, for &#x60;sql&#x60;. Null for other modes. | 
+**Realm** | **NullableString** | Kerberos realm, normally the Active Directory domain in capitals, for &#x60;kerberos&#x60;. Null for other modes. | 
+**Kdc** | **NullableString** | Hostname of the key distribution center, optionally with &#x60;:port&#x60;, for &#x60;kerberos&#x60;. Null for other modes. | 
+**Principal** | **NullableString** | Active Directory principal Monte Carlo signs in as, for &#x60;kerberos&#x60;. Null for other modes. | 
+**IdentityClientId** | **NullableString** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. Null when none is set. | 
 
 ## Methods
 
 ### NewSqlServerCredentialsOut
 
-`func NewSqlServerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName NullableString, authMode SqlServerAuthMode, user NullableString, realm NullableString, kdc NullableString, principal NullableString, ) *SqlServerCredentialsOut`
+`func NewSqlServerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName NullableString, authMode SqlServerAuthMode, user NullableString, realm NullableString, kdc NullableString, principal NullableString, identityClientId NullableString, ) *SqlServerCredentialsOut`
 
 NewSqlServerCredentialsOut instantiates a new SqlServerCredentialsOut object
 This constructor will assign default values to properties that have it defined,
@@ -326,6 +327,36 @@ SetPrincipal sets Principal field to given value.
 `func (o *SqlServerCredentialsOut) UnsetPrincipal()`
 
 UnsetPrincipal ensures that no value is present for Principal, not even an explicit nil
+### GetIdentityClientId
+
+`func (o *SqlServerCredentialsOut) GetIdentityClientId() string`
+
+GetIdentityClientId returns the IdentityClientId field if non-nil, zero value otherwise.
+
+### GetIdentityClientIdOk
+
+`func (o *SqlServerCredentialsOut) GetIdentityClientIdOk() (*string, bool)`
+
+GetIdentityClientIdOk returns a tuple with the IdentityClientId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdentityClientId
+
+`func (o *SqlServerCredentialsOut) SetIdentityClientId(v string)`
+
+SetIdentityClientId sets IdentityClientId field to given value.
+
+
+### SetIdentityClientIdNil
+
+`func (o *SqlServerCredentialsOut) SetIdentityClientIdNil(b bool)`
+
+ SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+
+### UnsetIdentityClientId
+`func (o *SqlServerCredentialsOut) UnsetIdentityClientId()`
+
+UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -29,8 +29,10 @@ type SqlServerCredentialsValidateIn struct {
 	Port int32 `json:"port"`
 	// Database to connect to.
 	DbName NullableString `json:"db_name,omitempty"`
-	// How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`.
+	// How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.
 	AuthMode *SqlServerAuthMode `json:"auth_mode,omitempty"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
+	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 	// SQL login Monte Carlo signs in as, for `sql`.
 	User NullableString `json:"user,omitempty"`
 	// Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`.
@@ -216,6 +218,49 @@ func (o *SqlServerCredentialsValidateIn) HasAuthMode() bool {
 // SetAuthMode gets a reference to the given SqlServerAuthMode and assigns it to the AuthMode field.
 func (o *SqlServerCredentialsValidateIn) SetAuthMode(v SqlServerAuthMode) {
 	o.AuthMode = &v
+}
+
+// GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SqlServerCredentialsValidateIn) GetIdentityClientId() string {
+	if o == nil || IsNil(o.IdentityClientId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SqlServerCredentialsValidateIn) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// HasIdentityClientId returns a boolean if a field has been set.
+func (o *SqlServerCredentialsValidateIn) HasIdentityClientId() bool {
+	if o != nil && o.IdentityClientId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityClientId gets a reference to the given NullableString and assigns it to the IdentityClientId field.
+func (o *SqlServerCredentialsValidateIn) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
+// SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+func (o *SqlServerCredentialsValidateIn) SetIdentityClientIdNil() {
+	o.IdentityClientId.Set(nil)
+}
+
+// UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
+func (o *SqlServerCredentialsValidateIn) UnsetIdentityClientId() {
+	o.IdentityClientId.Unset()
 }
 
 // GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -494,6 +539,9 @@ func (o SqlServerCredentialsValidateIn) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.AuthMode) {
 		toSerialize["auth_mode"] = o.AuthMode
+	}
+	if o.IdentityClientId.IsSet() {
+		toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 	}
 	if o.User.IsSet() {
 		toSerialize["user"] = o.User.Get()

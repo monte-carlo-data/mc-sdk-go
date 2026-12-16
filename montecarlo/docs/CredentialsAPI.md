@@ -707,7 +707,7 @@ import (
 )
 
 func main() {
-	azureSqlDatabaseCredentialsIn := *openapiclient.NewAzureSqlDatabaseCredentialsIn("Host_example", int32(123), "User_example", "Password_example", "DbName_example") // AzureSqlDatabaseCredentialsIn | 
+	azureSqlDatabaseCredentialsIn := *openapiclient.NewAzureSqlDatabaseCredentialsIn("Host_example", int32(123), "DbName_example") // AzureSqlDatabaseCredentialsIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2489,7 +2489,7 @@ import (
 )
 
 func main() {
-	postgresCredentialsIn := *openapiclient.NewPostgresCredentialsIn("Host_example", int32(123), "User_example", "Password_example", "DbName_example") // PostgresCredentialsIn | 
+	postgresCredentialsIn := *openapiclient.NewPostgresCredentialsIn("Host_example", int32(123), "User_example", "DbName_example") // PostgresCredentialsIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -14595,7 +14595,7 @@ import (
 )
 
 func main() {
-	azureSqlDatabaseCredentialsValidateIn := *openapiclient.NewAzureSqlDatabaseCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "User_example", "Password_example", "DbName_example") // AzureSqlDatabaseCredentialsValidateIn | 
+	azureSqlDatabaseCredentialsValidateIn := *openapiclient.NewAzureSqlDatabaseCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "DbName_example") // AzureSqlDatabaseCredentialsValidateIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -17907,7 +17907,7 @@ import (
 )
 
 func main() {
-	postgresCredentialsValidateIn := *openapiclient.NewPostgresCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "User_example", "Password_example", "DbName_example") // PostgresCredentialsValidateIn | 
+	postgresCredentialsValidateIn := *openapiclient.NewPostgresCredentialsValidateIn("DeploymentId_example", "Host_example", int32(123), "User_example", "DbName_example") // PostgresCredentialsValidateIn | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

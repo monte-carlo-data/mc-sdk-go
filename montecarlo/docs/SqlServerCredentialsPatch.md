@@ -7,7 +7,8 @@ Name | Type | Description | Notes
 **Host** | Pointer to **NullableString** | Hostname of the database endpoint. For &#x60;kerberos&#x60;, the fully qualified name the server&#39;s service principal is registered under. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **Port** | Pointer to **NullableInt32** | Port the database listens on. | [optional] 
 **DbName** | Pointer to **NullableString** | Database to connect to. | [optional] 
-**AuthMode** | Pointer to [**NullableSqlServerAuthMode**](SqlServerAuthMode.md) | How Monte Carlo signs in. &#x60;sql&#x60; takes &#x60;user&#x60; and &#x60;password&#x60;. &#x60;kerberos&#x60; takes &#x60;realm&#x60;, &#x60;kdc&#x60;, &#x60;principal&#x60;, and one of &#x60;keytab_base64&#x60; or &#x60;password&#x60;. | [optional] 
+**AuthMode** | Pointer to [**NullableSqlServerAuthMode**](SqlServerAuthMode.md) | How Monte Carlo signs in. &#x60;sql&#x60; takes &#x60;user&#x60; and &#x60;password&#x60;. &#x60;kerberos&#x60; takes &#x60;realm&#x60;, &#x60;kdc&#x60;, &#x60;principal&#x60;, and one of &#x60;keytab_base64&#x60; or &#x60;password&#x60;. &#x60;managed_identity&#x60; signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. Its &#x60;host&#x60; must end in &#x60;.database.windows.net&#x60;, &#x60;.database.usgovcloudapi.net&#x60; or &#x60;.database.chinacloudapi.cn&#x60;. | [optional] 
+**IdentityClientId** | Pointer to **NullableString** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. | [optional] 
 **User** | Pointer to **NullableString** | SQL login Monte Carlo signs in as, for &#x60;sql&#x60;. | [optional] 
 **Realm** | Pointer to **NullableString** | Kerberos realm, normally the Active Directory domain in capitals, for &#x60;kerberos&#x60;. | [optional] 
 **Kdc** | Pointer to **NullableString** | Hostname of the key distribution center, optionally with &#x60;:port&#x60;, for &#x60;kerberos&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
@@ -174,6 +175,41 @@ HasAuthMode returns a boolean if a field has been set.
 `func (o *SqlServerCredentialsPatch) UnsetAuthMode()`
 
 UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
+### GetIdentityClientId
+
+`func (o *SqlServerCredentialsPatch) GetIdentityClientId() string`
+
+GetIdentityClientId returns the IdentityClientId field if non-nil, zero value otherwise.
+
+### GetIdentityClientIdOk
+
+`func (o *SqlServerCredentialsPatch) GetIdentityClientIdOk() (*string, bool)`
+
+GetIdentityClientIdOk returns a tuple with the IdentityClientId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdentityClientId
+
+`func (o *SqlServerCredentialsPatch) SetIdentityClientId(v string)`
+
+SetIdentityClientId sets IdentityClientId field to given value.
+
+### HasIdentityClientId
+
+`func (o *SqlServerCredentialsPatch) HasIdentityClientId() bool`
+
+HasIdentityClientId returns a boolean if a field has been set.
+
+### SetIdentityClientIdNil
+
+`func (o *SqlServerCredentialsPatch) SetIdentityClientIdNil(b bool)`
+
+ SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+
+### UnsetIdentityClientId
+`func (o *SqlServerCredentialsPatch) UnsetIdentityClientId()`
+
+UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
 ### GetUser
 
 `func (o *SqlServerCredentialsPatch) GetUser() string`

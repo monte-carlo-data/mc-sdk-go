@@ -11,13 +11,15 @@ Name | Type | Description | Notes
 **Host** | **string** | Hostname of the database endpoint. | 
 **Port** | **int32** | Port the database listens on. | 
 **DbName** | **string** | Database to connect to. | 
-**User** | **string** | Database user Monte Carlo logs in as. | 
+**User** | **NullableString** | SQL login Monte Carlo signs in as, for &#x60;sql&#x60;. Null for &#x60;managed_identity&#x60;. | 
+**AuthMode** | [**AzureSqlDatabaseAuthMode**](AzureSqlDatabaseAuthMode.md) | How Monte Carlo signs in. &#x60;sql&#x60; takes &#x60;user&#x60; and &#x60;password&#x60;. &#x60;managed_identity&#x60; signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. Its &#x60;host&#x60; must end in &#x60;.database.windows.net&#x60;, &#x60;.database.usgovcloudapi.net&#x60; or &#x60;.database.chinacloudapi.cn&#x60;. | 
+**IdentityClientId** | **NullableString** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. Null when none is set. | 
 
 ## Methods
 
 ### NewAzureSqlDatabaseCredentialsOut
 
-`func NewAzureSqlDatabaseCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user string, ) *AzureSqlDatabaseCredentialsOut`
+`func NewAzureSqlDatabaseCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName string, user NullableString, authMode AzureSqlDatabaseAuthMode, identityClientId NullableString, ) *AzureSqlDatabaseCredentialsOut`
 
 NewAzureSqlDatabaseCredentialsOut instantiates a new AzureSqlDatabaseCredentialsOut object
 This constructor will assign default values to properties that have it defined,
@@ -192,6 +194,66 @@ and a boolean to check if the value has been set.
 SetUser sets User field to given value.
 
 
+### SetUserNil
+
+`func (o *AzureSqlDatabaseCredentialsOut) SetUserNil(b bool)`
+
+ SetUserNil sets the value for User to be an explicit nil
+
+### UnsetUser
+`func (o *AzureSqlDatabaseCredentialsOut) UnsetUser()`
+
+UnsetUser ensures that no value is present for User, not even an explicit nil
+### GetAuthMode
+
+`func (o *AzureSqlDatabaseCredentialsOut) GetAuthMode() AzureSqlDatabaseAuthMode`
+
+GetAuthMode returns the AuthMode field if non-nil, zero value otherwise.
+
+### GetAuthModeOk
+
+`func (o *AzureSqlDatabaseCredentialsOut) GetAuthModeOk() (*AzureSqlDatabaseAuthMode, bool)`
+
+GetAuthModeOk returns a tuple with the AuthMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthMode
+
+`func (o *AzureSqlDatabaseCredentialsOut) SetAuthMode(v AzureSqlDatabaseAuthMode)`
+
+SetAuthMode sets AuthMode field to given value.
+
+
+### GetIdentityClientId
+
+`func (o *AzureSqlDatabaseCredentialsOut) GetIdentityClientId() string`
+
+GetIdentityClientId returns the IdentityClientId field if non-nil, zero value otherwise.
+
+### GetIdentityClientIdOk
+
+`func (o *AzureSqlDatabaseCredentialsOut) GetIdentityClientIdOk() (*string, bool)`
+
+GetIdentityClientIdOk returns a tuple with the IdentityClientId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIdentityClientId
+
+`func (o *AzureSqlDatabaseCredentialsOut) SetIdentityClientId(v string)`
+
+SetIdentityClientId sets IdentityClientId field to given value.
+
+
+### SetIdentityClientIdNil
+
+`func (o *AzureSqlDatabaseCredentialsOut) SetIdentityClientIdNil(b bool)`
+
+ SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+
+### UnsetIdentityClientId
+`func (o *AzureSqlDatabaseCredentialsOut) UnsetIdentityClientId()`
+
+UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -27,12 +27,16 @@ type AzureSqlDatabaseCredentialsValidateIn struct {
 	Host string `json:"host"`
 	// Port the database listens on.
 	Port int32 `json:"port"`
-	// Database user Monte Carlo logs in as.
-	User string `json:"user"`
-	// Password of the database user. Used for this check and not kept.
-	Password string `json:"password"`
+	// SQL login Monte Carlo signs in as, for `sql`.
+	User NullableString `json:"user,omitempty"`
+	// Password of `user`, for `sql`. Used for this check and not kept.
+	Password NullableString `json:"password,omitempty"`
 	// Database to connect to.
 	DbName string `json:"db_name"`
+	// How Monte Carlo signs in. `sql` takes `user` and `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.
+	AuthMode *AzureSqlDatabaseAuthMode `json:"auth_mode,omitempty"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
+	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 }
 
 type _AzureSqlDatabaseCredentialsValidateIn AzureSqlDatabaseCredentialsValidateIn
@@ -41,14 +45,14 @@ type _AzureSqlDatabaseCredentialsValidateIn AzureSqlDatabaseCredentialsValidateI
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAzureSqlDatabaseCredentialsValidateIn(deploymentId string, host string, port int32, user string, password string, dbName string) *AzureSqlDatabaseCredentialsValidateIn {
+func NewAzureSqlDatabaseCredentialsValidateIn(deploymentId string, host string, port int32, dbName string) *AzureSqlDatabaseCredentialsValidateIn {
 	this := AzureSqlDatabaseCredentialsValidateIn{}
 	this.DeploymentId = deploymentId
 	this.Host = host
 	this.Port = port
-	this.User = user
-	this.Password = password
 	this.DbName = dbName
+	var authMode AzureSqlDatabaseAuthMode = AZURESQLDATABASEAUTHMODE_SQL
+	this.AuthMode = &authMode
 	return &this
 }
 
@@ -57,6 +61,8 @@ func NewAzureSqlDatabaseCredentialsValidateIn(deploymentId string, host string, 
 // but it doesn't guarantee that properties required by API are set
 func NewAzureSqlDatabaseCredentialsValidateInWithDefaults() *AzureSqlDatabaseCredentialsValidateIn {
 	this := AzureSqlDatabaseCredentialsValidateIn{}
+	var authMode AzureSqlDatabaseAuthMode = AZURESQLDATABASEAUTHMODE_SQL
+	this.AuthMode = &authMode
 	return &this
 }
 
@@ -132,52 +138,90 @@ func (o *AzureSqlDatabaseCredentialsValidateIn) SetPort(v int32) {
 	o.Port = v
 }
 
-// GetUser returns the User field value
+// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AzureSqlDatabaseCredentialsValidateIn) GetUser() string {
-	if o == nil {
+	if o == nil || IsNil(o.User.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.User
+	return *o.User.Get()
 }
 
-// GetUserOk returns a tuple with the User field value
+// GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureSqlDatabaseCredentialsValidateIn) GetUserOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.User, true
+	return o.User.Get(), o.User.IsSet()
 }
 
-// SetUser sets field value
+// HasUser returns a boolean if a field has been set.
+func (o *AzureSqlDatabaseCredentialsValidateIn) HasUser() bool {
+	if o != nil && o.User.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUser gets a reference to the given NullableString and assigns it to the User field.
 func (o *AzureSqlDatabaseCredentialsValidateIn) SetUser(v string) {
-	o.User = v
+	o.User.Set(&v)
 }
 
-// GetPassword returns the Password field value
+// SetUserNil sets the value for User to be an explicit nil
+func (o *AzureSqlDatabaseCredentialsValidateIn) SetUserNil() {
+	o.User.Set(nil)
+}
+
+// UnsetUser ensures that no value is present for User, not even an explicit nil
+func (o *AzureSqlDatabaseCredentialsValidateIn) UnsetUser() {
+	o.User.Unset()
+}
+
+// GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AzureSqlDatabaseCredentialsValidateIn) GetPassword() string {
-	if o == nil {
+	if o == nil || IsNil(o.Password.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Password
+	return *o.Password.Get()
 }
 
-// GetPasswordOk returns a tuple with the Password field value
+// GetPasswordOk returns a tuple with the Password field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureSqlDatabaseCredentialsValidateIn) GetPasswordOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Password, true
+	return o.Password.Get(), o.Password.IsSet()
 }
 
-// SetPassword sets field value
+// HasPassword returns a boolean if a field has been set.
+func (o *AzureSqlDatabaseCredentialsValidateIn) HasPassword() bool {
+	if o != nil && o.Password.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPassword gets a reference to the given NullableString and assigns it to the Password field.
 func (o *AzureSqlDatabaseCredentialsValidateIn) SetPassword(v string) {
-	o.Password = v
+	o.Password.Set(&v)
+}
+
+// SetPasswordNil sets the value for Password to be an explicit nil
+func (o *AzureSqlDatabaseCredentialsValidateIn) SetPasswordNil() {
+	o.Password.Set(nil)
+}
+
+// UnsetPassword ensures that no value is present for Password, not even an explicit nil
+func (o *AzureSqlDatabaseCredentialsValidateIn) UnsetPassword() {
+	o.Password.Unset()
 }
 
 // GetDbName returns the DbName field value
@@ -204,6 +248,81 @@ func (o *AzureSqlDatabaseCredentialsValidateIn) SetDbName(v string) {
 	o.DbName = v
 }
 
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
+func (o *AzureSqlDatabaseCredentialsValidateIn) GetAuthMode() AzureSqlDatabaseAuthMode {
+	if o == nil || IsNil(o.AuthMode) {
+		var ret AzureSqlDatabaseAuthMode
+		return ret
+	}
+	return *o.AuthMode
+}
+
+// GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AzureSqlDatabaseCredentialsValidateIn) GetAuthModeOk() (*AzureSqlDatabaseAuthMode, bool) {
+	if o == nil || IsNil(o.AuthMode) {
+		return nil, false
+	}
+	return o.AuthMode, true
+}
+
+// HasAuthMode returns a boolean if a field has been set.
+func (o *AzureSqlDatabaseCredentialsValidateIn) HasAuthMode() bool {
+	if o != nil && !IsNil(o.AuthMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthMode gets a reference to the given AzureSqlDatabaseAuthMode and assigns it to the AuthMode field.
+func (o *AzureSqlDatabaseCredentialsValidateIn) SetAuthMode(v AzureSqlDatabaseAuthMode) {
+	o.AuthMode = &v
+}
+
+// GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AzureSqlDatabaseCredentialsValidateIn) GetIdentityClientId() string {
+	if o == nil || IsNil(o.IdentityClientId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AzureSqlDatabaseCredentialsValidateIn) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// HasIdentityClientId returns a boolean if a field has been set.
+func (o *AzureSqlDatabaseCredentialsValidateIn) HasIdentityClientId() bool {
+	if o != nil && o.IdentityClientId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityClientId gets a reference to the given NullableString and assigns it to the IdentityClientId field.
+func (o *AzureSqlDatabaseCredentialsValidateIn) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
+// SetIdentityClientIdNil sets the value for IdentityClientId to be an explicit nil
+func (o *AzureSqlDatabaseCredentialsValidateIn) SetIdentityClientIdNil() {
+	o.IdentityClientId.Set(nil)
+}
+
+// UnsetIdentityClientId ensures that no value is present for IdentityClientId, not even an explicit nil
+func (o *AzureSqlDatabaseCredentialsValidateIn) UnsetIdentityClientId() {
+	o.IdentityClientId.Unset()
+}
+
 func (o AzureSqlDatabaseCredentialsValidateIn) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -217,9 +336,19 @@ func (o AzureSqlDatabaseCredentialsValidateIn) ToMap() (map[string]interface{}, 
 	toSerialize["deployment_id"] = o.DeploymentId
 	toSerialize["host"] = o.Host
 	toSerialize["port"] = o.Port
-	toSerialize["user"] = o.User
-	toSerialize["password"] = o.Password
+	if o.User.IsSet() {
+		toSerialize["user"] = o.User.Get()
+	}
+	if o.Password.IsSet() {
+		toSerialize["password"] = o.Password.Get()
+	}
 	toSerialize["db_name"] = o.DbName
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
+	}
+	if o.IdentityClientId.IsSet() {
+		toSerialize["identity_client_id"] = o.IdentityClientId.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -231,8 +360,6 @@ func (o *AzureSqlDatabaseCredentialsValidateIn) UnmarshalJSON(data []byte) (err 
 		"deployment_id",
 		"host",
 		"port",
-		"user",
-		"password",
 		"db_name",
 	}
 

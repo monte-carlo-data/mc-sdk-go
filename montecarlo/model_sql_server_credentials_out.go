@@ -35,16 +35,18 @@ type SqlServerCredentialsOut struct {
 	Port int32 `json:"port"`
 	// Database to connect to. Null when none is set.
 	DbName NullableString `json:"db_name"`
-	// How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`.
+	// How Monte Carlo signs in. `sql` takes `user` and `password`. `kerberos` takes `realm`, `kdc`, `principal`, and one of `keytab_base64` or `password`. `managed_identity` signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. Its `host` must end in `.database.windows.net`, `.database.usgovcloudapi.net` or `.database.chinacloudapi.cn`.
 	AuthMode SqlServerAuthMode `json:"auth_mode"`
-	// SQL login Monte Carlo signs in as, for `sql`. Null for `kerberos`.
+	// SQL login Monte Carlo signs in as, for `sql`. Null for other modes.
 	User NullableString `json:"user"`
-	// Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`. Null for `sql`.
+	// Kerberos realm, normally the Active Directory domain in capitals, for `kerberos`. Null for other modes.
 	Realm NullableString `json:"realm"`
-	// Hostname of the key distribution center, optionally with `:port`, for `kerberos`. Null for `sql`.
+	// Hostname of the key distribution center, optionally with `:port`, for `kerberos`. Null for other modes.
 	Kdc NullableString `json:"kdc"`
-	// Active Directory principal Monte Carlo signs in as, for `kerberos`. Null for `sql`.
-	Principal            NullableString `json:"principal"`
+	// Active Directory principal Monte Carlo signs in as, for `kerberos`. Null for other modes.
+	Principal NullableString `json:"principal"`
+	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity. Null when none is set.
+	IdentityClientId     NullableString `json:"identity_client_id"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -54,7 +56,7 @@ type _SqlServerCredentialsOut SqlServerCredentialsOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSqlServerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName NullableString, authMode SqlServerAuthMode, user NullableString, realm NullableString, kdc NullableString, principal NullableString) *SqlServerCredentialsOut {
+func NewSqlServerCredentialsOut(id string, connectionType string, storageType CredentialsStorageType, createdTime time.Time, host string, port int32, dbName NullableString, authMode SqlServerAuthMode, user NullableString, realm NullableString, kdc NullableString, principal NullableString, identityClientId NullableString) *SqlServerCredentialsOut {
 	this := SqlServerCredentialsOut{}
 	this.Id = id
 	this.ConnectionType = connectionType
@@ -68,6 +70,7 @@ func NewSqlServerCredentialsOut(id string, connectionType string, storageType Cr
 	this.Realm = realm
 	this.Kdc = kdc
 	this.Principal = principal
+	this.IdentityClientId = identityClientId
 	return &this
 }
 
@@ -377,6 +380,32 @@ func (o *SqlServerCredentialsOut) SetPrincipal(v string) {
 	o.Principal.Set(&v)
 }
 
+// GetIdentityClientId returns the IdentityClientId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *SqlServerCredentialsOut) GetIdentityClientId() string {
+	if o == nil || o.IdentityClientId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.IdentityClientId.Get()
+}
+
+// GetIdentityClientIdOk returns a tuple with the IdentityClientId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SqlServerCredentialsOut) GetIdentityClientIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityClientId.Get(), o.IdentityClientId.IsSet()
+}
+
+// SetIdentityClientId sets field value
+func (o *SqlServerCredentialsOut) SetIdentityClientId(v string) {
+	o.IdentityClientId.Set(&v)
+}
+
 func (o SqlServerCredentialsOut) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -399,6 +428,7 @@ func (o SqlServerCredentialsOut) ToMap() (map[string]interface{}, error) {
 	toSerialize["realm"] = o.Realm.Get()
 	toSerialize["kdc"] = o.Kdc.Get()
 	toSerialize["principal"] = o.Principal.Get()
+	toSerialize["identity_client_id"] = o.IdentityClientId.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -424,6 +454,7 @@ func (o *SqlServerCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		"realm",
 		"kdc",
 		"principal",
+		"identity_client_id",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -465,6 +496,7 @@ func (o *SqlServerCredentialsOut) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "realm")
 		delete(additionalProperties, "kdc")
 		delete(additionalProperties, "principal")
+		delete(additionalProperties, "identity_client_id")
 		o.AdditionalProperties = additionalProperties
 	}
 
