@@ -20,7 +20,7 @@ var _ MappedNullable = &AirflowCredentialsPatch{}
 // AirflowCredentialsPatch A change to existing Airflow connection details.  `host_name` cannot be cleared. Sending an empty body returns the details as they are.
 type AirflowCredentialsPatch struct {
 	// Host name of the Airflow web server, as Airflow reports it to Monte Carlo.
-	HostName NullableString `json:"host_name,omitempty"`
+	HostName *string `json:"host_name,omitempty"`
 }
 
 // NewAirflowCredentialsPatch instantiates a new AirflowCredentialsPatch object
@@ -40,47 +40,36 @@ func NewAirflowCredentialsPatchWithDefaults() *AirflowCredentialsPatch {
 	return &this
 }
 
-// GetHostName returns the HostName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHostName returns the HostName field value if set, zero value otherwise.
 func (o *AirflowCredentialsPatch) GetHostName() string {
-	if o == nil || IsNil(o.HostName.Get()) {
+	if o == nil || IsNil(o.HostName) {
 		var ret string
 		return ret
 	}
-	return *o.HostName.Get()
+	return *o.HostName
 }
 
 // GetHostNameOk returns a tuple with the HostName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AirflowCredentialsPatch) GetHostNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.HostName) {
 		return nil, false
 	}
-	return o.HostName.Get(), o.HostName.IsSet()
+	return o.HostName, true
 }
 
 // HasHostName returns a boolean if a field has been set.
 func (o *AirflowCredentialsPatch) HasHostName() bool {
-	if o != nil && o.HostName.IsSet() {
+	if o != nil && !IsNil(o.HostName) {
 		return true
 	}
 
 	return false
 }
 
-// SetHostName gets a reference to the given NullableString and assigns it to the HostName field.
+// SetHostName gets a reference to the given string and assigns it to the HostName field.
 func (o *AirflowCredentialsPatch) SetHostName(v string) {
-	o.HostName.Set(&v)
-}
-
-// SetHostNameNil sets the value for HostName to be an explicit nil
-func (o *AirflowCredentialsPatch) SetHostNameNil() {
-	o.HostName.Set(nil)
-}
-
-// UnsetHostName ensures that no value is present for HostName, not even an explicit nil
-func (o *AirflowCredentialsPatch) UnsetHostName() {
-	o.HostName.Unset()
+	o.HostName = &v
 }
 
 func (o AirflowCredentialsPatch) MarshalJSON() ([]byte, error) {
@@ -93,8 +82,8 @@ func (o AirflowCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o AirflowCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.HostName.IsSet() {
-		toSerialize["host_name"] = o.HostName.Get()
+	if !IsNil(o.HostName) {
+		toSerialize["host_name"] = o.HostName
 	}
 	return toSerialize, nil
 }

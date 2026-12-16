@@ -20,11 +20,11 @@ var _ MappedNullable = &JiraNotificationIntegrationPatch{}
 // JiraNotificationIntegrationPatch Details to change on a Jira integration. Only what you send is changed.
 type JiraNotificationIntegrationPatch struct {
 	// The integration's name in Monte Carlo. Names need not be unique.
-	Name NullableString `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// The address of your Jira site, such as `https://acme.atlassian.net`. Changing it requires sending the credentials' secrets again.
-	ServerUrl NullableString `json:"server_url,omitempty"`
+	ServerUrl *string `json:"server_url,omitempty"`
 	// How Monte Carlo signs in to Jira. Changing it requires sending `token` again.
-	AuthType NullableJiraAuthType `json:"auth_type,omitempty"`
+	AuthType *JiraAuthType `json:"auth_type,omitempty"`
 	// The Jira user Monte Carlo signs in as, with basic authentication. Changing it requires sending `token` again. Basic authentication cannot do without one.
 	Username NullableString `json:"username,omitempty"`
 	// With basic authentication, the user's API token, or password on Jira Server and Data Center. With token authentication, a personal access token. Sent, it replaces the stored one. Left out or null, the stored one is kept. Stored by Monte Carlo and never returned.
@@ -32,7 +32,7 @@ type JiraNotificationIntegrationPatch struct {
 	// Values for Jira ticket fields that Monte Carlo fills in on every ticket it creates, as a JSON object keyed by field id. Null clears them.
 	DefaultTicketFields NullableString `json:"default_ticket_fields,omitempty"`
 	// Whether Monte Carlo accepts ticket updates from Jira's webhook.
-	WebhookEnabled NullableBool `json:"webhook_enabled,omitempty"`
+	WebhookEnabled *bool `json:"webhook_enabled,omitempty"`
 	// The secret Jira signs its webhook events with. Sent, it replaces the stored one. Left out or null, the stored one is kept. Stored by Monte Carlo and never returned.
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
 	// How Jira ticket statuses set alert status, as a JSON array of objects with `jira_status`, a list of Jira status names or ids, and `incident_feedback`, such as `FIXED`. Null clears them.
@@ -56,133 +56,100 @@ func NewJiraNotificationIntegrationPatchWithDefaults() *JiraNotificationIntegrat
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *JiraNotificationIntegrationPatch) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.Name.Get()
+	return *o.Name
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *JiraNotificationIntegrationPatch) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.Name.Get(), o.Name.IsSet()
+	return o.Name, true
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *JiraNotificationIntegrationPatch) HasName() bool {
-	if o != nil && o.Name.IsSet() {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *JiraNotificationIntegrationPatch) SetName(v string) {
-	o.Name.Set(&v)
+	o.Name = &v
 }
 
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *JiraNotificationIntegrationPatch) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *JiraNotificationIntegrationPatch) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetServerUrl returns the ServerUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetServerUrl returns the ServerUrl field value if set, zero value otherwise.
 func (o *JiraNotificationIntegrationPatch) GetServerUrl() string {
-	if o == nil || IsNil(o.ServerUrl.Get()) {
+	if o == nil || IsNil(o.ServerUrl) {
 		var ret string
 		return ret
 	}
-	return *o.ServerUrl.Get()
+	return *o.ServerUrl
 }
 
 // GetServerUrlOk returns a tuple with the ServerUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *JiraNotificationIntegrationPatch) GetServerUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ServerUrl) {
 		return nil, false
 	}
-	return o.ServerUrl.Get(), o.ServerUrl.IsSet()
+	return o.ServerUrl, true
 }
 
 // HasServerUrl returns a boolean if a field has been set.
 func (o *JiraNotificationIntegrationPatch) HasServerUrl() bool {
-	if o != nil && o.ServerUrl.IsSet() {
+	if o != nil && !IsNil(o.ServerUrl) {
 		return true
 	}
 
 	return false
 }
 
-// SetServerUrl gets a reference to the given NullableString and assigns it to the ServerUrl field.
+// SetServerUrl gets a reference to the given string and assigns it to the ServerUrl field.
 func (o *JiraNotificationIntegrationPatch) SetServerUrl(v string) {
-	o.ServerUrl.Set(&v)
+	o.ServerUrl = &v
 }
 
-// SetServerUrlNil sets the value for ServerUrl to be an explicit nil
-func (o *JiraNotificationIntegrationPatch) SetServerUrlNil() {
-	o.ServerUrl.Set(nil)
-}
-
-// UnsetServerUrl ensures that no value is present for ServerUrl, not even an explicit nil
-func (o *JiraNotificationIntegrationPatch) UnsetServerUrl() {
-	o.ServerUrl.Unset()
-}
-
-// GetAuthType returns the AuthType field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthType returns the AuthType field value if set, zero value otherwise.
 func (o *JiraNotificationIntegrationPatch) GetAuthType() JiraAuthType {
-	if o == nil || IsNil(o.AuthType.Get()) {
+	if o == nil || IsNil(o.AuthType) {
 		var ret JiraAuthType
 		return ret
 	}
-	return *o.AuthType.Get()
+	return *o.AuthType
 }
 
 // GetAuthTypeOk returns a tuple with the AuthType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *JiraNotificationIntegrationPatch) GetAuthTypeOk() (*JiraAuthType, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthType) {
 		return nil, false
 	}
-	return o.AuthType.Get(), o.AuthType.IsSet()
+	return o.AuthType, true
 }
 
 // HasAuthType returns a boolean if a field has been set.
 func (o *JiraNotificationIntegrationPatch) HasAuthType() bool {
-	if o != nil && o.AuthType.IsSet() {
+	if o != nil && !IsNil(o.AuthType) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthType gets a reference to the given NullableJiraAuthType and assigns it to the AuthType field.
+// SetAuthType gets a reference to the given JiraAuthType and assigns it to the AuthType field.
 func (o *JiraNotificationIntegrationPatch) SetAuthType(v JiraAuthType) {
-	o.AuthType.Set(&v)
-}
-
-// SetAuthTypeNil sets the value for AuthType to be an explicit nil
-func (o *JiraNotificationIntegrationPatch) SetAuthTypeNil() {
-	o.AuthType.Set(nil)
-}
-
-// UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
-func (o *JiraNotificationIntegrationPatch) UnsetAuthType() {
-	o.AuthType.Unset()
+	o.AuthType = &v
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -314,47 +281,36 @@ func (o *JiraNotificationIntegrationPatch) UnsetDefaultTicketFields() {
 	o.DefaultTicketFields.Unset()
 }
 
-// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise.
 func (o *JiraNotificationIntegrationPatch) GetWebhookEnabled() bool {
-	if o == nil || IsNil(o.WebhookEnabled.Get()) {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		var ret bool
 		return ret
 	}
-	return *o.WebhookEnabled.Get()
+	return *o.WebhookEnabled
 }
 
 // GetWebhookEnabledOk returns a tuple with the WebhookEnabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *JiraNotificationIntegrationPatch) GetWebhookEnabledOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		return nil, false
 	}
-	return o.WebhookEnabled.Get(), o.WebhookEnabled.IsSet()
+	return o.WebhookEnabled, true
 }
 
 // HasWebhookEnabled returns a boolean if a field has been set.
 func (o *JiraNotificationIntegrationPatch) HasWebhookEnabled() bool {
-	if o != nil && o.WebhookEnabled.IsSet() {
+	if o != nil && !IsNil(o.WebhookEnabled) {
 		return true
 	}
 
 	return false
 }
 
-// SetWebhookEnabled gets a reference to the given NullableBool and assigns it to the WebhookEnabled field.
+// SetWebhookEnabled gets a reference to the given bool and assigns it to the WebhookEnabled field.
 func (o *JiraNotificationIntegrationPatch) SetWebhookEnabled(v bool) {
-	o.WebhookEnabled.Set(&v)
-}
-
-// SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-func (o *JiraNotificationIntegrationPatch) SetWebhookEnabledNil() {
-	o.WebhookEnabled.Set(nil)
-}
-
-// UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
-func (o *JiraNotificationIntegrationPatch) UnsetWebhookEnabled() {
-	o.WebhookEnabled.Unset()
+	o.WebhookEnabled = &v
 }
 
 // GetWebhookSecret returns the WebhookSecret field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -453,14 +409,14 @@ func (o JiraNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
 
 func (o JiraNotificationIntegrationPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
-	if o.ServerUrl.IsSet() {
-		toSerialize["server_url"] = o.ServerUrl.Get()
+	if !IsNil(o.ServerUrl) {
+		toSerialize["server_url"] = o.ServerUrl
 	}
-	if o.AuthType.IsSet() {
-		toSerialize["auth_type"] = o.AuthType.Get()
+	if !IsNil(o.AuthType) {
+		toSerialize["auth_type"] = o.AuthType
 	}
 	if o.Username.IsSet() {
 		toSerialize["username"] = o.Username.Get()
@@ -471,8 +427,8 @@ func (o JiraNotificationIntegrationPatch) ToMap() (map[string]interface{}, error
 	if o.DefaultTicketFields.IsSet() {
 		toSerialize["default_ticket_fields"] = o.DefaultTicketFields.Get()
 	}
-	if o.WebhookEnabled.IsSet() {
-		toSerialize["webhook_enabled"] = o.WebhookEnabled.Get()
+	if !IsNil(o.WebhookEnabled) {
+		toSerialize["webhook_enabled"] = o.WebhookEnabled
 	}
 	if o.WebhookSecret.IsSet() {
 		toSerialize["webhook_secret"] = o.WebhookSecret.Get()

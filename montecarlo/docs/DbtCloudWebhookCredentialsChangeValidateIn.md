@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
 **ServiceToken** | Pointer to **NullableString** | A dbt Cloud service token that can read the account. Stored by Monte Carlo and never returned. | [optional] 
 **HmacSecret** | Pointer to **NullableString** | The webhook&#39;s HMAC secret, shown by dbt Cloud when the webhook is created. Monte Carlo checks each event&#39;s signature with it. Stored by Monte Carlo and never returned. | [optional] 
-**AccountId** | Pointer to **NullableString** | Your dbt Cloud account id, the number in the account&#39;s URLs. | [optional] 
-**WebhookId** | Pointer to **NullableString** | Id of the dbt Cloud webhook that sends job.run.completed events to Monte Carlo. | [optional] 
+**AccountId** | Pointer to **string** | Your dbt Cloud account id, the number in the account&#39;s URLs. | [optional] 
+**WebhookId** | Pointer to **string** | Id of the dbt Cloud webhook that sends job.run.completed events to Monte Carlo. | [optional] 
 **BaseUrl** | Pointer to **NullableString** | Your dbt Cloud access URL followed by /api/v2, such as https://emea.dbt.com/api/v2. Leave it out for https://cloud.getdbt.com/api/v2. Setting it to a new URL requires sending service_token again. | [optional] 
 
 ## Methods
@@ -145,16 +145,6 @@ SetAccountId sets AccountId field to given value.
 
 HasAccountId returns a boolean if a field has been set.
 
-### SetAccountIdNil
-
-`func (o *DbtCloudWebhookCredentialsChangeValidateIn) SetAccountIdNil(b bool)`
-
- SetAccountIdNil sets the value for AccountId to be an explicit nil
-
-### UnsetAccountId
-`func (o *DbtCloudWebhookCredentialsChangeValidateIn) UnsetAccountId()`
-
-UnsetAccountId ensures that no value is present for AccountId, not even an explicit nil
 ### GetWebhookId
 
 `func (o *DbtCloudWebhookCredentialsChangeValidateIn) GetWebhookId() string`
@@ -180,16 +170,6 @@ SetWebhookId sets WebhookId field to given value.
 
 HasWebhookId returns a boolean if a field has been set.
 
-### SetWebhookIdNil
-
-`func (o *DbtCloudWebhookCredentialsChangeValidateIn) SetWebhookIdNil(b bool)`
-
- SetWebhookIdNil sets the value for WebhookId to be an explicit nil
-
-### UnsetWebhookId
-`func (o *DbtCloudWebhookCredentialsChangeValidateIn) UnsetWebhookId()`
-
-UnsetWebhookId ensures that no value is present for WebhookId, not even an explicit nil
 ### GetBaseUrl
 
 `func (o *DbtCloudWebhookCredentialsChangeValidateIn) GetBaseUrl() string`

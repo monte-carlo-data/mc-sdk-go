@@ -20,7 +20,7 @@ var _ MappedNullable = &GcpDataformCredentialsPatch{}
 // GcpDataformCredentialsPatch A change to existing GCP Dataform credentials.  A field left out is unchanged. `service_account_key` set to null is unchanged. `project_id` and `locations` cannot be cleared. A new `locations` replaces the stored list, and a new `service_account_key` replaces the stored key whole. Sending an empty body returns the credentials as they are.
 type GcpDataformCredentialsPatch struct {
 	// Google Cloud project that holds the Dataform repositories.
-	ProjectId NullableString `json:"project_id,omitempty"`
+	ProjectId *string `json:"project_id,omitempty"`
 	// Google Cloud regions to read Dataform repositories in, such as us-central1.
 	Locations []string `json:"locations,omitempty"`
 	// The service account's JSON key file, as its text. It needs Dataform API access. Stored by Monte Carlo and never returned.
@@ -44,52 +44,41 @@ func NewGcpDataformCredentialsPatchWithDefaults() *GcpDataformCredentialsPatch {
 	return &this
 }
 
-// GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetProjectId returns the ProjectId field value if set, zero value otherwise.
 func (o *GcpDataformCredentialsPatch) GetProjectId() string {
-	if o == nil || IsNil(o.ProjectId.Get()) {
+	if o == nil || IsNil(o.ProjectId) {
 		var ret string
 		return ret
 	}
-	return *o.ProjectId.Get()
+	return *o.ProjectId
 }
 
 // GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GcpDataformCredentialsPatch) GetProjectIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ProjectId) {
 		return nil, false
 	}
-	return o.ProjectId.Get(), o.ProjectId.IsSet()
+	return o.ProjectId, true
 }
 
 // HasProjectId returns a boolean if a field has been set.
 func (o *GcpDataformCredentialsPatch) HasProjectId() bool {
-	if o != nil && o.ProjectId.IsSet() {
+	if o != nil && !IsNil(o.ProjectId) {
 		return true
 	}
 
 	return false
 }
 
-// SetProjectId gets a reference to the given NullableString and assigns it to the ProjectId field.
+// SetProjectId gets a reference to the given string and assigns it to the ProjectId field.
 func (o *GcpDataformCredentialsPatch) SetProjectId(v string) {
-	o.ProjectId.Set(&v)
+	o.ProjectId = &v
 }
 
-// SetProjectIdNil sets the value for ProjectId to be an explicit nil
-func (o *GcpDataformCredentialsPatch) SetProjectIdNil() {
-	o.ProjectId.Set(nil)
-}
-
-// UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
-func (o *GcpDataformCredentialsPatch) UnsetProjectId() {
-	o.ProjectId.Unset()
-}
-
-// GetLocations returns the Locations field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetLocations returns the Locations field value if set, zero value otherwise.
 func (o *GcpDataformCredentialsPatch) GetLocations() []string {
-	if o == nil {
+	if o == nil || IsNil(o.Locations) {
 		var ret []string
 		return ret
 	}
@@ -98,7 +87,6 @@ func (o *GcpDataformCredentialsPatch) GetLocations() []string {
 
 // GetLocationsOk returns a tuple with the Locations field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GcpDataformCredentialsPatch) GetLocationsOk() ([]string, bool) {
 	if o == nil || IsNil(o.Locations) {
 		return nil, false
@@ -173,10 +161,10 @@ func (o GcpDataformCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o GcpDataformCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.ProjectId.IsSet() {
-		toSerialize["project_id"] = o.ProjectId.Get()
+	if !IsNil(o.ProjectId) {
+		toSerialize["project_id"] = o.ProjectId
 	}
-	if o.Locations != nil {
+	if !IsNil(o.Locations) {
 		toSerialize["locations"] = o.Locations
 	}
 	if o.ServiceAccountKey.IsSet() {

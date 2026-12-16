@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Host** | Pointer to **NullableString** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port the database listens on. | [optional] 
-**DbName** | Pointer to **NullableString** | Database to connect to. | [optional] 
-**User** | Pointer to **NullableString** | Database user Monte Carlo logs in as. | [optional] 
+**Host** | Pointer to **string** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Port** | Pointer to **int32** | Port the database listens on. | [optional] 
+**DbName** | Pointer to **string** | Database to connect to. | [optional] 
+**User** | Pointer to **string** | Database user Monte Carlo logs in as. | [optional] 
 **Password** | Pointer to **NullableString** | New password of the database user. | [optional] 
 **SslCaData** | Pointer to **NullableString** | PEM text of the CA certificate the server&#39;s certificate is checked against. | [optional] 
 **SslDisabled** | Pointer to **NullableBool** | Connect without TLS. | [optional] 
@@ -59,16 +59,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *OracleCredentialsPatch) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *OracleCredentialsPatch) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *OracleCredentialsPatch) GetPort() int32`
@@ -94,16 +84,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *OracleCredentialsPatch) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *OracleCredentialsPatch) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetDbName
 
 `func (o *OracleCredentialsPatch) GetDbName() string`
@@ -129,16 +109,6 @@ SetDbName sets DbName field to given value.
 
 HasDbName returns a boolean if a field has been set.
 
-### SetDbNameNil
-
-`func (o *OracleCredentialsPatch) SetDbNameNil(b bool)`
-
- SetDbNameNil sets the value for DbName to be an explicit nil
-
-### UnsetDbName
-`func (o *OracleCredentialsPatch) UnsetDbName()`
-
-UnsetDbName ensures that no value is present for DbName, not even an explicit nil
 ### GetUser
 
 `func (o *OracleCredentialsPatch) GetUser() string`
@@ -164,16 +134,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *OracleCredentialsPatch) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *OracleCredentialsPatch) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPassword
 
 `func (o *OracleCredentialsPatch) GetPassword() string`

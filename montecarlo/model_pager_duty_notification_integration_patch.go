@@ -20,11 +20,11 @@ var _ MappedNullable = &PagerDutyNotificationIntegrationPatch{}
 // PagerDutyNotificationIntegrationPatch Details to change on a PagerDuty integration. Only what you send is changed.
 type PagerDutyNotificationIntegrationPatch struct {
 	// The integration's name in Monte Carlo. Left out, the name is kept. It can't be cleared: null answers 422.
-	Name NullableString `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// A new Events API v2 or Event Orchestration routing key, which replaces the stored one. Notification channels that use the integration send with the new key. Left out or null, the stored key is kept. Never returned.
 	RoutingKey NullableString `json:"routing_key,omitempty"`
 	// Whether Monte Carlo applies incident updates that PagerDuty sends to `webhook_url`. Left out, the setting is kept. It can't be cleared: null answers 422.
-	WebhookEnabled NullableBool `json:"webhook_enabled,omitempty"`
+	WebhookEnabled *bool `json:"webhook_enabled,omitempty"`
 	// A new webhook subscription secret, which replaces the stored one and clears `webhook_secret_mismatch`. Left out or null, the stored secret is kept. Never returned.
 	WebhookSecret NullableString `json:"webhook_secret,omitempty"`
 }
@@ -46,47 +46,36 @@ func NewPagerDutyNotificationIntegrationPatchWithDefaults() *PagerDutyNotificati
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *PagerDutyNotificationIntegrationPatch) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.Name.Get()
+	return *o.Name
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagerDutyNotificationIntegrationPatch) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.Name.Get(), o.Name.IsSet()
+	return o.Name, true
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *PagerDutyNotificationIntegrationPatch) HasName() bool {
-	if o != nil && o.Name.IsSet() {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *PagerDutyNotificationIntegrationPatch) SetName(v string) {
-	o.Name.Set(&v)
-}
-
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *PagerDutyNotificationIntegrationPatch) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *PagerDutyNotificationIntegrationPatch) UnsetName() {
-	o.Name.Unset()
+	o.Name = &v
 }
 
 // GetRoutingKey returns the RoutingKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -132,47 +121,36 @@ func (o *PagerDutyNotificationIntegrationPatch) UnsetRoutingKey() {
 	o.RoutingKey.Unset()
 }
 
-// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise.
 func (o *PagerDutyNotificationIntegrationPatch) GetWebhookEnabled() bool {
-	if o == nil || IsNil(o.WebhookEnabled.Get()) {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		var ret bool
 		return ret
 	}
-	return *o.WebhookEnabled.Get()
+	return *o.WebhookEnabled
 }
 
 // GetWebhookEnabledOk returns a tuple with the WebhookEnabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PagerDutyNotificationIntegrationPatch) GetWebhookEnabledOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		return nil, false
 	}
-	return o.WebhookEnabled.Get(), o.WebhookEnabled.IsSet()
+	return o.WebhookEnabled, true
 }
 
 // HasWebhookEnabled returns a boolean if a field has been set.
 func (o *PagerDutyNotificationIntegrationPatch) HasWebhookEnabled() bool {
-	if o != nil && o.WebhookEnabled.IsSet() {
+	if o != nil && !IsNil(o.WebhookEnabled) {
 		return true
 	}
 
 	return false
 }
 
-// SetWebhookEnabled gets a reference to the given NullableBool and assigns it to the WebhookEnabled field.
+// SetWebhookEnabled gets a reference to the given bool and assigns it to the WebhookEnabled field.
 func (o *PagerDutyNotificationIntegrationPatch) SetWebhookEnabled(v bool) {
-	o.WebhookEnabled.Set(&v)
-}
-
-// SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-func (o *PagerDutyNotificationIntegrationPatch) SetWebhookEnabledNil() {
-	o.WebhookEnabled.Set(nil)
-}
-
-// UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
-func (o *PagerDutyNotificationIntegrationPatch) UnsetWebhookEnabled() {
-	o.WebhookEnabled.Unset()
+	o.WebhookEnabled = &v
 }
 
 // GetWebhookSecret returns the WebhookSecret field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -228,14 +206,14 @@ func (o PagerDutyNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
 
 func (o PagerDutyNotificationIntegrationPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
 	if o.RoutingKey.IsSet() {
 		toSerialize["routing_key"] = o.RoutingKey.Get()
 	}
-	if o.WebhookEnabled.IsSet() {
-		toSerialize["webhook_enabled"] = o.WebhookEnabled.Get()
+	if !IsNil(o.WebhookEnabled) {
+		toSerialize["webhook_enabled"] = o.WebhookEnabled
 	}
 	if o.WebhookSecret.IsSet() {
 		toSerialize["webhook_secret"] = o.WebhookSecret.Get()

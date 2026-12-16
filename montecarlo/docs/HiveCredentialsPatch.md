@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Host** | Pointer to **NullableString** | Hostname of the HiveServer2. | [optional] 
+**Host** | Pointer to **string** | Hostname of the HiveServer2. | [optional] 
 **Port** | Pointer to **NullableInt32** | Port the HiveServer2 listens on in binary mode. | [optional] 
-**User** | Pointer to **NullableString** | User Monte Carlo signs in as. Hive takes no password. | [optional] 
+**User** | Pointer to **string** | User Monte Carlo signs in as. Hive takes no password. | [optional] 
 **DbName** | Pointer to **NullableString** | Database Monte Carlo connects to. | [optional] 
 **AuthMode** | Pointer to [**NullableHiveAuthMode**](HiveAuthMode.md) | How Monte Carlo signs in. Omit it for &#x60;SASL&#x60;. | [optional] 
 
@@ -54,16 +54,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *HiveCredentialsPatch) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *HiveCredentialsPatch) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *HiveCredentialsPatch) GetPort() int32`
@@ -124,16 +114,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *HiveCredentialsPatch) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *HiveCredentialsPatch) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetDbName
 
 `func (o *HiveCredentialsPatch) GetDbName() string`

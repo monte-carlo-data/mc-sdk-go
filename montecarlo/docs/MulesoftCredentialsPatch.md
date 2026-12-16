@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AppClientId** | Pointer to **NullableString** | Client ID of the Anypoint connected app. The app needs the View Environment, Read Deployments and Exchange Viewer scopes. | [optional] 
+**AppClientId** | Pointer to **string** | Client ID of the Anypoint connected app. The app needs the View Environment, Read Deployments and Exchange Viewer scopes. | [optional] 
 **AppClientSecret** | Pointer to **NullableString** | Secret of the Anypoint connected app. Stored by Monte Carlo and never returned. | [optional] 
-**Region** | Pointer to [**NullableMulesoftRegion**](MulesoftRegion.md) | Anypoint Platform instance the organization lives on. | [optional] 
+**Region** | Pointer to [**MulesoftRegion**](MulesoftRegion.md) | Anypoint Platform instance the organization lives on. | [optional] 
 **OrgId** | Pointer to **NullableString** | Anypoint organization or business group to collect from. Set it when your Mule applications are deployed in a business group. Leave it out to collect the organization that owns the connected app. | [optional] 
 
 ## Methods
@@ -53,16 +53,6 @@ SetAppClientId sets AppClientId field to given value.
 
 HasAppClientId returns a boolean if a field has been set.
 
-### SetAppClientIdNil
-
-`func (o *MulesoftCredentialsPatch) SetAppClientIdNil(b bool)`
-
- SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-
-### UnsetAppClientId
-`func (o *MulesoftCredentialsPatch) UnsetAppClientId()`
-
-UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
 ### GetAppClientSecret
 
 `func (o *MulesoftCredentialsPatch) GetAppClientSecret() string`
@@ -123,16 +113,6 @@ SetRegion sets Region field to given value.
 
 HasRegion returns a boolean if a field has been set.
 
-### SetRegionNil
-
-`func (o *MulesoftCredentialsPatch) SetRegionNil(b bool)`
-
- SetRegionNil sets the value for Region to be an explicit nil
-
-### UnsetRegion
-`func (o *MulesoftCredentialsPatch) UnsetRegion()`
-
-UnsetRegion ensures that no value is present for Region, not even an explicit nil
 ### GetOrgId
 
 `func (o *MulesoftCredentialsPatch) GetOrgId() string`

@@ -32,7 +32,7 @@ type FileCredentialsChangeValidateIn struct {
 	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
 	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Path of the file on the deployment that holds the connection's credentials.
-	FilePath NullableString `json:"file_path,omitempty"`
+	FilePath *string `json:"file_path,omitempty"`
 }
 
 type _FileCredentialsChangeValidateIn FileCredentialsChangeValidateIn
@@ -251,47 +251,36 @@ func (o *FileCredentialsChangeValidateIn) UnsetWorkgroup() {
 	o.Workgroup.Unset()
 }
 
-// GetFilePath returns the FilePath field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetFilePath returns the FilePath field value if set, zero value otherwise.
 func (o *FileCredentialsChangeValidateIn) GetFilePath() string {
-	if o == nil || IsNil(o.FilePath.Get()) {
+	if o == nil || IsNil(o.FilePath) {
 		var ret string
 		return ret
 	}
-	return *o.FilePath.Get()
+	return *o.FilePath
 }
 
 // GetFilePathOk returns a tuple with the FilePath field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FileCredentialsChangeValidateIn) GetFilePathOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.FilePath) {
 		return nil, false
 	}
-	return o.FilePath.Get(), o.FilePath.IsSet()
+	return o.FilePath, true
 }
 
 // HasFilePath returns a boolean if a field has been set.
 func (o *FileCredentialsChangeValidateIn) HasFilePath() bool {
-	if o != nil && o.FilePath.IsSet() {
+	if o != nil && !IsNil(o.FilePath) {
 		return true
 	}
 
 	return false
 }
 
-// SetFilePath gets a reference to the given NullableString and assigns it to the FilePath field.
+// SetFilePath gets a reference to the given string and assigns it to the FilePath field.
 func (o *FileCredentialsChangeValidateIn) SetFilePath(v string) {
-	o.FilePath.Set(&v)
-}
-
-// SetFilePathNil sets the value for FilePath to be an explicit nil
-func (o *FileCredentialsChangeValidateIn) SetFilePathNil() {
-	o.FilePath.Set(nil)
-}
-
-// UnsetFilePath ensures that no value is present for FilePath, not even an explicit nil
-func (o *FileCredentialsChangeValidateIn) UnsetFilePath() {
-	o.FilePath.Unset()
+	o.FilePath = &v
 }
 
 func (o FileCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
@@ -317,8 +306,8 @@ func (o FileCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error)
 	if o.Workgroup.IsSet() {
 		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
-	if o.FilePath.IsSet() {
-		toSerialize["file_path"] = o.FilePath.Get()
+	if !IsNil(o.FilePath) {
+		toSerialize["file_path"] = o.FilePath
 	}
 	return toSerialize, nil
 }

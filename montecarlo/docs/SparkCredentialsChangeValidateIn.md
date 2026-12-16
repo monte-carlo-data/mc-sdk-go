@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **Port** | Pointer to **NullableInt32** | Port of the Thrift server, such as &#x60;10000&#x60;, for &#x60;binary&#x60;. | [optional] 
 **DbName** | Pointer to **NullableString** | Database Monte Carlo connects to, such as &#x60;default&#x60;, for &#x60;binary&#x60;. | [optional] 
 **Url** | Pointer to **NullableString** | URL of the Thrift server&#39;s HTTP endpoint, for &#x60;http&#x60;, such as &#x60;https://thrift.example.com:10001/cliservice&#x60;. Its path is the HTTP path. For a Databricks cluster, use &#x60;https://&lt;workspace-host&gt;:443/sql/protocolv1/o/&lt;org-id&gt;/&lt;cluster-id&gt;&#x60;, not the &#x60;jdbc:&#x60; URL. It cannot hold a user, a password, a query or a fragment. Changing it requires sending &#x60;password&#x60; again when the credentials hold one. | [optional] 
-**Mode** | Pointer to [**NullableSparkMode**](SparkMode.md) | How Monte Carlo reaches the Spark Thrift server. &#x60;binary&#x60; takes &#x60;host&#x60;, &#x60;port&#x60; and &#x60;db_name&#x60;. &#x60;http&#x60; takes &#x60;url&#x60; and &#x60;password&#x60;. | [optional] 
-**User** | Pointer to **NullableString** | User Monte Carlo signs in as. | [optional] 
+**Mode** | Pointer to [**SparkMode**](SparkMode.md) | How Monte Carlo reaches the Spark Thrift server. &#x60;binary&#x60; takes &#x60;host&#x60;, &#x60;port&#x60; and &#x60;db_name&#x60;. &#x60;http&#x60; takes &#x60;url&#x60; and &#x60;password&#x60;. | [optional] 
+**User** | Pointer to **string** | User Monte Carlo signs in as. | [optional] 
 **Password** | Pointer to **NullableString** | New password of &#x60;user&#x60;. | [optional] 
 
 ## Methods
@@ -217,16 +217,6 @@ SetMode sets Mode field to given value.
 
 HasMode returns a boolean if a field has been set.
 
-### SetModeNil
-
-`func (o *SparkCredentialsChangeValidateIn) SetModeNil(b bool)`
-
- SetModeNil sets the value for Mode to be an explicit nil
-
-### UnsetMode
-`func (o *SparkCredentialsChangeValidateIn) UnsetMode()`
-
-UnsetMode ensures that no value is present for Mode, not even an explicit nil
 ### GetUser
 
 `func (o *SparkCredentialsChangeValidateIn) GetUser() string`
@@ -252,16 +242,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *SparkCredentialsChangeValidateIn) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *SparkCredentialsChangeValidateIn) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPassword
 
 `func (o *SparkCredentialsChangeValidateIn) GetPassword() string`

@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **Username** | Pointer to **NullableString** | User Monte Carlo signs in as, for &#x60;primary_user&#x60;. | [optional] 
 **AppClientSecret** | Pointer to **NullableString** | Secret of the app registration, for &#x60;service_principal&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **Password** | Pointer to **NullableString** | Password of &#x60;username&#x60;, for &#x60;primary_user&#x60;. Stored by Monte Carlo and never returned. | [optional] 
-**TenantId** | Pointer to **NullableString** | Microsoft Entra ID tenant the Power BI service belongs to. | [optional] 
-**AppClientId** | Pointer to **NullableString** | Client ID of the Entra ID app registration Monte Carlo signs in with. | [optional] 
-**AuthMode** | Pointer to [**NullablePowerBiAuthMode**](PowerBiAuthMode.md) | How Monte Carlo signs in. &#x60;service_principal&#x60; takes &#x60;app_client_secret&#x60;. &#x60;primary_user&#x60; takes &#x60;username&#x60; and &#x60;password&#x60;. | [optional] 
+**TenantId** | Pointer to **string** | Microsoft Entra ID tenant the Power BI service belongs to. | [optional] 
+**AppClientId** | Pointer to **string** | Client ID of the Entra ID app registration Monte Carlo signs in with. | [optional] 
+**AuthMode** | Pointer to [**PowerBiAuthMode**](PowerBiAuthMode.md) | How Monte Carlo signs in. &#x60;service_principal&#x60; takes &#x60;app_client_secret&#x60;. &#x60;primary_user&#x60; takes &#x60;username&#x60; and &#x60;password&#x60;. | [optional] 
 
 ## Methods
 
@@ -160,16 +160,6 @@ SetTenantId sets TenantId field to given value.
 
 HasTenantId returns a boolean if a field has been set.
 
-### SetTenantIdNil
-
-`func (o *PowerBiCredentialsPatch) SetTenantIdNil(b bool)`
-
- SetTenantIdNil sets the value for TenantId to be an explicit nil
-
-### UnsetTenantId
-`func (o *PowerBiCredentialsPatch) UnsetTenantId()`
-
-UnsetTenantId ensures that no value is present for TenantId, not even an explicit nil
 ### GetAppClientId
 
 `func (o *PowerBiCredentialsPatch) GetAppClientId() string`
@@ -195,16 +185,6 @@ SetAppClientId sets AppClientId field to given value.
 
 HasAppClientId returns a boolean if a field has been set.
 
-### SetAppClientIdNil
-
-`func (o *PowerBiCredentialsPatch) SetAppClientIdNil(b bool)`
-
- SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-
-### UnsetAppClientId
-`func (o *PowerBiCredentialsPatch) UnsetAppClientId()`
-
-UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
 ### GetAuthMode
 
 `func (o *PowerBiCredentialsPatch) GetAuthMode() PowerBiAuthMode`
@@ -230,16 +210,6 @@ SetAuthMode sets AuthMode field to given value.
 
 HasAuthMode returns a boolean if a field has been set.
 
-### SetAuthModeNil
-
-`func (o *PowerBiCredentialsPatch) SetAuthModeNil(b bool)`
-
- SetAuthModeNil sets the value for AuthMode to be an explicit nil
-
-### UnsetAuthMode
-`func (o *PowerBiCredentialsPatch) UnsetAuthMode()`
-
-UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

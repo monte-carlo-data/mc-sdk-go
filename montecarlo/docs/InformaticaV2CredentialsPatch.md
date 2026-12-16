@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **Password** | Pointer to **NullableString** | Password of &#x60;username&#x60;, for &#x60;password&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **OauthClientSecret** | Pointer to **NullableString** | Secret of the identity provider app, for &#x60;oauth&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **OauthPassword** | Pointer to **NullableString** | Password of &#x60;oauth_username&#x60;, for the &#x60;password&#x60; grant. Stored by Monte Carlo and never returned. | [optional] 
-**AuthMode** | Pointer to [**NullableInformaticaV2AuthMode**](InformaticaV2AuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;username&#x60; and &#x60;password&#x60;. &#x60;oauth&#x60; takes &#x60;org_id&#x60; and the &#x60;oauth_*&#x60; fields. | [optional] 
+**AuthMode** | Pointer to [**InformaticaV2AuthMode**](InformaticaV2AuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;username&#x60; and &#x60;password&#x60;. &#x60;oauth&#x60; takes &#x60;org_id&#x60; and the &#x60;oauth_*&#x60; fields. | [optional] 
 
 ## Methods
 
@@ -446,16 +446,6 @@ SetAuthMode sets AuthMode field to given value.
 
 HasAuthMode returns a boolean if a field has been set.
 
-### SetAuthModeNil
-
-`func (o *InformaticaV2CredentialsPatch) SetAuthModeNil(b bool)`
-
- SetAuthModeNil sets the value for AuthMode to be an explicit nil
-
-### UnsetAuthMode
-`func (o *InformaticaV2CredentialsPatch) UnsetAuthMode()`
-
-UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

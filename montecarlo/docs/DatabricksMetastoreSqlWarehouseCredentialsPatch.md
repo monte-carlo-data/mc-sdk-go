@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**WorkspaceUrl** | Pointer to **NullableString** | URL of the Databricks workspace, or its host name. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**SqlWarehouseId** | Pointer to **NullableString** | ID of the Databricks SQL warehouse the connection runs on. | [optional] 
-**WorkspaceId** | Pointer to **NullableString** | ID of the Databricks workspace. | [optional] 
+**WorkspaceUrl** | Pointer to **string** | URL of the Databricks workspace, or its host name. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**SqlWarehouseId** | Pointer to **string** | ID of the Databricks SQL warehouse the connection runs on. | [optional] 
+**WorkspaceId** | Pointer to **string** | ID of the Databricks workspace. | [optional] 
 **Token** | Pointer to **NullableString** | Personal access token or service principal token. Send this, or &#x60;oauth_client_id&#x60; and &#x60;oauth_client_secret&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **OauthClientId** | Pointer to **NullableString** | Client ID of the service principal Monte Carlo signs in as with OAuth. Send it with &#x60;oauth_client_secret&#x60;, instead of &#x60;token&#x60;. | [optional] 
 **OauthClientSecret** | Pointer to **NullableString** | OAuth secret of the service principal in &#x60;oauth_client_id&#x60;. Stored by Monte Carlo and never returned. | [optional] 
@@ -57,16 +57,6 @@ SetWorkspaceUrl sets WorkspaceUrl field to given value.
 
 HasWorkspaceUrl returns a boolean if a field has been set.
 
-### SetWorkspaceUrlNil
-
-`func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetWorkspaceUrlNil(b bool)`
-
- SetWorkspaceUrlNil sets the value for WorkspaceUrl to be an explicit nil
-
-### UnsetWorkspaceUrl
-`func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) UnsetWorkspaceUrl()`
-
-UnsetWorkspaceUrl ensures that no value is present for WorkspaceUrl, not even an explicit nil
 ### GetSqlWarehouseId
 
 `func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetSqlWarehouseId() string`
@@ -92,16 +82,6 @@ SetSqlWarehouseId sets SqlWarehouseId field to given value.
 
 HasSqlWarehouseId returns a boolean if a field has been set.
 
-### SetSqlWarehouseIdNil
-
-`func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetSqlWarehouseIdNil(b bool)`
-
- SetSqlWarehouseIdNil sets the value for SqlWarehouseId to be an explicit nil
-
-### UnsetSqlWarehouseId
-`func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) UnsetSqlWarehouseId()`
-
-UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
 ### GetWorkspaceId
 
 `func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetWorkspaceId() string`
@@ -127,16 +107,6 @@ SetWorkspaceId sets WorkspaceId field to given value.
 
 HasWorkspaceId returns a boolean if a field has been set.
 
-### SetWorkspaceIdNil
-
-`func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetWorkspaceIdNil(b bool)`
-
- SetWorkspaceIdNil sets the value for WorkspaceId to be an explicit nil
-
-### UnsetWorkspaceId
-`func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) UnsetWorkspaceId()`
-
-UnsetWorkspaceId ensures that no value is present for WorkspaceId, not even an explicit nil
 ### GetToken
 
 `func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetToken() string`

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
 **BotToken** | Pointer to **NullableString** | A new bot access token, which replaces the stored one. Printable ASCII characters only, with no spaces. Left out or null, the stored token is kept. Never returned. | [optional] 
 
 ## Methods
@@ -51,16 +51,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *WebexNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *WebexNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetBotToken
 
 `func (o *WebexNotificationIntegrationPatch) GetBotToken() string`

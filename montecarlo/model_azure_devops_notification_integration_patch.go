@@ -20,9 +20,9 @@ var _ MappedNullable = &AzureDevopsNotificationIntegrationPatch{}
 // AzureDevopsNotificationIntegrationPatch Details to change on an Azure DevOps integration. Only what you send is changed.
 type AzureDevopsNotificationIntegrationPatch struct {
 	// The integration's name in Monte Carlo. Left out, the name is kept. It can't be cleared: null answers 422.
-	Name NullableString `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// The Azure DevOps organization name, as in `dev.azure.com/<organization>`. Letters, digits and hyphens only. Left out, the organization is kept. A new one needs `personal_access_token` sent with it. Without one, an integration connected with OAuth answers 422 `requires_reauthorization`: authorize it again for the new organization in the app. It can't be cleared: null answers 422.
-	Organization NullableString `json:"organization,omitempty" validate:"regexp=^[A-Za-z0-9](?:[A-Za-z0-9-]{0,48}[A-Za-z0-9])?$"`
+	Organization *string `json:"organization,omitempty" validate:"regexp=^[A-Za-z0-9](?:[A-Za-z0-9-]{0,48}[A-Za-z0-9])?$"`
 	// A new personal access token, which replaces the integration's credentials. Printable ASCII characters only, with no spaces. An integration connected with OAuth switches to the token. Left out or null, the credentials are kept. Never returned.
 	PersonalAccessToken NullableString `json:"personal_access_token,omitempty"`
 }
@@ -44,90 +44,68 @@ func NewAzureDevopsNotificationIntegrationPatchWithDefaults() *AzureDevopsNotifi
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *AzureDevopsNotificationIntegrationPatch) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.Name.Get()
+	return *o.Name
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDevopsNotificationIntegrationPatch) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.Name.Get(), o.Name.IsSet()
+	return o.Name, true
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *AzureDevopsNotificationIntegrationPatch) HasName() bool {
-	if o != nil && o.Name.IsSet() {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *AzureDevopsNotificationIntegrationPatch) SetName(v string) {
-	o.Name.Set(&v)
+	o.Name = &v
 }
 
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *AzureDevopsNotificationIntegrationPatch) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *AzureDevopsNotificationIntegrationPatch) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetOrganization returns the Organization field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetOrganization returns the Organization field value if set, zero value otherwise.
 func (o *AzureDevopsNotificationIntegrationPatch) GetOrganization() string {
-	if o == nil || IsNil(o.Organization.Get()) {
+	if o == nil || IsNil(o.Organization) {
 		var ret string
 		return ret
 	}
-	return *o.Organization.Get()
+	return *o.Organization
 }
 
 // GetOrganizationOk returns a tuple with the Organization field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDevopsNotificationIntegrationPatch) GetOrganizationOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Organization) {
 		return nil, false
 	}
-	return o.Organization.Get(), o.Organization.IsSet()
+	return o.Organization, true
 }
 
 // HasOrganization returns a boolean if a field has been set.
 func (o *AzureDevopsNotificationIntegrationPatch) HasOrganization() bool {
-	if o != nil && o.Organization.IsSet() {
+	if o != nil && !IsNil(o.Organization) {
 		return true
 	}
 
 	return false
 }
 
-// SetOrganization gets a reference to the given NullableString and assigns it to the Organization field.
+// SetOrganization gets a reference to the given string and assigns it to the Organization field.
 func (o *AzureDevopsNotificationIntegrationPatch) SetOrganization(v string) {
-	o.Organization.Set(&v)
-}
-
-// SetOrganizationNil sets the value for Organization to be an explicit nil
-func (o *AzureDevopsNotificationIntegrationPatch) SetOrganizationNil() {
-	o.Organization.Set(nil)
-}
-
-// UnsetOrganization ensures that no value is present for Organization, not even an explicit nil
-func (o *AzureDevopsNotificationIntegrationPatch) UnsetOrganization() {
-	o.Organization.Unset()
+	o.Organization = &v
 }
 
 // GetPersonalAccessToken returns the PersonalAccessToken field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -183,11 +161,11 @@ func (o AzureDevopsNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
 
 func (o AzureDevopsNotificationIntegrationPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
-	if o.Organization.IsSet() {
-		toSerialize["organization"] = o.Organization.Get()
+	if !IsNil(o.Organization) {
+		toSerialize["organization"] = o.Organization
 	}
 	if o.PersonalAccessToken.IsSet() {
 		toSerialize["personal_access_token"] = o.PersonalAccessToken.Get()

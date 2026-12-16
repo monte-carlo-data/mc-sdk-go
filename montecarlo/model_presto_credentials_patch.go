@@ -20,11 +20,11 @@ var _ MappedNullable = &PrestoCredentialsPatch{}
 // PrestoCredentialsPatch A change to existing Presto or Trino credentials.  A field left out is unchanged. A field set to null is cleared, except `host`, `port` and `user`, which cannot be. `password` set to null is unchanged. Changing `host`, `http_scheme` or `ssl_skip_verification` requires sending `password` again when one is stored. Sending an empty body returns the credentials as they are.
 type PrestoCredentialsPatch struct {
 	// Hostname of the Presto or Trino coordinator. Changing it requires sending `password` again when one is stored.
-	Host NullableString `json:"host,omitempty"`
+	Host *string `json:"host,omitempty"`
 	// Port the coordinator listens on.
-	Port NullableInt32 `json:"port,omitempty"`
+	Port *int32 `json:"port,omitempty"`
 	// User Monte Carlo signs in as.
-	User NullableString `json:"user,omitempty"`
+	User *string `json:"user,omitempty"`
 	// New password of `user`.
 	Password NullableString `json:"password,omitempty"`
 	// Catalog Monte Carlo queries.
@@ -56,133 +56,100 @@ func NewPrestoCredentialsPatchWithDefaults() *PrestoCredentialsPatch {
 	return &this
 }
 
-// GetHost returns the Host field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHost returns the Host field value if set, zero value otherwise.
 func (o *PrestoCredentialsPatch) GetHost() string {
-	if o == nil || IsNil(o.Host.Get()) {
+	if o == nil || IsNil(o.Host) {
 		var ret string
 		return ret
 	}
-	return *o.Host.Get()
+	return *o.Host
 }
 
 // GetHostOk returns a tuple with the Host field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PrestoCredentialsPatch) GetHostOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Host) {
 		return nil, false
 	}
-	return o.Host.Get(), o.Host.IsSet()
+	return o.Host, true
 }
 
 // HasHost returns a boolean if a field has been set.
 func (o *PrestoCredentialsPatch) HasHost() bool {
-	if o != nil && o.Host.IsSet() {
+	if o != nil && !IsNil(o.Host) {
 		return true
 	}
 
 	return false
 }
 
-// SetHost gets a reference to the given NullableString and assigns it to the Host field.
+// SetHost gets a reference to the given string and assigns it to the Host field.
 func (o *PrestoCredentialsPatch) SetHost(v string) {
-	o.Host.Set(&v)
+	o.Host = &v
 }
 
-// SetHostNil sets the value for Host to be an explicit nil
-func (o *PrestoCredentialsPatch) SetHostNil() {
-	o.Host.Set(nil)
-}
-
-// UnsetHost ensures that no value is present for Host, not even an explicit nil
-func (o *PrestoCredentialsPatch) UnsetHost() {
-	o.Host.Unset()
-}
-
-// GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetPort returns the Port field value if set, zero value otherwise.
 func (o *PrestoCredentialsPatch) GetPort() int32 {
-	if o == nil || IsNil(o.Port.Get()) {
+	if o == nil || IsNil(o.Port) {
 		var ret int32
 		return ret
 	}
-	return *o.Port.Get()
+	return *o.Port
 }
 
 // GetPortOk returns a tuple with the Port field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PrestoCredentialsPatch) GetPortOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Port) {
 		return nil, false
 	}
-	return o.Port.Get(), o.Port.IsSet()
+	return o.Port, true
 }
 
 // HasPort returns a boolean if a field has been set.
 func (o *PrestoCredentialsPatch) HasPort() bool {
-	if o != nil && o.Port.IsSet() {
+	if o != nil && !IsNil(o.Port) {
 		return true
 	}
 
 	return false
 }
 
-// SetPort gets a reference to the given NullableInt32 and assigns it to the Port field.
+// SetPort gets a reference to the given int32 and assigns it to the Port field.
 func (o *PrestoCredentialsPatch) SetPort(v int32) {
-	o.Port.Set(&v)
+	o.Port = &v
 }
 
-// SetPortNil sets the value for Port to be an explicit nil
-func (o *PrestoCredentialsPatch) SetPortNil() {
-	o.Port.Set(nil)
-}
-
-// UnsetPort ensures that no value is present for Port, not even an explicit nil
-func (o *PrestoCredentialsPatch) UnsetPort() {
-	o.Port.Unset()
-}
-
-// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUser returns the User field value if set, zero value otherwise.
 func (o *PrestoCredentialsPatch) GetUser() string {
-	if o == nil || IsNil(o.User.Get()) {
+	if o == nil || IsNil(o.User) {
 		var ret string
 		return ret
 	}
-	return *o.User.Get()
+	return *o.User
 }
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PrestoCredentialsPatch) GetUserOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
-	return o.User.Get(), o.User.IsSet()
+	return o.User, true
 }
 
 // HasUser returns a boolean if a field has been set.
 func (o *PrestoCredentialsPatch) HasUser() bool {
-	if o != nil && o.User.IsSet() {
+	if o != nil && !IsNil(o.User) {
 		return true
 	}
 
 	return false
 }
 
-// SetUser gets a reference to the given NullableString and assigns it to the User field.
+// SetUser gets a reference to the given string and assigns it to the User field.
 func (o *PrestoCredentialsPatch) SetUser(v string) {
-	o.User.Set(&v)
-}
-
-// SetUserNil sets the value for User to be an explicit nil
-func (o *PrestoCredentialsPatch) SetUserNil() {
-	o.User.Set(nil)
-}
-
-// UnsetUser ensures that no value is present for User, not even an explicit nil
-func (o *PrestoCredentialsPatch) UnsetUser() {
-	o.User.Unset()
+	o.User = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -453,14 +420,14 @@ func (o PrestoCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o PrestoCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Host.IsSet() {
-		toSerialize["host"] = o.Host.Get()
+	if !IsNil(o.Host) {
+		toSerialize["host"] = o.Host
 	}
-	if o.Port.IsSet() {
-		toSerialize["port"] = o.Port.Get()
+	if !IsNil(o.Port) {
+		toSerialize["port"] = o.Port
 	}
-	if o.User.IsSet() {
-		toSerialize["user"] = o.User.Get()
+	if !IsNil(o.User) {
+		toSerialize["user"] = o.User
 	}
 	if o.Password.IsSet() {
 		toSerialize["password"] = o.Password.Get()

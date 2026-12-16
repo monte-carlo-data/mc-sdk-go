@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
 **DbName** | Pointer to **NullableString** | Dremio project or space to connect to. | [optional] 
 **Tls** | Pointer to **NullableBool** | Connect over TLS. Dremio Cloud requires it. | [optional] 
-**Host** | Pointer to **NullableString** | Hostname of the Dremio Arrow Flight endpoint, such as &#x60;data.dremio.cloud&#x60; for Dremio Cloud (&#x60;data.eu.dremio.cloud&#x60; in the EU). Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port Dremio serves Arrow Flight on. | [optional] 
+**Host** | Pointer to **string** | Hostname of the Dremio Arrow Flight endpoint, such as &#x60;data.dremio.cloud&#x60; for Dremio Cloud (&#x60;data.eu.dremio.cloud&#x60; in the EU). Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Port** | Pointer to **int32** | Port Dremio serves Arrow Flight on. | [optional] 
 **Token** | Pointer to **NullableString** | New personal access token. | [optional] 
 
 ## Methods
@@ -145,16 +145,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *DremioCredentialsChangeValidateIn) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *DremioCredentialsChangeValidateIn) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *DremioCredentialsChangeValidateIn) GetPort() int32`
@@ -180,16 +170,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *DremioCredentialsChangeValidateIn) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *DremioCredentialsChangeValidateIn) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetToken
 
 `func (o *DremioCredentialsChangeValidateIn) GetToken() string`

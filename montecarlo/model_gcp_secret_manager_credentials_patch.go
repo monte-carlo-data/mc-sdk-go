@@ -28,7 +28,7 @@ type GcpSecretManagerCredentialsPatch struct {
 	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
 	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Name of the GCP Secret Manager secret holding the connection's credentials.
-	GcpSecret NullableString `json:"gcp_secret,omitempty"`
+	GcpSecret *string `json:"gcp_secret,omitempty"`
 }
 
 // NewGcpSecretManagerCredentialsPatch instantiates a new GcpSecretManagerCredentialsPatch object
@@ -220,47 +220,36 @@ func (o *GcpSecretManagerCredentialsPatch) UnsetWorkgroup() {
 	o.Workgroup.Unset()
 }
 
-// GetGcpSecret returns the GcpSecret field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetGcpSecret returns the GcpSecret field value if set, zero value otherwise.
 func (o *GcpSecretManagerCredentialsPatch) GetGcpSecret() string {
-	if o == nil || IsNil(o.GcpSecret.Get()) {
+	if o == nil || IsNil(o.GcpSecret) {
 		var ret string
 		return ret
 	}
-	return *o.GcpSecret.Get()
+	return *o.GcpSecret
 }
 
 // GetGcpSecretOk returns a tuple with the GcpSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GcpSecretManagerCredentialsPatch) GetGcpSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.GcpSecret) {
 		return nil, false
 	}
-	return o.GcpSecret.Get(), o.GcpSecret.IsSet()
+	return o.GcpSecret, true
 }
 
 // HasGcpSecret returns a boolean if a field has been set.
 func (o *GcpSecretManagerCredentialsPatch) HasGcpSecret() bool {
-	if o != nil && o.GcpSecret.IsSet() {
+	if o != nil && !IsNil(o.GcpSecret) {
 		return true
 	}
 
 	return false
 }
 
-// SetGcpSecret gets a reference to the given NullableString and assigns it to the GcpSecret field.
+// SetGcpSecret gets a reference to the given string and assigns it to the GcpSecret field.
 func (o *GcpSecretManagerCredentialsPatch) SetGcpSecret(v string) {
-	o.GcpSecret.Set(&v)
-}
-
-// SetGcpSecretNil sets the value for GcpSecret to be an explicit nil
-func (o *GcpSecretManagerCredentialsPatch) SetGcpSecretNil() {
-	o.GcpSecret.Set(nil)
-}
-
-// UnsetGcpSecret ensures that no value is present for GcpSecret, not even an explicit nil
-func (o *GcpSecretManagerCredentialsPatch) UnsetGcpSecret() {
-	o.GcpSecret.Unset()
+	o.GcpSecret = &v
 }
 
 func (o GcpSecretManagerCredentialsPatch) MarshalJSON() ([]byte, error) {
@@ -285,8 +274,8 @@ func (o GcpSecretManagerCredentialsPatch) ToMap() (map[string]interface{}, error
 	if o.Workgroup.IsSet() {
 		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
-	if o.GcpSecret.IsSet() {
-		toSerialize["gcp_secret"] = o.GcpSecret.Get()
+	if !IsNil(o.GcpSecret) {
+		toSerialize["gcp_secret"] = o.GcpSecret
 	}
 	return toSerialize, nil
 }

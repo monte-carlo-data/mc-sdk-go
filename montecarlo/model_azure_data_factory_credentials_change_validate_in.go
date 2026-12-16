@@ -24,17 +24,17 @@ type AzureDataFactoryCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// Microsoft Entra ID tenant the data factory belongs to.
-	TenantId NullableString `json:"tenant_id,omitempty"`
+	TenantId *string `json:"tenant_id,omitempty"`
 	// Client ID of the Entra ID app registration Monte Carlo signs in with.
-	AppClientId NullableString `json:"app_client_id,omitempty"`
+	AppClientId *string `json:"app_client_id,omitempty"`
 	// Secret of the app registration. Stored by Monte Carlo and never returned.
 	AppClientSecret NullableString `json:"app_client_secret,omitempty"`
 	// Azure subscription that holds the data factory.
-	SubscriptionId NullableString `json:"subscription_id,omitempty"`
+	SubscriptionId *string `json:"subscription_id,omitempty"`
 	// Resource group that holds the data factory.
-	ResourceGroupName NullableString `json:"resource_group_name,omitempty"`
+	ResourceGroupName *string `json:"resource_group_name,omitempty"`
 	// Name of the data factory.
-	FactoryName NullableString `json:"factory_name,omitempty"`
+	FactoryName *string `json:"factory_name,omitempty"`
 }
 
 type _AzureDataFactoryCredentialsChangeValidateIn AzureDataFactoryCredentialsChangeValidateIn
@@ -81,90 +81,68 @@ func (o *AzureDataFactoryCredentialsChangeValidateIn) SetDeploymentId(v string) 
 	o.DeploymentId = v
 }
 
-// GetTenantId returns the TenantId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetTenantId() string {
-	if o == nil || IsNil(o.TenantId.Get()) {
+	if o == nil || IsNil(o.TenantId) {
 		var ret string
 		return ret
 	}
-	return *o.TenantId.Get()
+	return *o.TenantId
 }
 
 // GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetTenantIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TenantId) {
 		return nil, false
 	}
-	return o.TenantId.Get(), o.TenantId.IsSet()
+	return o.TenantId, true
 }
 
 // HasTenantId returns a boolean if a field has been set.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) HasTenantId() bool {
-	if o != nil && o.TenantId.IsSet() {
+	if o != nil && !IsNil(o.TenantId) {
 		return true
 	}
 
 	return false
 }
 
-// SetTenantId gets a reference to the given NullableString and assigns it to the TenantId field.
+// SetTenantId gets a reference to the given string and assigns it to the TenantId field.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) SetTenantId(v string) {
-	o.TenantId.Set(&v)
+	o.TenantId = &v
 }
 
-// SetTenantIdNil sets the value for TenantId to be an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) SetTenantIdNil() {
-	o.TenantId.Set(nil)
-}
-
-// UnsetTenantId ensures that no value is present for TenantId, not even an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) UnsetTenantId() {
-	o.TenantId.Unset()
-}
-
-// GetAppClientId returns the AppClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAppClientId returns the AppClientId field value if set, zero value otherwise.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetAppClientId() string {
-	if o == nil || IsNil(o.AppClientId.Get()) {
+	if o == nil || IsNil(o.AppClientId) {
 		var ret string
 		return ret
 	}
-	return *o.AppClientId.Get()
+	return *o.AppClientId
 }
 
 // GetAppClientIdOk returns a tuple with the AppClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetAppClientIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AppClientId) {
 		return nil, false
 	}
-	return o.AppClientId.Get(), o.AppClientId.IsSet()
+	return o.AppClientId, true
 }
 
 // HasAppClientId returns a boolean if a field has been set.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) HasAppClientId() bool {
-	if o != nil && o.AppClientId.IsSet() {
+	if o != nil && !IsNil(o.AppClientId) {
 		return true
 	}
 
 	return false
 }
 
-// SetAppClientId gets a reference to the given NullableString and assigns it to the AppClientId field.
+// SetAppClientId gets a reference to the given string and assigns it to the AppClientId field.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) SetAppClientId(v string) {
-	o.AppClientId.Set(&v)
-}
-
-// SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) SetAppClientIdNil() {
-	o.AppClientId.Set(nil)
-}
-
-// UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) UnsetAppClientId() {
-	o.AppClientId.Unset()
+	o.AppClientId = &v
 }
 
 // GetAppClientSecret returns the AppClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -210,133 +188,100 @@ func (o *AzureDataFactoryCredentialsChangeValidateIn) UnsetAppClientSecret() {
 	o.AppClientSecret.Unset()
 }
 
-// GetSubscriptionId returns the SubscriptionId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSubscriptionId returns the SubscriptionId field value if set, zero value otherwise.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetSubscriptionId() string {
-	if o == nil || IsNil(o.SubscriptionId.Get()) {
+	if o == nil || IsNil(o.SubscriptionId) {
 		var ret string
 		return ret
 	}
-	return *o.SubscriptionId.Get()
+	return *o.SubscriptionId
 }
 
 // GetSubscriptionIdOk returns a tuple with the SubscriptionId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetSubscriptionIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SubscriptionId) {
 		return nil, false
 	}
-	return o.SubscriptionId.Get(), o.SubscriptionId.IsSet()
+	return o.SubscriptionId, true
 }
 
 // HasSubscriptionId returns a boolean if a field has been set.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) HasSubscriptionId() bool {
-	if o != nil && o.SubscriptionId.IsSet() {
+	if o != nil && !IsNil(o.SubscriptionId) {
 		return true
 	}
 
 	return false
 }
 
-// SetSubscriptionId gets a reference to the given NullableString and assigns it to the SubscriptionId field.
+// SetSubscriptionId gets a reference to the given string and assigns it to the SubscriptionId field.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) SetSubscriptionId(v string) {
-	o.SubscriptionId.Set(&v)
+	o.SubscriptionId = &v
 }
 
-// SetSubscriptionIdNil sets the value for SubscriptionId to be an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) SetSubscriptionIdNil() {
-	o.SubscriptionId.Set(nil)
-}
-
-// UnsetSubscriptionId ensures that no value is present for SubscriptionId, not even an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) UnsetSubscriptionId() {
-	o.SubscriptionId.Unset()
-}
-
-// GetResourceGroupName returns the ResourceGroupName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetResourceGroupName returns the ResourceGroupName field value if set, zero value otherwise.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetResourceGroupName() string {
-	if o == nil || IsNil(o.ResourceGroupName.Get()) {
+	if o == nil || IsNil(o.ResourceGroupName) {
 		var ret string
 		return ret
 	}
-	return *o.ResourceGroupName.Get()
+	return *o.ResourceGroupName
 }
 
 // GetResourceGroupNameOk returns a tuple with the ResourceGroupName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetResourceGroupNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ResourceGroupName) {
 		return nil, false
 	}
-	return o.ResourceGroupName.Get(), o.ResourceGroupName.IsSet()
+	return o.ResourceGroupName, true
 }
 
 // HasResourceGroupName returns a boolean if a field has been set.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) HasResourceGroupName() bool {
-	if o != nil && o.ResourceGroupName.IsSet() {
+	if o != nil && !IsNil(o.ResourceGroupName) {
 		return true
 	}
 
 	return false
 }
 
-// SetResourceGroupName gets a reference to the given NullableString and assigns it to the ResourceGroupName field.
+// SetResourceGroupName gets a reference to the given string and assigns it to the ResourceGroupName field.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) SetResourceGroupName(v string) {
-	o.ResourceGroupName.Set(&v)
+	o.ResourceGroupName = &v
 }
 
-// SetResourceGroupNameNil sets the value for ResourceGroupName to be an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) SetResourceGroupNameNil() {
-	o.ResourceGroupName.Set(nil)
-}
-
-// UnsetResourceGroupName ensures that no value is present for ResourceGroupName, not even an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) UnsetResourceGroupName() {
-	o.ResourceGroupName.Unset()
-}
-
-// GetFactoryName returns the FactoryName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetFactoryName returns the FactoryName field value if set, zero value otherwise.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetFactoryName() string {
-	if o == nil || IsNil(o.FactoryName.Get()) {
+	if o == nil || IsNil(o.FactoryName) {
 		var ret string
 		return ret
 	}
-	return *o.FactoryName.Get()
+	return *o.FactoryName
 }
 
 // GetFactoryNameOk returns a tuple with the FactoryName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureDataFactoryCredentialsChangeValidateIn) GetFactoryNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.FactoryName) {
 		return nil, false
 	}
-	return o.FactoryName.Get(), o.FactoryName.IsSet()
+	return o.FactoryName, true
 }
 
 // HasFactoryName returns a boolean if a field has been set.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) HasFactoryName() bool {
-	if o != nil && o.FactoryName.IsSet() {
+	if o != nil && !IsNil(o.FactoryName) {
 		return true
 	}
 
 	return false
 }
 
-// SetFactoryName gets a reference to the given NullableString and assigns it to the FactoryName field.
+// SetFactoryName gets a reference to the given string and assigns it to the FactoryName field.
 func (o *AzureDataFactoryCredentialsChangeValidateIn) SetFactoryName(v string) {
-	o.FactoryName.Set(&v)
-}
-
-// SetFactoryNameNil sets the value for FactoryName to be an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) SetFactoryNameNil() {
-	o.FactoryName.Set(nil)
-}
-
-// UnsetFactoryName ensures that no value is present for FactoryName, not even an explicit nil
-func (o *AzureDataFactoryCredentialsChangeValidateIn) UnsetFactoryName() {
-	o.FactoryName.Unset()
+	o.FactoryName = &v
 }
 
 func (o AzureDataFactoryCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
@@ -350,23 +295,23 @@ func (o AzureDataFactoryCredentialsChangeValidateIn) MarshalJSON() ([]byte, erro
 func (o AzureDataFactoryCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.TenantId.IsSet() {
-		toSerialize["tenant_id"] = o.TenantId.Get()
+	if !IsNil(o.TenantId) {
+		toSerialize["tenant_id"] = o.TenantId
 	}
-	if o.AppClientId.IsSet() {
-		toSerialize["app_client_id"] = o.AppClientId.Get()
+	if !IsNil(o.AppClientId) {
+		toSerialize["app_client_id"] = o.AppClientId
 	}
 	if o.AppClientSecret.IsSet() {
 		toSerialize["app_client_secret"] = o.AppClientSecret.Get()
 	}
-	if o.SubscriptionId.IsSet() {
-		toSerialize["subscription_id"] = o.SubscriptionId.Get()
+	if !IsNil(o.SubscriptionId) {
+		toSerialize["subscription_id"] = o.SubscriptionId
 	}
-	if o.ResourceGroupName.IsSet() {
-		toSerialize["resource_group_name"] = o.ResourceGroupName.Get()
+	if !IsNil(o.ResourceGroupName) {
+		toSerialize["resource_group_name"] = o.ResourceGroupName
 	}
-	if o.FactoryName.IsSet() {
-		toSerialize["factory_name"] = o.FactoryName.Get()
+	if !IsNil(o.FactoryName) {
+		toSerialize["factory_name"] = o.FactoryName
 	}
 	return toSerialize, nil
 }

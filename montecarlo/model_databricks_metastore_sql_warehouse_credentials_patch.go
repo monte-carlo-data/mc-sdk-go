@@ -20,11 +20,11 @@ var _ MappedNullable = &DatabricksMetastoreSqlWarehouseCredentialsPatch{}
 // DatabricksMetastoreSqlWarehouseCredentialsPatch A change to existing Databricks metadata collection credentials.  A field left out is unchanged. The Azure fields set to null are cleared. `token` and `oauth_client_secret` set to null are unchanged. `workspace_url`, `sql_warehouse_id` and `workspace_id` cannot be cleared. Sending `token` drops a stored OAuth client and its Azure fields. Sending the OAuth client drops a stored token. Sending an empty body returns the credentials as they are.
 type DatabricksMetastoreSqlWarehouseCredentialsPatch struct {
 	// URL of the Databricks workspace, or its host name. Changing it requires sending the credentials' secrets again.
-	WorkspaceUrl NullableString `json:"workspace_url,omitempty"`
+	WorkspaceUrl *string `json:"workspace_url,omitempty"`
 	// ID of the Databricks SQL warehouse the connection runs on.
-	SqlWarehouseId NullableString `json:"sql_warehouse_id,omitempty"`
+	SqlWarehouseId *string `json:"sql_warehouse_id,omitempty"`
 	// ID of the Databricks workspace.
-	WorkspaceId NullableString `json:"workspace_id,omitempty"`
+	WorkspaceId *string `json:"workspace_id,omitempty"`
 	// Personal access token or service principal token. Send this, or `oauth_client_id` and `oauth_client_secret`. Stored by Monte Carlo and never returned.
 	Token NullableString `json:"token,omitempty"`
 	// Client ID of the service principal Monte Carlo signs in as with OAuth. Send it with `oauth_client_secret`, instead of `token`.
@@ -54,133 +54,100 @@ func NewDatabricksMetastoreSqlWarehouseCredentialsPatchWithDefaults() *Databrick
 	return &this
 }
 
-// GetWorkspaceUrl returns the WorkspaceUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWorkspaceUrl returns the WorkspaceUrl field value if set, zero value otherwise.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetWorkspaceUrl() string {
-	if o == nil || IsNil(o.WorkspaceUrl.Get()) {
+	if o == nil || IsNil(o.WorkspaceUrl) {
 		var ret string
 		return ret
 	}
-	return *o.WorkspaceUrl.Get()
+	return *o.WorkspaceUrl
 }
 
 // GetWorkspaceUrlOk returns a tuple with the WorkspaceUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetWorkspaceUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WorkspaceUrl) {
 		return nil, false
 	}
-	return o.WorkspaceUrl.Get(), o.WorkspaceUrl.IsSet()
+	return o.WorkspaceUrl, true
 }
 
 // HasWorkspaceUrl returns a boolean if a field has been set.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) HasWorkspaceUrl() bool {
-	if o != nil && o.WorkspaceUrl.IsSet() {
+	if o != nil && !IsNil(o.WorkspaceUrl) {
 		return true
 	}
 
 	return false
 }
 
-// SetWorkspaceUrl gets a reference to the given NullableString and assigns it to the WorkspaceUrl field.
+// SetWorkspaceUrl gets a reference to the given string and assigns it to the WorkspaceUrl field.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetWorkspaceUrl(v string) {
-	o.WorkspaceUrl.Set(&v)
+	o.WorkspaceUrl = &v
 }
 
-// SetWorkspaceUrlNil sets the value for WorkspaceUrl to be an explicit nil
-func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetWorkspaceUrlNil() {
-	o.WorkspaceUrl.Set(nil)
-}
-
-// UnsetWorkspaceUrl ensures that no value is present for WorkspaceUrl, not even an explicit nil
-func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) UnsetWorkspaceUrl() {
-	o.WorkspaceUrl.Unset()
-}
-
-// GetSqlWarehouseId returns the SqlWarehouseId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSqlWarehouseId returns the SqlWarehouseId field value if set, zero value otherwise.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetSqlWarehouseId() string {
-	if o == nil || IsNil(o.SqlWarehouseId.Get()) {
+	if o == nil || IsNil(o.SqlWarehouseId) {
 		var ret string
 		return ret
 	}
-	return *o.SqlWarehouseId.Get()
+	return *o.SqlWarehouseId
 }
 
 // GetSqlWarehouseIdOk returns a tuple with the SqlWarehouseId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetSqlWarehouseIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SqlWarehouseId) {
 		return nil, false
 	}
-	return o.SqlWarehouseId.Get(), o.SqlWarehouseId.IsSet()
+	return o.SqlWarehouseId, true
 }
 
 // HasSqlWarehouseId returns a boolean if a field has been set.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) HasSqlWarehouseId() bool {
-	if o != nil && o.SqlWarehouseId.IsSet() {
+	if o != nil && !IsNil(o.SqlWarehouseId) {
 		return true
 	}
 
 	return false
 }
 
-// SetSqlWarehouseId gets a reference to the given NullableString and assigns it to the SqlWarehouseId field.
+// SetSqlWarehouseId gets a reference to the given string and assigns it to the SqlWarehouseId field.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetSqlWarehouseId(v string) {
-	o.SqlWarehouseId.Set(&v)
+	o.SqlWarehouseId = &v
 }
 
-// SetSqlWarehouseIdNil sets the value for SqlWarehouseId to be an explicit nil
-func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetSqlWarehouseIdNil() {
-	o.SqlWarehouseId.Set(nil)
-}
-
-// UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
-func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) UnsetSqlWarehouseId() {
-	o.SqlWarehouseId.Unset()
-}
-
-// GetWorkspaceId returns the WorkspaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWorkspaceId returns the WorkspaceId field value if set, zero value otherwise.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetWorkspaceId() string {
-	if o == nil || IsNil(o.WorkspaceId.Get()) {
+	if o == nil || IsNil(o.WorkspaceId) {
 		var ret string
 		return ret
 	}
-	return *o.WorkspaceId.Get()
+	return *o.WorkspaceId
 }
 
 // GetWorkspaceIdOk returns a tuple with the WorkspaceId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) GetWorkspaceIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WorkspaceId) {
 		return nil, false
 	}
-	return o.WorkspaceId.Get(), o.WorkspaceId.IsSet()
+	return o.WorkspaceId, true
 }
 
 // HasWorkspaceId returns a boolean if a field has been set.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) HasWorkspaceId() bool {
-	if o != nil && o.WorkspaceId.IsSet() {
+	if o != nil && !IsNil(o.WorkspaceId) {
 		return true
 	}
 
 	return false
 }
 
-// SetWorkspaceId gets a reference to the given NullableString and assigns it to the WorkspaceId field.
+// SetWorkspaceId gets a reference to the given string and assigns it to the WorkspaceId field.
 func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetWorkspaceId(v string) {
-	o.WorkspaceId.Set(&v)
-}
-
-// SetWorkspaceIdNil sets the value for WorkspaceId to be an explicit nil
-func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) SetWorkspaceIdNil() {
-	o.WorkspaceId.Set(nil)
-}
-
-// UnsetWorkspaceId ensures that no value is present for WorkspaceId, not even an explicit nil
-func (o *DatabricksMetastoreSqlWarehouseCredentialsPatch) UnsetWorkspaceId() {
-	o.WorkspaceId.Unset()
+	o.WorkspaceId = &v
 }
 
 // GetToken returns the Token field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -408,14 +375,14 @@ func (o DatabricksMetastoreSqlWarehouseCredentialsPatch) MarshalJSON() ([]byte, 
 
 func (o DatabricksMetastoreSqlWarehouseCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.WorkspaceUrl.IsSet() {
-		toSerialize["workspace_url"] = o.WorkspaceUrl.Get()
+	if !IsNil(o.WorkspaceUrl) {
+		toSerialize["workspace_url"] = o.WorkspaceUrl
 	}
-	if o.SqlWarehouseId.IsSet() {
-		toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	if !IsNil(o.SqlWarehouseId) {
+		toSerialize["sql_warehouse_id"] = o.SqlWarehouseId
 	}
-	if o.WorkspaceId.IsSet() {
-		toSerialize["workspace_id"] = o.WorkspaceId.Get()
+	if !IsNil(o.WorkspaceId) {
+		toSerialize["workspace_id"] = o.WorkspaceId
 	}
 	if o.Token.IsSet() {
 		toSerialize["token"] = o.Token.Get()

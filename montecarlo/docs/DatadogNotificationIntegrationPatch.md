@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Names need not be unique. | [optional] 
-**Site** | Pointer to **NullableString** | Your Datadog site, such as &#x60;datadoghq.com&#x60;, &#x60;datadoghq.eu&#x60; or &#x60;us5.datadoghq.com&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Names need not be unique. | [optional] 
+**Site** | Pointer to **string** | Your Datadog site, such as &#x60;datadoghq.com&#x60;, &#x60;datadoghq.eu&#x60; or &#x60;us5.datadoghq.com&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **ApiKey** | Pointer to **NullableString** | A Datadog API key. Send it with &#x60;application_key&#x60; to replace the stored keys. Left out or null, the stored keys are kept. Stored by Monte Carlo and never returned. | [optional] 
 **ApplicationKey** | Pointer to **NullableString** | A Datadog application key with the &#x60;user_access_read&#x60;, &#x60;incident_write&#x60;, &#x60;teams_read&#x60; and &#x60;apm_service_catalog_read&#x60; scopes. Send it with &#x60;api_key&#x60; to replace the stored keys. Left out or null, the stored keys are kept. Stored by Monte Carlo and never returned. | [optional] 
 **DefaultIncidentFields** | Pointer to **NullableString** | Values for incident fields that Monte Carlo fills in on every incident it creates, as a JSON object keyed by field name. Null clears them. | [optional] 
@@ -55,16 +55,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *DatadogNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *DatadogNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetSite
 
 `func (o *DatadogNotificationIntegrationPatch) GetSite() string`
@@ -90,16 +80,6 @@ SetSite sets Site field to given value.
 
 HasSite returns a boolean if a field has been set.
 
-### SetSiteNil
-
-`func (o *DatadogNotificationIntegrationPatch) SetSiteNil(b bool)`
-
- SetSiteNil sets the value for Site to be an explicit nil
-
-### UnsetSite
-`func (o *DatadogNotificationIntegrationPatch) UnsetSite()`
-
-UnsetSite ensures that no value is present for Site, not even an explicit nil
 ### GetApiKey
 
 `func (o *DatadogNotificationIntegrationPatch) GetApiKey() string`

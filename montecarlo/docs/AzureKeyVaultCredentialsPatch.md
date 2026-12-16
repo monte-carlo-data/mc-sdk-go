@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **SqlWarehouseId** | Pointer to **NullableString** | Databricks SQL warehouse the connection runs queries on. Required for a &#x60;databricks-sql-warehouse&#x60; or &#x60;databricks-metastore-sql-warehouse&#x60; connection. | [optional] 
 **Catalog** | Pointer to **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Omit it to use the default, &#x60;AwsDataCatalog&#x60; for Athena. | [optional] 
 **Workgroup** | Pointer to **NullableString** | Athena workgroup to run queries in. Only for an &#x60;athena&#x60; connection. Omit it to use the &#x60;primary&#x60; workgroup. | [optional] 
-**AkvSecret** | Pointer to **NullableString** | Name of the Azure Key Vault secret holding the connection&#39;s credentials. | [optional] 
+**AkvSecret** | Pointer to **string** | Name of the Azure Key Vault secret holding the connection&#39;s credentials. | [optional] 
 **AkvVaultName** | Pointer to **NullableString** | Name of the key vault. Send this, &#x60;akv_vault_url&#x60;, or both. | [optional] 
 **AkvVaultUrl** | Pointer to **NullableString** | URL of the key vault. Send this, &#x60;akv_vault_name&#x60;, or both. | [optional] 
 
@@ -196,16 +196,6 @@ SetAkvSecret sets AkvSecret field to given value.
 
 HasAkvSecret returns a boolean if a field has been set.
 
-### SetAkvSecretNil
-
-`func (o *AzureKeyVaultCredentialsPatch) SetAkvSecretNil(b bool)`
-
- SetAkvSecretNil sets the value for AkvSecret to be an explicit nil
-
-### UnsetAkvSecret
-`func (o *AzureKeyVaultCredentialsPatch) UnsetAkvSecret()`
-
-UnsetAkvSecret ensures that no value is present for AkvSecret, not even an explicit nil
 ### GetAkvVaultName
 
 `func (o *AzureKeyVaultCredentialsPatch) GetAkvVaultName() string`

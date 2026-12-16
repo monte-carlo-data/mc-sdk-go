@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **SslSkipCertVerification** | Pointer to **NullableBool** | Skip verifying the git server&#39;s TLS certificate. | [optional] 
 **Token** | Pointer to **NullableString** | Access token of &#x60;username&#x60;, for an HTTPS clone. Send this or &#x60;ssh_key&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **SshKey** | Pointer to **NullableString** | Private key for an SSH clone, as PEM text including its BEGIN and END lines. Send this or &#x60;username&#x60; and &#x60;token&#x60;. Stored by Monte Carlo and never returned. | [optional] 
-**RepoUrl** | Pointer to **NullableString** | Clone URL of the LookML repository, over HTTPS or SSH. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**RepoUrl** | Pointer to **string** | Clone URL of the LookML repository, over HTTPS or SSH. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 
 ## Methods
 
@@ -230,16 +230,6 @@ SetRepoUrl sets RepoUrl field to given value.
 
 HasRepoUrl returns a boolean if a field has been set.
 
-### SetRepoUrlNil
-
-`func (o *LookerGitCloneCredentialsPatch) SetRepoUrlNil(b bool)`
-
- SetRepoUrlNil sets the value for RepoUrl to be an explicit nil
-
-### UnsetRepoUrl
-`func (o *LookerGitCloneCredentialsPatch) UnsetRepoUrl()`
-
-UnsetRepoUrl ensures that no value is present for RepoUrl, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

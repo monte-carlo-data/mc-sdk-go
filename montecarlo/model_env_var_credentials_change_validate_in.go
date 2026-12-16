@@ -32,7 +32,7 @@ type EnvVarCredentialsChangeValidateIn struct {
 	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
 	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Name of the environment variable on the deployment that holds the connection's credentials. Must start with `MCD_`.
-	EnvVarName NullableString `json:"env_var_name,omitempty"`
+	EnvVarName *string `json:"env_var_name,omitempty"`
 	// AWS KMS key the variable's value is encrypted with. Omit it for a value stored in the clear.
 	KmsKeyId NullableString `json:"kms_key_id,omitempty"`
 }
@@ -253,47 +253,36 @@ func (o *EnvVarCredentialsChangeValidateIn) UnsetWorkgroup() {
 	o.Workgroup.Unset()
 }
 
-// GetEnvVarName returns the EnvVarName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetEnvVarName returns the EnvVarName field value if set, zero value otherwise.
 func (o *EnvVarCredentialsChangeValidateIn) GetEnvVarName() string {
-	if o == nil || IsNil(o.EnvVarName.Get()) {
+	if o == nil || IsNil(o.EnvVarName) {
 		var ret string
 		return ret
 	}
-	return *o.EnvVarName.Get()
+	return *o.EnvVarName
 }
 
 // GetEnvVarNameOk returns a tuple with the EnvVarName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *EnvVarCredentialsChangeValidateIn) GetEnvVarNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.EnvVarName) {
 		return nil, false
 	}
-	return o.EnvVarName.Get(), o.EnvVarName.IsSet()
+	return o.EnvVarName, true
 }
 
 // HasEnvVarName returns a boolean if a field has been set.
 func (o *EnvVarCredentialsChangeValidateIn) HasEnvVarName() bool {
-	if o != nil && o.EnvVarName.IsSet() {
+	if o != nil && !IsNil(o.EnvVarName) {
 		return true
 	}
 
 	return false
 }
 
-// SetEnvVarName gets a reference to the given NullableString and assigns it to the EnvVarName field.
+// SetEnvVarName gets a reference to the given string and assigns it to the EnvVarName field.
 func (o *EnvVarCredentialsChangeValidateIn) SetEnvVarName(v string) {
-	o.EnvVarName.Set(&v)
-}
-
-// SetEnvVarNameNil sets the value for EnvVarName to be an explicit nil
-func (o *EnvVarCredentialsChangeValidateIn) SetEnvVarNameNil() {
-	o.EnvVarName.Set(nil)
-}
-
-// UnsetEnvVarName ensures that no value is present for EnvVarName, not even an explicit nil
-func (o *EnvVarCredentialsChangeValidateIn) UnsetEnvVarName() {
-	o.EnvVarName.Unset()
+	o.EnvVarName = &v
 }
 
 // GetKmsKeyId returns the KmsKeyId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -362,8 +351,8 @@ func (o EnvVarCredentialsChangeValidateIn) ToMap() (map[string]interface{}, erro
 	if o.Workgroup.IsSet() {
 		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
-	if o.EnvVarName.IsSet() {
-		toSerialize["env_var_name"] = o.EnvVarName.Get()
+	if !IsNil(o.EnvVarName) {
+		toSerialize["env_var_name"] = o.EnvVarName
 	}
 	if o.KmsKeyId.IsSet() {
 		toSerialize["kms_key_id"] = o.KmsKeyId.Get()

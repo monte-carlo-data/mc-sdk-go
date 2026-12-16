@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthMode** | Pointer to [**NullableSalesforceDataCloudAuthMode**](SalesforceDataCloudAuthMode.md) | How Monte Carlo signs in. &#x60;oauth_client_credentials&#x60; takes &#x60;consumer_secret&#x60;. &#x60;jwt_bearer&#x60; takes &#x60;username&#x60; and &#x60;private_key&#x60;. Both take &#x60;domain&#x60; and &#x60;consumer_key&#x60;. | [optional] 
-**Domain** | Pointer to **NullableString** | My Domain host of your org, such as &#x60;acme.my.salesforce.com&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**ConsumerKey** | Pointer to **NullableString** | Consumer key of the connected app Monte Carlo signs in as. | [optional] 
+**AuthMode** | Pointer to [**SalesforceDataCloudAuthMode**](SalesforceDataCloudAuthMode.md) | How Monte Carlo signs in. &#x60;oauth_client_credentials&#x60; takes &#x60;consumer_secret&#x60;. &#x60;jwt_bearer&#x60; takes &#x60;username&#x60; and &#x60;private_key&#x60;. Both take &#x60;domain&#x60; and &#x60;consumer_key&#x60;. | [optional] 
+**Domain** | Pointer to **string** | My Domain host of your org, such as &#x60;acme.my.salesforce.com&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**ConsumerKey** | Pointer to **string** | Consumer key of the connected app Monte Carlo signs in as. | [optional] 
 **Username** | Pointer to **NullableString** | Salesforce user the JWT signs in as, for &#x60;jwt_bearer&#x60;. | [optional] 
 **ConsumerSecret** | Pointer to **NullableString** | Consumer secret of the connected app, for &#x60;oauth_client_credentials&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **PrivateKey** | Pointer to **NullableString** | PEM private key whose certificate is on the connected app, for &#x60;jwt_bearer&#x60;. It must be an unencrypted RSA key. Stored by Monte Carlo and never returned. | [optional] 
@@ -57,16 +57,6 @@ SetAuthMode sets AuthMode field to given value.
 
 HasAuthMode returns a boolean if a field has been set.
 
-### SetAuthModeNil
-
-`func (o *SalesforceDataCloudCredentialsPatch) SetAuthModeNil(b bool)`
-
- SetAuthModeNil sets the value for AuthMode to be an explicit nil
-
-### UnsetAuthMode
-`func (o *SalesforceDataCloudCredentialsPatch) UnsetAuthMode()`
-
-UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
 ### GetDomain
 
 `func (o *SalesforceDataCloudCredentialsPatch) GetDomain() string`
@@ -92,16 +82,6 @@ SetDomain sets Domain field to given value.
 
 HasDomain returns a boolean if a field has been set.
 
-### SetDomainNil
-
-`func (o *SalesforceDataCloudCredentialsPatch) SetDomainNil(b bool)`
-
- SetDomainNil sets the value for Domain to be an explicit nil
-
-### UnsetDomain
-`func (o *SalesforceDataCloudCredentialsPatch) UnsetDomain()`
-
-UnsetDomain ensures that no value is present for Domain, not even an explicit nil
 ### GetConsumerKey
 
 `func (o *SalesforceDataCloudCredentialsPatch) GetConsumerKey() string`
@@ -127,16 +107,6 @@ SetConsumerKey sets ConsumerKey field to given value.
 
 HasConsumerKey returns a boolean if a field has been set.
 
-### SetConsumerKeyNil
-
-`func (o *SalesforceDataCloudCredentialsPatch) SetConsumerKeyNil(b bool)`
-
- SetConsumerKeyNil sets the value for ConsumerKey to be an explicit nil
-
-### UnsetConsumerKey
-`func (o *SalesforceDataCloudCredentialsPatch) UnsetConsumerKey()`
-
-UnsetConsumerKey ensures that no value is present for ConsumerKey, not even an explicit nil
 ### GetUsername
 
 `func (o *SalesforceDataCloudCredentialsPatch) GetUsername() string`

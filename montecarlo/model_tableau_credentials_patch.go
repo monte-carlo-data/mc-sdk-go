@@ -38,7 +38,7 @@ type TableauCredentialsPatch struct {
 	// Value of the connected app's secret in `connected_app_secret_id`. Stored by Monte Carlo and never returned.
 	ConnectedAppSecretValue NullableString `json:"connected_app_secret_value,omitempty"`
 	// URL of the Tableau server, starting with https:// or http://. Changing it requires sending the credentials' secrets again.
-	ServerName NullableString `json:"server_name,omitempty"`
+	ServerName *string `json:"server_name,omitempty"`
 }
 
 // NewTableauCredentialsPatch instantiates a new TableauCredentialsPatch object
@@ -445,47 +445,36 @@ func (o *TableauCredentialsPatch) UnsetConnectedAppSecretValue() {
 	o.ConnectedAppSecretValue.Unset()
 }
 
-// GetServerName returns the ServerName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetServerName returns the ServerName field value if set, zero value otherwise.
 func (o *TableauCredentialsPatch) GetServerName() string {
-	if o == nil || IsNil(o.ServerName.Get()) {
+	if o == nil || IsNil(o.ServerName) {
 		var ret string
 		return ret
 	}
-	return *o.ServerName.Get()
+	return *o.ServerName
 }
 
 // GetServerNameOk returns a tuple with the ServerName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *TableauCredentialsPatch) GetServerNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ServerName) {
 		return nil, false
 	}
-	return o.ServerName.Get(), o.ServerName.IsSet()
+	return o.ServerName, true
 }
 
 // HasServerName returns a boolean if a field has been set.
 func (o *TableauCredentialsPatch) HasServerName() bool {
-	if o != nil && o.ServerName.IsSet() {
+	if o != nil && !IsNil(o.ServerName) {
 		return true
 	}
 
 	return false
 }
 
-// SetServerName gets a reference to the given NullableString and assigns it to the ServerName field.
+// SetServerName gets a reference to the given string and assigns it to the ServerName field.
 func (o *TableauCredentialsPatch) SetServerName(v string) {
-	o.ServerName.Set(&v)
-}
-
-// SetServerNameNil sets the value for ServerName to be an explicit nil
-func (o *TableauCredentialsPatch) SetServerNameNil() {
-	o.ServerName.Set(nil)
-}
-
-// UnsetServerName ensures that no value is present for ServerName, not even an explicit nil
-func (o *TableauCredentialsPatch) UnsetServerName() {
-	o.ServerName.Unset()
+	o.ServerName = &v
 }
 
 func (o TableauCredentialsPatch) MarshalJSON() ([]byte, error) {
@@ -525,8 +514,8 @@ func (o TableauCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	if o.ConnectedAppSecretValue.IsSet() {
 		toSerialize["connected_app_secret_value"] = o.ConnectedAppSecretValue.Get()
 	}
-	if o.ServerName.IsSet() {
-		toSerialize["server_name"] = o.ServerName.Get()
+	if !IsNil(o.ServerName) {
+		toSerialize["server_name"] = o.ServerName
 	}
 	return toSerialize, nil
 }

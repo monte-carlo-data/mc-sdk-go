@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Names need not be unique. | [optional] 
-**InstanceName** | Pointer to **NullableString** | Your ServiceNow instance, as in &#x60;https://&lt;instance_name&gt;.service-now.com&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**AuthType** | Pointer to [**NullableServiceNowAuthType**](ServiceNowAuthType.md) | How Monte Carlo signs in to ServiceNow. Changing it requires sending the secret of the same auth_type. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Names need not be unique. | [optional] 
+**InstanceName** | Pointer to **string** | Your ServiceNow instance, as in &#x60;https://&lt;instance_name&gt;.service-now.com&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**AuthType** | Pointer to [**ServiceNowAuthType**](ServiceNowAuthType.md) | How Monte Carlo signs in to ServiceNow. Changing it requires sending the secret of the same auth_type. | [optional] 
 **Username** | Pointer to **NullableString** | The ServiceNow user Monte Carlo signs in as, with &#x60;USERNAME_PASSWORD&#x60;. Changing it requires sending the secret of the same auth_type. Left out or null, the stored one is kept. | [optional] 
 **Password** | Pointer to **NullableString** | The ServiceNow user&#39;s password, with &#x60;USERNAME_PASSWORD&#x60;. Sent, it replaces the stored credentials. Left out or null, the stored one is kept. Stored by Monte Carlo and never returned. | [optional] 
 **OauthClientId** | Pointer to **NullableString** | The OAuth client ID, with &#x60;OAUTH_CLIENT_CREDENTIALS&#x60;. Changing it requires sending the secret of the same auth_type. Left out or null, the stored one is kept. | [optional] 
@@ -14,15 +14,15 @@ Name | Type | Description | Notes
 **OauthTokenEndpoint** | Pointer to **NullableString** | Where Monte Carlo exchanges the OAuth client credentials for a token. Null uses the instance&#39;s own &#x60;oauth_token.do&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **ApiBaseUrl** | Pointer to **NullableString** | The base address of the ServiceNow REST API. Null uses the instance&#39;s &#x60;api/now/&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **DefaultIncidentFields** | Pointer to **NullableString** | Values for incident fields that Monte Carlo fills in on every incident it creates, as a JSON object keyed by field name. Null clears them. | [optional] 
-**WebhookEnabled** | Pointer to **NullableBool** | Whether Monte Carlo accepts incident updates from ServiceNow&#39;s webhook. | [optional] 
+**WebhookEnabled** | Pointer to **bool** | Whether Monte Carlo accepts incident updates from ServiceNow&#39;s webhook. | [optional] 
 **StateMappings** | Pointer to **NullableString** | How ServiceNow incident states set alert status, as a JSON array of objects with &#x60;servicenow_incident_state&#x60;, a list of state values, and &#x60;incident_feedback&#x60;, such as &#x60;FIXED&#x60;. Null clears them. | [optional] 
 **StatusMappings** | Pointer to **NullableString** | How alert statuses set the ServiceNow incident state, as a JSON array of objects with &#x60;incident_feedback&#x60;, a list of alert statuses, and &#x60;servicenow_incident_state&#x60;, one state value. Null clears them. | [optional] 
 **IncidentLinkUrlPattern** | Pointer to **NullableString** | An address for links to incidents, with &#x60;{incident_sys_id}&#x60; or &#x60;{incident_number}&#x60; in it. Null links to the incident on the instance. Null clears it. | [optional] 
-**CreateIncidents** | Pointer to **NullableBool** | Whether Monte Carlo creates incidents. When false, it creates events that ServiceNow can promote to incidents. | [optional] 
-**SetDescriptionField** | Pointer to **NullableBool** | Whether Monte Carlo writes the alert to the incident&#39;s &#x60;description&#x60; field, rather than its comments. | [optional] 
-**SupportsUserTable** | Pointer to **NullableBool** | Whether the credentials can read the user table. &#x60;USERNAME_PASSWORD&#x60; needs it. | [optional] 
-**SupportsFetchFields** | Pointer to **NullableBool** | Whether the credentials can read the incident table&#39;s field definitions. | [optional] 
-**SupportsFetchIncident** | Pointer to **NullableBool** | Whether the credentials can read incidents after creating them. | [optional] 
+**CreateIncidents** | Pointer to **bool** | Whether Monte Carlo creates incidents. When false, it creates events that ServiceNow can promote to incidents. | [optional] 
+**SetDescriptionField** | Pointer to **bool** | Whether Monte Carlo writes the alert to the incident&#39;s &#x60;description&#x60; field, rather than its comments. | [optional] 
+**SupportsUserTable** | Pointer to **bool** | Whether the credentials can read the user table. &#x60;USERNAME_PASSWORD&#x60; needs it. | [optional] 
+**SupportsFetchFields** | Pointer to **bool** | Whether the credentials can read the incident table&#39;s field definitions. | [optional] 
+**SupportsFetchIncident** | Pointer to **bool** | Whether the credentials can read incidents after creating them. | [optional] 
 
 ## Methods
 
@@ -68,16 +68,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetInstanceName
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetInstanceName() string`
@@ -103,16 +93,6 @@ SetInstanceName sets InstanceName field to given value.
 
 HasInstanceName returns a boolean if a field has been set.
 
-### SetInstanceNameNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetInstanceNameNil(b bool)`
-
- SetInstanceNameNil sets the value for InstanceName to be an explicit nil
-
-### UnsetInstanceName
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetInstanceName()`
-
-UnsetInstanceName ensures that no value is present for InstanceName, not even an explicit nil
 ### GetAuthType
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetAuthType() ServiceNowAuthType`
@@ -138,16 +118,6 @@ SetAuthType sets AuthType field to given value.
 
 HasAuthType returns a boolean if a field has been set.
 
-### SetAuthTypeNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetAuthTypeNil(b bool)`
-
- SetAuthTypeNil sets the value for AuthType to be an explicit nil
-
-### UnsetAuthType
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetAuthType()`
-
-UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetUsername
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetUsername() string`
@@ -418,16 +388,6 @@ SetWebhookEnabled sets WebhookEnabled field to given value.
 
 HasWebhookEnabled returns a boolean if a field has been set.
 
-### SetWebhookEnabledNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetWebhookEnabledNil(b bool)`
-
- SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-
-### UnsetWebhookEnabled
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetWebhookEnabled()`
-
-UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
 ### GetStateMappings
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetStateMappings() string`
@@ -558,16 +518,6 @@ SetCreateIncidents sets CreateIncidents field to given value.
 
 HasCreateIncidents returns a boolean if a field has been set.
 
-### SetCreateIncidentsNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetCreateIncidentsNil(b bool)`
-
- SetCreateIncidentsNil sets the value for CreateIncidents to be an explicit nil
-
-### UnsetCreateIncidents
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetCreateIncidents()`
-
-UnsetCreateIncidents ensures that no value is present for CreateIncidents, not even an explicit nil
 ### GetSetDescriptionField
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetSetDescriptionField() bool`
@@ -593,16 +543,6 @@ SetSetDescriptionField sets SetDescriptionField field to given value.
 
 HasSetDescriptionField returns a boolean if a field has been set.
 
-### SetSetDescriptionFieldNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetSetDescriptionFieldNil(b bool)`
-
- SetSetDescriptionFieldNil sets the value for SetDescriptionField to be an explicit nil
-
-### UnsetSetDescriptionField
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetSetDescriptionField()`
-
-UnsetSetDescriptionField ensures that no value is present for SetDescriptionField, not even an explicit nil
 ### GetSupportsUserTable
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetSupportsUserTable() bool`
@@ -628,16 +568,6 @@ SetSupportsUserTable sets SupportsUserTable field to given value.
 
 HasSupportsUserTable returns a boolean if a field has been set.
 
-### SetSupportsUserTableNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetSupportsUserTableNil(b bool)`
-
- SetSupportsUserTableNil sets the value for SupportsUserTable to be an explicit nil
-
-### UnsetSupportsUserTable
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetSupportsUserTable()`
-
-UnsetSupportsUserTable ensures that no value is present for SupportsUserTable, not even an explicit nil
 ### GetSupportsFetchFields
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetSupportsFetchFields() bool`
@@ -663,16 +593,6 @@ SetSupportsFetchFields sets SupportsFetchFields field to given value.
 
 HasSupportsFetchFields returns a boolean if a field has been set.
 
-### SetSupportsFetchFieldsNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetSupportsFetchFieldsNil(b bool)`
-
- SetSupportsFetchFieldsNil sets the value for SupportsFetchFields to be an explicit nil
-
-### UnsetSupportsFetchFields
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetSupportsFetchFields()`
-
-UnsetSupportsFetchFields ensures that no value is present for SupportsFetchFields, not even an explicit nil
 ### GetSupportsFetchIncident
 
 `func (o *ServiceNowNotificationIntegrationPatch) GetSupportsFetchIncident() bool`
@@ -698,16 +618,6 @@ SetSupportsFetchIncident sets SupportsFetchIncident field to given value.
 
 HasSupportsFetchIncident returns a boolean if a field has been set.
 
-### SetSupportsFetchIncidentNil
-
-`func (o *ServiceNowNotificationIntegrationPatch) SetSupportsFetchIncidentNil(b bool)`
-
- SetSupportsFetchIncidentNil sets the value for SupportsFetchIncident to be an explicit nil
-
-### UnsetSupportsFetchIncident
-`func (o *ServiceNowNotificationIntegrationPatch) UnsetSupportsFetchIncident()`
-
-UnsetSupportsFetchIncident ensures that no value is present for SupportsFetchIncident, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

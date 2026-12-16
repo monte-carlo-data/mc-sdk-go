@@ -24,11 +24,11 @@ type SalesforceDataCloudCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// How Monte Carlo signs in. `oauth_client_credentials` takes `consumer_secret`. `jwt_bearer` takes `username` and `private_key`. Both take `domain` and `consumer_key`.
-	AuthMode NullableSalesforceDataCloudAuthMode `json:"auth_mode,omitempty"`
+	AuthMode *SalesforceDataCloudAuthMode `json:"auth_mode,omitempty"`
 	// My Domain host of your org, such as `acme.my.salesforce.com`. Changing it requires sending the credentials' secrets again.
-	Domain NullableString `json:"domain,omitempty" validate:"regexp=^[A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*$"`
+	Domain *string `json:"domain,omitempty" validate:"regexp=^[A-Za-z0-9-]+(\\\\.[A-Za-z0-9-]+)*$"`
 	// Consumer key of the connected app Monte Carlo signs in as.
-	ConsumerKey NullableString `json:"consumer_key,omitempty"`
+	ConsumerKey *string `json:"consumer_key,omitempty"`
 	// Salesforce user the JWT signs in as, for `jwt_bearer`.
 	Username NullableString `json:"username,omitempty"`
 	// Consumer secret of the connected app, for `oauth_client_credentials`. Stored by Monte Carlo and never returned.
@@ -85,133 +85,100 @@ func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetDeploymentId(v strin
 	o.DeploymentId = v
 }
 
-// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) GetAuthMode() SalesforceDataCloudAuthMode {
-	if o == nil || IsNil(o.AuthMode.Get()) {
+	if o == nil || IsNil(o.AuthMode) {
 		var ret SalesforceDataCloudAuthMode
 		return ret
 	}
-	return *o.AuthMode.Get()
+	return *o.AuthMode
 }
 
 // GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) GetAuthModeOk() (*SalesforceDataCloudAuthMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthMode) {
 		return nil, false
 	}
-	return o.AuthMode.Get(), o.AuthMode.IsSet()
+	return o.AuthMode, true
 }
 
 // HasAuthMode returns a boolean if a field has been set.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) HasAuthMode() bool {
-	if o != nil && o.AuthMode.IsSet() {
+	if o != nil && !IsNil(o.AuthMode) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthMode gets a reference to the given NullableSalesforceDataCloudAuthMode and assigns it to the AuthMode field.
+// SetAuthMode gets a reference to the given SalesforceDataCloudAuthMode and assigns it to the AuthMode field.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetAuthMode(v SalesforceDataCloudAuthMode) {
-	o.AuthMode.Set(&v)
+	o.AuthMode = &v
 }
 
-// SetAuthModeNil sets the value for AuthMode to be an explicit nil
-func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetAuthModeNil() {
-	o.AuthMode.Set(nil)
-}
-
-// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
-func (o *SalesforceDataCloudCredentialsChangeValidateIn) UnsetAuthMode() {
-	o.AuthMode.Unset()
-}
-
-// GetDomain returns the Domain field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDomain returns the Domain field value if set, zero value otherwise.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) GetDomain() string {
-	if o == nil || IsNil(o.Domain.Get()) {
+	if o == nil || IsNil(o.Domain) {
 		var ret string
 		return ret
 	}
-	return *o.Domain.Get()
+	return *o.Domain
 }
 
 // GetDomainOk returns a tuple with the Domain field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) GetDomainOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Domain) {
 		return nil, false
 	}
-	return o.Domain.Get(), o.Domain.IsSet()
+	return o.Domain, true
 }
 
 // HasDomain returns a boolean if a field has been set.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) HasDomain() bool {
-	if o != nil && o.Domain.IsSet() {
+	if o != nil && !IsNil(o.Domain) {
 		return true
 	}
 
 	return false
 }
 
-// SetDomain gets a reference to the given NullableString and assigns it to the Domain field.
+// SetDomain gets a reference to the given string and assigns it to the Domain field.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetDomain(v string) {
-	o.Domain.Set(&v)
+	o.Domain = &v
 }
 
-// SetDomainNil sets the value for Domain to be an explicit nil
-func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetDomainNil() {
-	o.Domain.Set(nil)
-}
-
-// UnsetDomain ensures that no value is present for Domain, not even an explicit nil
-func (o *SalesforceDataCloudCredentialsChangeValidateIn) UnsetDomain() {
-	o.Domain.Unset()
-}
-
-// GetConsumerKey returns the ConsumerKey field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetConsumerKey returns the ConsumerKey field value if set, zero value otherwise.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) GetConsumerKey() string {
-	if o == nil || IsNil(o.ConsumerKey.Get()) {
+	if o == nil || IsNil(o.ConsumerKey) {
 		var ret string
 		return ret
 	}
-	return *o.ConsumerKey.Get()
+	return *o.ConsumerKey
 }
 
 // GetConsumerKeyOk returns a tuple with the ConsumerKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) GetConsumerKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ConsumerKey) {
 		return nil, false
 	}
-	return o.ConsumerKey.Get(), o.ConsumerKey.IsSet()
+	return o.ConsumerKey, true
 }
 
 // HasConsumerKey returns a boolean if a field has been set.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) HasConsumerKey() bool {
-	if o != nil && o.ConsumerKey.IsSet() {
+	if o != nil && !IsNil(o.ConsumerKey) {
 		return true
 	}
 
 	return false
 }
 
-// SetConsumerKey gets a reference to the given NullableString and assigns it to the ConsumerKey field.
+// SetConsumerKey gets a reference to the given string and assigns it to the ConsumerKey field.
 func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetConsumerKey(v string) {
-	o.ConsumerKey.Set(&v)
-}
-
-// SetConsumerKeyNil sets the value for ConsumerKey to be an explicit nil
-func (o *SalesforceDataCloudCredentialsChangeValidateIn) SetConsumerKeyNil() {
-	o.ConsumerKey.Set(nil)
-}
-
-// UnsetConsumerKey ensures that no value is present for ConsumerKey, not even an explicit nil
-func (o *SalesforceDataCloudCredentialsChangeValidateIn) UnsetConsumerKey() {
-	o.ConsumerKey.Unset()
+	o.ConsumerKey = &v
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -430,14 +397,14 @@ func (o SalesforceDataCloudCredentialsChangeValidateIn) MarshalJSON() ([]byte, e
 func (o SalesforceDataCloudCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.AuthMode.IsSet() {
-		toSerialize["auth_mode"] = o.AuthMode.Get()
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
 	}
-	if o.Domain.IsSet() {
-		toSerialize["domain"] = o.Domain.Get()
+	if !IsNil(o.Domain) {
+		toSerialize["domain"] = o.Domain
 	}
-	if o.ConsumerKey.IsSet() {
-		toSerialize["consumer_key"] = o.ConsumerKey.Get()
+	if !IsNil(o.ConsumerKey) {
+		toSerialize["consumer_key"] = o.ConsumerKey
 	}
 	if o.Username.IsSet() {
 		toSerialize["username"] = o.Username.Get()

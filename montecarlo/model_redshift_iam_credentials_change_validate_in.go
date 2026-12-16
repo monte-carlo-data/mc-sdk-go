@@ -34,11 +34,11 @@ type RedshiftIamCredentialsChangeValidateIn struct {
 	// Encrypt the connection without checking the server's certificate.
 	SslSkipCertVerification NullableBool `json:"ssl_skip_cert_verification,omitempty"`
 	// Hostname of the database endpoint.
-	Host NullableString `json:"host,omitempty"`
+	Host *string `json:"host,omitempty"`
 	// Port the database listens on.
-	Port NullableInt32 `json:"port,omitempty"`
+	Port *int32 `json:"port,omitempty"`
 	// Redshift database to connect to.
-	DbName NullableString `json:"db_name,omitempty"`
+	DbName *string `json:"db_name,omitempty"`
 	// Database user Monte Carlo signs in as. Credentials on `password` need one, sent or already stored. With `iam` or `iam_assume_role`, null clears it, and Monte Carlo then signs in as the IAM identity.
 	User NullableString `json:"user,omitempty"`
 	// How Monte Carlo signs in. `iam` uses the collection agent's own AWS role, and needs a deployment with an AWS collection agent. `iam_assume_role` assumes `assumable_role` first. Send the current mode to keep it.
@@ -315,133 +315,100 @@ func (o *RedshiftIamCredentialsChangeValidateIn) UnsetSslSkipCertVerification() 
 	o.SslSkipCertVerification.Unset()
 }
 
-// GetHost returns the Host field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHost returns the Host field value if set, zero value otherwise.
 func (o *RedshiftIamCredentialsChangeValidateIn) GetHost() string {
-	if o == nil || IsNil(o.Host.Get()) {
+	if o == nil || IsNil(o.Host) {
 		var ret string
 		return ret
 	}
-	return *o.Host.Get()
+	return *o.Host
 }
 
 // GetHostOk returns a tuple with the Host field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RedshiftIamCredentialsChangeValidateIn) GetHostOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Host) {
 		return nil, false
 	}
-	return o.Host.Get(), o.Host.IsSet()
+	return o.Host, true
 }
 
 // HasHost returns a boolean if a field has been set.
 func (o *RedshiftIamCredentialsChangeValidateIn) HasHost() bool {
-	if o != nil && o.Host.IsSet() {
+	if o != nil && !IsNil(o.Host) {
 		return true
 	}
 
 	return false
 }
 
-// SetHost gets a reference to the given NullableString and assigns it to the Host field.
+// SetHost gets a reference to the given string and assigns it to the Host field.
 func (o *RedshiftIamCredentialsChangeValidateIn) SetHost(v string) {
-	o.Host.Set(&v)
+	o.Host = &v
 }
 
-// SetHostNil sets the value for Host to be an explicit nil
-func (o *RedshiftIamCredentialsChangeValidateIn) SetHostNil() {
-	o.Host.Set(nil)
-}
-
-// UnsetHost ensures that no value is present for Host, not even an explicit nil
-func (o *RedshiftIamCredentialsChangeValidateIn) UnsetHost() {
-	o.Host.Unset()
-}
-
-// GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetPort returns the Port field value if set, zero value otherwise.
 func (o *RedshiftIamCredentialsChangeValidateIn) GetPort() int32 {
-	if o == nil || IsNil(o.Port.Get()) {
+	if o == nil || IsNil(o.Port) {
 		var ret int32
 		return ret
 	}
-	return *o.Port.Get()
+	return *o.Port
 }
 
 // GetPortOk returns a tuple with the Port field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RedshiftIamCredentialsChangeValidateIn) GetPortOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Port) {
 		return nil, false
 	}
-	return o.Port.Get(), o.Port.IsSet()
+	return o.Port, true
 }
 
 // HasPort returns a boolean if a field has been set.
 func (o *RedshiftIamCredentialsChangeValidateIn) HasPort() bool {
-	if o != nil && o.Port.IsSet() {
+	if o != nil && !IsNil(o.Port) {
 		return true
 	}
 
 	return false
 }
 
-// SetPort gets a reference to the given NullableInt32 and assigns it to the Port field.
+// SetPort gets a reference to the given int32 and assigns it to the Port field.
 func (o *RedshiftIamCredentialsChangeValidateIn) SetPort(v int32) {
-	o.Port.Set(&v)
+	o.Port = &v
 }
 
-// SetPortNil sets the value for Port to be an explicit nil
-func (o *RedshiftIamCredentialsChangeValidateIn) SetPortNil() {
-	o.Port.Set(nil)
-}
-
-// UnsetPort ensures that no value is present for Port, not even an explicit nil
-func (o *RedshiftIamCredentialsChangeValidateIn) UnsetPort() {
-	o.Port.Unset()
-}
-
-// GetDbName returns the DbName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDbName returns the DbName field value if set, zero value otherwise.
 func (o *RedshiftIamCredentialsChangeValidateIn) GetDbName() string {
-	if o == nil || IsNil(o.DbName.Get()) {
+	if o == nil || IsNil(o.DbName) {
 		var ret string
 		return ret
 	}
-	return *o.DbName.Get()
+	return *o.DbName
 }
 
 // GetDbNameOk returns a tuple with the DbName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RedshiftIamCredentialsChangeValidateIn) GetDbNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.DbName) {
 		return nil, false
 	}
-	return o.DbName.Get(), o.DbName.IsSet()
+	return o.DbName, true
 }
 
 // HasDbName returns a boolean if a field has been set.
 func (o *RedshiftIamCredentialsChangeValidateIn) HasDbName() bool {
-	if o != nil && o.DbName.IsSet() {
+	if o != nil && !IsNil(o.DbName) {
 		return true
 	}
 
 	return false
 }
 
-// SetDbName gets a reference to the given NullableString and assigns it to the DbName field.
+// SetDbName gets a reference to the given string and assigns it to the DbName field.
 func (o *RedshiftIamCredentialsChangeValidateIn) SetDbName(v string) {
-	o.DbName.Set(&v)
-}
-
-// SetDbNameNil sets the value for DbName to be an explicit nil
-func (o *RedshiftIamCredentialsChangeValidateIn) SetDbNameNil() {
-	o.DbName.Set(nil)
-}
-
-// UnsetDbName ensures that no value is present for DbName, not even an explicit nil
-func (o *RedshiftIamCredentialsChangeValidateIn) UnsetDbName() {
-	o.DbName.Unset()
+	o.DbName = &v
 }
 
 // GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -752,14 +719,14 @@ func (o RedshiftIamCredentialsChangeValidateIn) ToMap() (map[string]interface{},
 	if o.SslSkipCertVerification.IsSet() {
 		toSerialize["ssl_skip_cert_verification"] = o.SslSkipCertVerification.Get()
 	}
-	if o.Host.IsSet() {
-		toSerialize["host"] = o.Host.Get()
+	if !IsNil(o.Host) {
+		toSerialize["host"] = o.Host
 	}
-	if o.Port.IsSet() {
-		toSerialize["port"] = o.Port.Get()
+	if !IsNil(o.Port) {
+		toSerialize["port"] = o.Port
 	}
-	if o.DbName.IsSet() {
-		toSerialize["db_name"] = o.DbName.Get()
+	if !IsNil(o.DbName) {
+		toSerialize["db_name"] = o.DbName
 	}
 	if o.User.IsSet() {
 		toSerialize["user"] = o.User.Get()
