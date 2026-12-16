@@ -24,9 +24,9 @@ type SnowflakeCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// New Snowflake account identifier, without the `.snowflakecomputing.com` suffix. Letters, digits, `_`, `.` and `-` only.
-	Account NullableString `json:"account,omitempty"`
+	Account *string `json:"account,omitempty"`
 	// New Snowflake user.
-	User NullableString `json:"user,omitempty"`
+	User *string `json:"user,omitempty"`
 	// New private key, as PEM text. Replaces the stored key and its passphrase; send `private_key_passphrase` in the same request if the new key has one.
 	PrivateKey NullableString `json:"private_key,omitempty"`
 	// Passphrase of the new private key. Only accepted together with `private_key`.
@@ -79,90 +79,68 @@ func (o *SnowflakeCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
 }
 
-// GetAccount returns the Account field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAccount returns the Account field value if set, zero value otherwise.
 func (o *SnowflakeCredentialsChangeValidateIn) GetAccount() string {
-	if o == nil || IsNil(o.Account.Get()) {
+	if o == nil || IsNil(o.Account) {
 		var ret string
 		return ret
 	}
-	return *o.Account.Get()
+	return *o.Account
 }
 
 // GetAccountOk returns a tuple with the Account field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SnowflakeCredentialsChangeValidateIn) GetAccountOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Account) {
 		return nil, false
 	}
-	return o.Account.Get(), o.Account.IsSet()
+	return o.Account, true
 }
 
 // HasAccount returns a boolean if a field has been set.
 func (o *SnowflakeCredentialsChangeValidateIn) HasAccount() bool {
-	if o != nil && o.Account.IsSet() {
+	if o != nil && !IsNil(o.Account) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccount gets a reference to the given NullableString and assigns it to the Account field.
+// SetAccount gets a reference to the given string and assigns it to the Account field.
 func (o *SnowflakeCredentialsChangeValidateIn) SetAccount(v string) {
-	o.Account.Set(&v)
+	o.Account = &v
 }
 
-// SetAccountNil sets the value for Account to be an explicit nil
-func (o *SnowflakeCredentialsChangeValidateIn) SetAccountNil() {
-	o.Account.Set(nil)
-}
-
-// UnsetAccount ensures that no value is present for Account, not even an explicit nil
-func (o *SnowflakeCredentialsChangeValidateIn) UnsetAccount() {
-	o.Account.Unset()
-}
-
-// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUser returns the User field value if set, zero value otherwise.
 func (o *SnowflakeCredentialsChangeValidateIn) GetUser() string {
-	if o == nil || IsNil(o.User.Get()) {
+	if o == nil || IsNil(o.User) {
 		var ret string
 		return ret
 	}
-	return *o.User.Get()
+	return *o.User
 }
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SnowflakeCredentialsChangeValidateIn) GetUserOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
-	return o.User.Get(), o.User.IsSet()
+	return o.User, true
 }
 
 // HasUser returns a boolean if a field has been set.
 func (o *SnowflakeCredentialsChangeValidateIn) HasUser() bool {
-	if o != nil && o.User.IsSet() {
+	if o != nil && !IsNil(o.User) {
 		return true
 	}
 
 	return false
 }
 
-// SetUser gets a reference to the given NullableString and assigns it to the User field.
+// SetUser gets a reference to the given string and assigns it to the User field.
 func (o *SnowflakeCredentialsChangeValidateIn) SetUser(v string) {
-	o.User.Set(&v)
-}
-
-// SetUserNil sets the value for User to be an explicit nil
-func (o *SnowflakeCredentialsChangeValidateIn) SetUserNil() {
-	o.User.Set(nil)
-}
-
-// UnsetUser ensures that no value is present for User, not even an explicit nil
-func (o *SnowflakeCredentialsChangeValidateIn) UnsetUser() {
-	o.User.Unset()
+	o.User = &v
 }
 
 // GetPrivateKey returns the PrivateKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -305,11 +283,11 @@ func (o SnowflakeCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 func (o SnowflakeCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.Account.IsSet() {
-		toSerialize["account"] = o.Account.Get()
+	if !IsNil(o.Account) {
+		toSerialize["account"] = o.Account
 	}
-	if o.User.IsSet() {
-		toSerialize["user"] = o.User.Get()
+	if !IsNil(o.User) {
+		toSerialize["user"] = o.User
 	}
 	if o.PrivateKey.IsSet() {
 		toSerialize["private_key"] = o.PrivateKey.Get()

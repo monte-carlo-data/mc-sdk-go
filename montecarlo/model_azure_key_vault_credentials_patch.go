@@ -28,7 +28,7 @@ type AzureKeyVaultCredentialsPatch struct {
 	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
 	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Name of the Azure Key Vault secret holding the connection's credentials.
-	AkvSecret NullableString `json:"akv_secret,omitempty"`
+	AkvSecret *string `json:"akv_secret,omitempty"`
 	// Name of the key vault. Send this, `akv_vault_url`, or both.
 	AkvVaultName NullableString `json:"akv_vault_name,omitempty"`
 	// URL of the key vault. Send this, `akv_vault_name`, or both.
@@ -224,47 +224,36 @@ func (o *AzureKeyVaultCredentialsPatch) UnsetWorkgroup() {
 	o.Workgroup.Unset()
 }
 
-// GetAkvSecret returns the AkvSecret field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAkvSecret returns the AkvSecret field value if set, zero value otherwise.
 func (o *AzureKeyVaultCredentialsPatch) GetAkvSecret() string {
-	if o == nil || IsNil(o.AkvSecret.Get()) {
+	if o == nil || IsNil(o.AkvSecret) {
 		var ret string
 		return ret
 	}
-	return *o.AkvSecret.Get()
+	return *o.AkvSecret
 }
 
 // GetAkvSecretOk returns a tuple with the AkvSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AzureKeyVaultCredentialsPatch) GetAkvSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AkvSecret) {
 		return nil, false
 	}
-	return o.AkvSecret.Get(), o.AkvSecret.IsSet()
+	return o.AkvSecret, true
 }
 
 // HasAkvSecret returns a boolean if a field has been set.
 func (o *AzureKeyVaultCredentialsPatch) HasAkvSecret() bool {
-	if o != nil && o.AkvSecret.IsSet() {
+	if o != nil && !IsNil(o.AkvSecret) {
 		return true
 	}
 
 	return false
 }
 
-// SetAkvSecret gets a reference to the given NullableString and assigns it to the AkvSecret field.
+// SetAkvSecret gets a reference to the given string and assigns it to the AkvSecret field.
 func (o *AzureKeyVaultCredentialsPatch) SetAkvSecret(v string) {
-	o.AkvSecret.Set(&v)
-}
-
-// SetAkvSecretNil sets the value for AkvSecret to be an explicit nil
-func (o *AzureKeyVaultCredentialsPatch) SetAkvSecretNil() {
-	o.AkvSecret.Set(nil)
-}
-
-// UnsetAkvSecret ensures that no value is present for AkvSecret, not even an explicit nil
-func (o *AzureKeyVaultCredentialsPatch) UnsetAkvSecret() {
-	o.AkvSecret.Unset()
+	o.AkvSecret = &v
 }
 
 // GetAkvVaultName returns the AkvVaultName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -375,8 +364,8 @@ func (o AzureKeyVaultCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	if o.Workgroup.IsSet() {
 		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
-	if o.AkvSecret.IsSet() {
-		toSerialize["akv_secret"] = o.AkvSecret.Get()
+	if !IsNil(o.AkvSecret) {
+		toSerialize["akv_secret"] = o.AkvSecret
 	}
 	if o.AkvVaultName.IsSet() {
 		toSerialize["akv_vault_name"] = o.AkvVaultName.Get()

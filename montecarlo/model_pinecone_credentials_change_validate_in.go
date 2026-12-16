@@ -24,9 +24,9 @@ type PineconeCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// Pinecone environment the project runs in, such as `us-east-1-aws`. Changing it requires sending the credentials' secrets again.
-	Environment NullableString `json:"environment,omitempty" validate:"regexp=^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$"`
+	Environment *string `json:"environment,omitempty" validate:"regexp=^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$"`
 	// Id of the Pinecone project. Changing it requires sending the credentials' secrets again.
-	ProjectId NullableString `json:"project_id,omitempty" validate:"regexp=^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$"`
+	ProjectId *string `json:"project_id,omitempty" validate:"regexp=^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?$"`
 	// New API key of the Pinecone project.
 	ApiKey NullableString `json:"api_key,omitempty"`
 }
@@ -75,90 +75,68 @@ func (o *PineconeCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
 }
 
-// GetEnvironment returns the Environment field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetEnvironment returns the Environment field value if set, zero value otherwise.
 func (o *PineconeCredentialsChangeValidateIn) GetEnvironment() string {
-	if o == nil || IsNil(o.Environment.Get()) {
+	if o == nil || IsNil(o.Environment) {
 		var ret string
 		return ret
 	}
-	return *o.Environment.Get()
+	return *o.Environment
 }
 
 // GetEnvironmentOk returns a tuple with the Environment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PineconeCredentialsChangeValidateIn) GetEnvironmentOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Environment) {
 		return nil, false
 	}
-	return o.Environment.Get(), o.Environment.IsSet()
+	return o.Environment, true
 }
 
 // HasEnvironment returns a boolean if a field has been set.
 func (o *PineconeCredentialsChangeValidateIn) HasEnvironment() bool {
-	if o != nil && o.Environment.IsSet() {
+	if o != nil && !IsNil(o.Environment) {
 		return true
 	}
 
 	return false
 }
 
-// SetEnvironment gets a reference to the given NullableString and assigns it to the Environment field.
+// SetEnvironment gets a reference to the given string and assigns it to the Environment field.
 func (o *PineconeCredentialsChangeValidateIn) SetEnvironment(v string) {
-	o.Environment.Set(&v)
+	o.Environment = &v
 }
 
-// SetEnvironmentNil sets the value for Environment to be an explicit nil
-func (o *PineconeCredentialsChangeValidateIn) SetEnvironmentNil() {
-	o.Environment.Set(nil)
-}
-
-// UnsetEnvironment ensures that no value is present for Environment, not even an explicit nil
-func (o *PineconeCredentialsChangeValidateIn) UnsetEnvironment() {
-	o.Environment.Unset()
-}
-
-// GetProjectId returns the ProjectId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetProjectId returns the ProjectId field value if set, zero value otherwise.
 func (o *PineconeCredentialsChangeValidateIn) GetProjectId() string {
-	if o == nil || IsNil(o.ProjectId.Get()) {
+	if o == nil || IsNil(o.ProjectId) {
 		var ret string
 		return ret
 	}
-	return *o.ProjectId.Get()
+	return *o.ProjectId
 }
 
 // GetProjectIdOk returns a tuple with the ProjectId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PineconeCredentialsChangeValidateIn) GetProjectIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ProjectId) {
 		return nil, false
 	}
-	return o.ProjectId.Get(), o.ProjectId.IsSet()
+	return o.ProjectId, true
 }
 
 // HasProjectId returns a boolean if a field has been set.
 func (o *PineconeCredentialsChangeValidateIn) HasProjectId() bool {
-	if o != nil && o.ProjectId.IsSet() {
+	if o != nil && !IsNil(o.ProjectId) {
 		return true
 	}
 
 	return false
 }
 
-// SetProjectId gets a reference to the given NullableString and assigns it to the ProjectId field.
+// SetProjectId gets a reference to the given string and assigns it to the ProjectId field.
 func (o *PineconeCredentialsChangeValidateIn) SetProjectId(v string) {
-	o.ProjectId.Set(&v)
-}
-
-// SetProjectIdNil sets the value for ProjectId to be an explicit nil
-func (o *PineconeCredentialsChangeValidateIn) SetProjectIdNil() {
-	o.ProjectId.Set(nil)
-}
-
-// UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
-func (o *PineconeCredentialsChangeValidateIn) UnsetProjectId() {
-	o.ProjectId.Unset()
+	o.ProjectId = &v
 }
 
 // GetApiKey returns the ApiKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -215,11 +193,11 @@ func (o PineconeCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 func (o PineconeCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.Environment.IsSet() {
-		toSerialize["environment"] = o.Environment.Get()
+	if !IsNil(o.Environment) {
+		toSerialize["environment"] = o.Environment
 	}
-	if o.ProjectId.IsSet() {
-		toSerialize["project_id"] = o.ProjectId.Get()
+	if !IsNil(o.ProjectId) {
+		toSerialize["project_id"] = o.ProjectId
 	}
 	if o.ApiKey.IsSet() {
 		toSerialize["api_key"] = o.ApiKey.Get()

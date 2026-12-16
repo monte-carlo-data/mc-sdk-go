@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**AuthMode** | Pointer to [**NullableSalesforceCrmAuthMode**](SalesforceCrmAuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;username&#x60;, &#x60;password&#x60; and &#x60;security_token&#x60;. &#x60;oauth_client_credentials&#x60; takes &#x60;consumer_key&#x60;, &#x60;consumer_secret&#x60; and &#x60;domain&#x60;. | [optional] 
+**AuthMode** | Pointer to [**SalesforceCrmAuthMode**](SalesforceCrmAuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;username&#x60;, &#x60;password&#x60; and &#x60;security_token&#x60;. &#x60;oauth_client_credentials&#x60; takes &#x60;consumer_key&#x60;, &#x60;consumer_secret&#x60; and &#x60;domain&#x60;. | [optional] 
 **Username** | Pointer to **NullableString** | Salesforce user Monte Carlo signs in as, for &#x60;password&#x60;. | [optional] 
 **Password** | Pointer to **NullableString** | Password of &#x60;username&#x60;, for &#x60;password&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **SecurityToken** | Pointer to **NullableString** | Security token of &#x60;username&#x60;, for &#x60;password&#x60;. Stored by Monte Carlo and never returned. | [optional] 
@@ -77,16 +77,6 @@ SetAuthMode sets AuthMode field to given value.
 
 HasAuthMode returns a boolean if a field has been set.
 
-### SetAuthModeNil
-
-`func (o *SalesforceCrmCredentialsChangeValidateIn) SetAuthModeNil(b bool)`
-
- SetAuthModeNil sets the value for AuthMode to be an explicit nil
-
-### UnsetAuthMode
-`func (o *SalesforceCrmCredentialsChangeValidateIn) UnsetAuthMode()`
-
-UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
 ### GetUsername
 
 `func (o *SalesforceCrmCredentialsChangeValidateIn) GetUsername() string`

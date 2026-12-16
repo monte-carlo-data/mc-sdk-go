@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
 **RoutingKey** | Pointer to **NullableString** | A new Events API v2 or Event Orchestration routing key, which replaces the stored one. Notification channels that use the integration send with the new key. Left out or null, the stored key is kept. Never returned. | [optional] 
-**WebhookEnabled** | Pointer to **NullableBool** | Whether Monte Carlo applies incident updates that PagerDuty sends to &#x60;webhook_url&#x60;. Left out, the setting is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**WebhookEnabled** | Pointer to **bool** | Whether Monte Carlo applies incident updates that PagerDuty sends to &#x60;webhook_url&#x60;. Left out, the setting is kept. It can&#39;t be cleared: null answers 422. | [optional] 
 **WebhookSecret** | Pointer to **NullableString** | A new webhook subscription secret, which replaces the stored one and clears &#x60;webhook_secret_mismatch&#x60;. Left out or null, the stored secret is kept. Never returned. | [optional] 
 
 ## Methods
@@ -53,16 +53,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *PagerDutyNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *PagerDutyNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetRoutingKey
 
 `func (o *PagerDutyNotificationIntegrationPatch) GetRoutingKey() string`
@@ -123,16 +113,6 @@ SetWebhookEnabled sets WebhookEnabled field to given value.
 
 HasWebhookEnabled returns a boolean if a field has been set.
 
-### SetWebhookEnabledNil
-
-`func (o *PagerDutyNotificationIntegrationPatch) SetWebhookEnabledNil(b bool)`
-
- SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-
-### UnsetWebhookEnabled
-`func (o *PagerDutyNotificationIntegrationPatch) UnsetWebhookEnabled()`
-
-UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
 ### GetWebhookSecret
 
 `func (o *PagerDutyNotificationIntegrationPatch) GetWebhookSecret() string`

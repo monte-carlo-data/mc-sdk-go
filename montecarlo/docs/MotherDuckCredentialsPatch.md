@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DbName** | Pointer to **NullableString** | MotherDuck database to connect to. | [optional] 
+**DbName** | Pointer to **string** | MotherDuck database to connect to. | [optional] 
 **Token** | Pointer to **NullableString** | New access token. | [optional] 
 
 ## Methods
@@ -51,16 +51,6 @@ SetDbName sets DbName field to given value.
 
 HasDbName returns a boolean if a field has been set.
 
-### SetDbNameNil
-
-`func (o *MotherDuckCredentialsPatch) SetDbNameNil(b bool)`
-
- SetDbNameNil sets the value for DbName to be an explicit nil
-
-### UnsetDbName
-`func (o *MotherDuckCredentialsPatch) UnsetDbName()`
-
-UnsetDbName ensures that no value is present for DbName, not even an explicit nil
 ### GetToken
 
 `func (o *MotherDuckCredentialsPatch) GetToken() string`

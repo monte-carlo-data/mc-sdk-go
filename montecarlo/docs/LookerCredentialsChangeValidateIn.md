@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**BaseUrl** | Pointer to **NullableString** | URL of the Looker API, such as https://acme.cloud.looker.com. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**ApiClientId** | Pointer to **NullableString** | Client ID of the Looker API key. | [optional] 
+**BaseUrl** | Pointer to **string** | URL of the Looker API, such as https://acme.cloud.looker.com. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**ApiClientId** | Pointer to **string** | Client ID of the Looker API key. | [optional] 
 **ApiClientSecret** | Pointer to **NullableString** | Client secret of the Looker API key. Stored by Monte Carlo and never returned. | [optional] 
 **VerifySsl** | Pointer to **NullableBool** | Whether to verify Looker&#39;s TLS certificate. Verified when left out. | [optional] 
 
@@ -74,16 +74,6 @@ SetBaseUrl sets BaseUrl field to given value.
 
 HasBaseUrl returns a boolean if a field has been set.
 
-### SetBaseUrlNil
-
-`func (o *LookerCredentialsChangeValidateIn) SetBaseUrlNil(b bool)`
-
- SetBaseUrlNil sets the value for BaseUrl to be an explicit nil
-
-### UnsetBaseUrl
-`func (o *LookerCredentialsChangeValidateIn) UnsetBaseUrl()`
-
-UnsetBaseUrl ensures that no value is present for BaseUrl, not even an explicit nil
 ### GetApiClientId
 
 `func (o *LookerCredentialsChangeValidateIn) GetApiClientId() string`
@@ -109,16 +99,6 @@ SetApiClientId sets ApiClientId field to given value.
 
 HasApiClientId returns a boolean if a field has been set.
 
-### SetApiClientIdNil
-
-`func (o *LookerCredentialsChangeValidateIn) SetApiClientIdNil(b bool)`
-
- SetApiClientIdNil sets the value for ApiClientId to be an explicit nil
-
-### UnsetApiClientId
-`func (o *LookerCredentialsChangeValidateIn) UnsetApiClientId()`
-
-UnsetApiClientId ensures that no value is present for ApiClientId, not even an explicit nil
 ### GetApiClientSecret
 
 `func (o *LookerCredentialsChangeValidateIn) GetApiClientSecret() string`

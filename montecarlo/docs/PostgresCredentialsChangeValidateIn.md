@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**Host** | Pointer to **NullableString** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port the database listens on. | [optional] 
-**DbName** | Pointer to **NullableString** | Database to connect to. | [optional] 
-**User** | Pointer to **NullableString** | Database user Monte Carlo logs in as. | [optional] 
+**Host** | Pointer to **string** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Port** | Pointer to **int32** | Port the database listens on. | [optional] 
+**DbName** | Pointer to **string** | Database to connect to. | [optional] 
+**User** | Pointer to **string** | Database user Monte Carlo logs in as. | [optional] 
 **Password** | Pointer to **NullableString** | New password of the database user. | [optional] 
 **SslCaData** | Pointer to **NullableString** | PEM text of the CA certificate the server&#39;s certificate is checked against. | [optional] 
 **SslDisabled** | Pointer to **NullableBool** | Connect without TLS. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **SslVerifyIdentity** | Pointer to **NullableBool** | Check the certificate and that it names the host. | [optional] 
 **SslSkipCertVerification** | Pointer to **NullableBool** | Encrypt the connection without checking the server&#39;s certificate. | [optional] 
 **RdsProxy** | Pointer to **NullableBool** | Whether &#x60;host&#x60; is an Amazon RDS Proxy endpoint. | [optional] 
-**AuthMode** | Pointer to [**NullablePostgresAuthMode**](PostgresAuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;password&#x60;. &#x60;managed_identity&#x60; is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. &#x60;user&#x60; is then the PostgreSQL role the identity signs in as. Its &#x60;host&#x60; must end in &#x60;.postgres.database.azure.com&#x60;, &#x60;.postgres.database.usgovcloudapi.net&#x60;, &#x60;.postgres.database.chinacloudapi.cn&#x60;, and it cannot be combined with &#x60;rds_proxy&#x60; or &#x60;ssl_disabled&#x60;. | [optional] 
+**AuthMode** | Pointer to [**PostgresAuthMode**](PostgresAuthMode.md) | How Monte Carlo signs in. &#x60;password&#x60; takes &#x60;password&#x60;. &#x60;managed_identity&#x60; is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment&#39;s collection agent, which must run in Azure. It takes no secret, and an optional &#x60;identity_client_id&#x60;. &#x60;user&#x60; is then the PostgreSQL role the identity signs in as. Its &#x60;host&#x60; must end in &#x60;.postgres.database.azure.com&#x60;, &#x60;.postgres.database.usgovcloudapi.net&#x60;, &#x60;.postgres.database.chinacloudapi.cn&#x60;, and it cannot be combined with &#x60;rds_proxy&#x60; or &#x60;ssl_disabled&#x60;. | [optional] 
 **IdentityClientId** | Pointer to **NullableString** | Client ID of the user-assigned managed identity Monte Carlo signs in as, for &#x60;managed_identity&#x60;. Leave it out to sign in as the agent&#39;s system-assigned identity. | [optional] 
 
 ## Methods
@@ -83,16 +83,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *PostgresCredentialsChangeValidateIn) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *PostgresCredentialsChangeValidateIn) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *PostgresCredentialsChangeValidateIn) GetPort() int32`
@@ -118,16 +108,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *PostgresCredentialsChangeValidateIn) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *PostgresCredentialsChangeValidateIn) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetDbName
 
 `func (o *PostgresCredentialsChangeValidateIn) GetDbName() string`
@@ -153,16 +133,6 @@ SetDbName sets DbName field to given value.
 
 HasDbName returns a boolean if a field has been set.
 
-### SetDbNameNil
-
-`func (o *PostgresCredentialsChangeValidateIn) SetDbNameNil(b bool)`
-
- SetDbNameNil sets the value for DbName to be an explicit nil
-
-### UnsetDbName
-`func (o *PostgresCredentialsChangeValidateIn) UnsetDbName()`
-
-UnsetDbName ensures that no value is present for DbName, not even an explicit nil
 ### GetUser
 
 `func (o *PostgresCredentialsChangeValidateIn) GetUser() string`
@@ -188,16 +158,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *PostgresCredentialsChangeValidateIn) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *PostgresCredentialsChangeValidateIn) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPassword
 
 `func (o *PostgresCredentialsChangeValidateIn) GetPassword() string`
@@ -468,16 +428,6 @@ SetAuthMode sets AuthMode field to given value.
 
 HasAuthMode returns a boolean if a field has been set.
 
-### SetAuthModeNil
-
-`func (o *PostgresCredentialsChangeValidateIn) SetAuthModeNil(b bool)`
-
- SetAuthModeNil sets the value for AuthMode to be an explicit nil
-
-### UnsetAuthMode
-`func (o *PostgresCredentialsChangeValidateIn) UnsetAuthMode()`
-
-UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
 ### GetIdentityClientId
 
 `func (o *PostgresCredentialsChangeValidateIn) GetIdentityClientId() string`

@@ -32,7 +32,7 @@ type AwsSecretsManagerCredentialsChangeValidateIn struct {
 	// Athena workgroup to run queries in. Only for an `athena` connection. Omit it to use the `primary` workgroup.
 	Workgroup NullableString `json:"workgroup,omitempty"`
 	// Name or ARN of the AWS Secrets Manager secret holding the connection's credentials.
-	AwsSecret NullableString `json:"aws_secret,omitempty"`
+	AwsSecret *string `json:"aws_secret,omitempty"`
 	// AWS region of the secret. Omit it to use the deployment's own region.
 	AwsRegion NullableString `json:"aws_region,omitempty"`
 	// ARN of a role the deployment assumes to read the secret. Omit it to read as itself.
@@ -257,47 +257,36 @@ func (o *AwsSecretsManagerCredentialsChangeValidateIn) UnsetWorkgroup() {
 	o.Workgroup.Unset()
 }
 
-// GetAwsSecret returns the AwsSecret field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAwsSecret returns the AwsSecret field value if set, zero value otherwise.
 func (o *AwsSecretsManagerCredentialsChangeValidateIn) GetAwsSecret() string {
-	if o == nil || IsNil(o.AwsSecret.Get()) {
+	if o == nil || IsNil(o.AwsSecret) {
 		var ret string
 		return ret
 	}
-	return *o.AwsSecret.Get()
+	return *o.AwsSecret
 }
 
 // GetAwsSecretOk returns a tuple with the AwsSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AwsSecretsManagerCredentialsChangeValidateIn) GetAwsSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AwsSecret) {
 		return nil, false
 	}
-	return o.AwsSecret.Get(), o.AwsSecret.IsSet()
+	return o.AwsSecret, true
 }
 
 // HasAwsSecret returns a boolean if a field has been set.
 func (o *AwsSecretsManagerCredentialsChangeValidateIn) HasAwsSecret() bool {
-	if o != nil && o.AwsSecret.IsSet() {
+	if o != nil && !IsNil(o.AwsSecret) {
 		return true
 	}
 
 	return false
 }
 
-// SetAwsSecret gets a reference to the given NullableString and assigns it to the AwsSecret field.
+// SetAwsSecret gets a reference to the given string and assigns it to the AwsSecret field.
 func (o *AwsSecretsManagerCredentialsChangeValidateIn) SetAwsSecret(v string) {
-	o.AwsSecret.Set(&v)
-}
-
-// SetAwsSecretNil sets the value for AwsSecret to be an explicit nil
-func (o *AwsSecretsManagerCredentialsChangeValidateIn) SetAwsSecretNil() {
-	o.AwsSecret.Set(nil)
-}
-
-// UnsetAwsSecret ensures that no value is present for AwsSecret, not even an explicit nil
-func (o *AwsSecretsManagerCredentialsChangeValidateIn) UnsetAwsSecret() {
-	o.AwsSecret.Unset()
+	o.AwsSecret = &v
 }
 
 // GetAwsRegion returns the AwsRegion field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -452,8 +441,8 @@ func (o AwsSecretsManagerCredentialsChangeValidateIn) ToMap() (map[string]interf
 	if o.Workgroup.IsSet() {
 		toSerialize["workgroup"] = o.Workgroup.Get()
 	}
-	if o.AwsSecret.IsSet() {
-		toSerialize["aws_secret"] = o.AwsSecret.Get()
+	if !IsNil(o.AwsSecret) {
+		toSerialize["aws_secret"] = o.AwsSecret
 	}
 	if o.AwsRegion.IsSet() {
 		toSerialize["aws_region"] = o.AwsRegion.Get()

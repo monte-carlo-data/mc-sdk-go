@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
-**Organization** | Pointer to **NullableString** | The Azure DevOps organization name, as in &#x60;dev.azure.com/&lt;organization&gt;&#x60;. Letters, digits and hyphens only. Left out, the organization is kept. A new one needs &#x60;personal_access_token&#x60; sent with it. Without one, an integration connected with OAuth answers 422 &#x60;requires_reauthorization&#x60;: authorize it again for the new organization in the app. It can&#39;t be cleared: null answers 422. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**Organization** | Pointer to **string** | The Azure DevOps organization name, as in &#x60;dev.azure.com/&lt;organization&gt;&#x60;. Letters, digits and hyphens only. Left out, the organization is kept. A new one needs &#x60;personal_access_token&#x60; sent with it. Without one, an integration connected with OAuth answers 422 &#x60;requires_reauthorization&#x60;: authorize it again for the new organization in the app. It can&#39;t be cleared: null answers 422. | [optional] 
 **PersonalAccessToken** | Pointer to **NullableString** | A new personal access token, which replaces the integration&#39;s credentials. Printable ASCII characters only, with no spaces. An integration connected with OAuth switches to the token. Left out or null, the credentials are kept. Never returned. | [optional] 
 
 ## Methods
@@ -52,16 +52,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *AzureDevopsNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *AzureDevopsNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetOrganization
 
 `func (o *AzureDevopsNotificationIntegrationPatch) GetOrganization() string`
@@ -87,16 +77,6 @@ SetOrganization sets Organization field to given value.
 
 HasOrganization returns a boolean if a field has been set.
 
-### SetOrganizationNil
-
-`func (o *AzureDevopsNotificationIntegrationPatch) SetOrganizationNil(b bool)`
-
- SetOrganizationNil sets the value for Organization to be an explicit nil
-
-### UnsetOrganization
-`func (o *AzureDevopsNotificationIntegrationPatch) UnsetOrganization()`
-
-UnsetOrganization ensures that no value is present for Organization, not even an explicit nil
 ### GetPersonalAccessToken
 
 `func (o *AzureDevopsNotificationIntegrationPatch) GetPersonalAccessToken() string`

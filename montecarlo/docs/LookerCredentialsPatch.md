@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BaseUrl** | Pointer to **NullableString** | URL of the Looker API, such as https://acme.cloud.looker.com. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**ApiClientId** | Pointer to **NullableString** | Client ID of the Looker API key. | [optional] 
+**BaseUrl** | Pointer to **string** | URL of the Looker API, such as https://acme.cloud.looker.com. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**ApiClientId** | Pointer to **string** | Client ID of the Looker API key. | [optional] 
 **ApiClientSecret** | Pointer to **NullableString** | Client secret of the Looker API key. Stored by Monte Carlo and never returned. | [optional] 
 **VerifySsl** | Pointer to **NullableBool** | Whether to verify Looker&#39;s TLS certificate. Verified when left out. | [optional] 
 
@@ -53,16 +53,6 @@ SetBaseUrl sets BaseUrl field to given value.
 
 HasBaseUrl returns a boolean if a field has been set.
 
-### SetBaseUrlNil
-
-`func (o *LookerCredentialsPatch) SetBaseUrlNil(b bool)`
-
- SetBaseUrlNil sets the value for BaseUrl to be an explicit nil
-
-### UnsetBaseUrl
-`func (o *LookerCredentialsPatch) UnsetBaseUrl()`
-
-UnsetBaseUrl ensures that no value is present for BaseUrl, not even an explicit nil
 ### GetApiClientId
 
 `func (o *LookerCredentialsPatch) GetApiClientId() string`
@@ -88,16 +78,6 @@ SetApiClientId sets ApiClientId field to given value.
 
 HasApiClientId returns a boolean if a field has been set.
 
-### SetApiClientIdNil
-
-`func (o *LookerCredentialsPatch) SetApiClientIdNil(b bool)`
-
- SetApiClientIdNil sets the value for ApiClientId to be an explicit nil
-
-### UnsetApiClientId
-`func (o *LookerCredentialsPatch) UnsetApiClientId()`
-
-UnsetApiClientId ensures that no value is present for ApiClientId, not even an explicit nil
 ### GetApiClientSecret
 
 `func (o *LookerCredentialsPatch) GetApiClientSecret() string`

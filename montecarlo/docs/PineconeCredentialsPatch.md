@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Environment** | Pointer to **NullableString** | Pinecone environment the project runs in, such as &#x60;us-east-1-aws&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**ProjectId** | Pointer to **NullableString** | Id of the Pinecone project. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Environment** | Pointer to **string** | Pinecone environment the project runs in, such as &#x60;us-east-1-aws&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**ProjectId** | Pointer to **string** | Id of the Pinecone project. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **ApiKey** | Pointer to **NullableString** | New API key of the Pinecone project. | [optional] 
 
 ## Methods
@@ -52,16 +52,6 @@ SetEnvironment sets Environment field to given value.
 
 HasEnvironment returns a boolean if a field has been set.
 
-### SetEnvironmentNil
-
-`func (o *PineconeCredentialsPatch) SetEnvironmentNil(b bool)`
-
- SetEnvironmentNil sets the value for Environment to be an explicit nil
-
-### UnsetEnvironment
-`func (o *PineconeCredentialsPatch) UnsetEnvironment()`
-
-UnsetEnvironment ensures that no value is present for Environment, not even an explicit nil
 ### GetProjectId
 
 `func (o *PineconeCredentialsPatch) GetProjectId() string`
@@ -87,16 +77,6 @@ SetProjectId sets ProjectId field to given value.
 
 HasProjectId returns a boolean if a field has been set.
 
-### SetProjectIdNil
-
-`func (o *PineconeCredentialsPatch) SetProjectIdNil(b bool)`
-
- SetProjectIdNil sets the value for ProjectId to be an explicit nil
-
-### UnsetProjectId
-`func (o *PineconeCredentialsPatch) UnsetProjectId()`
-
-UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetApiKey
 
 `func (o *PineconeCredentialsPatch) GetApiKey() string`

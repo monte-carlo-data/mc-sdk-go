@@ -24,9 +24,9 @@ type DbtCloudWebhookCredentialsPatch struct {
 	// The webhook's HMAC secret, shown by dbt Cloud when the webhook is created. Monte Carlo checks each event's signature with it. Stored by Monte Carlo and never returned.
 	HmacSecret NullableString `json:"hmac_secret,omitempty"`
 	// Your dbt Cloud account id, the number in the account's URLs.
-	AccountId NullableString `json:"account_id,omitempty"`
+	AccountId *string `json:"account_id,omitempty"`
 	// Id of the dbt Cloud webhook that sends job.run.completed events to Monte Carlo.
-	WebhookId NullableString `json:"webhook_id,omitempty"`
+	WebhookId *string `json:"webhook_id,omitempty"`
 	// Your dbt Cloud access URL followed by /api/v2, such as https://emea.dbt.com/api/v2. Leave it out for https://cloud.getdbt.com/api/v2. Setting it to a new URL requires sending service_token again.
 	BaseUrl NullableString `json:"base_url,omitempty"`
 }
@@ -134,90 +134,68 @@ func (o *DbtCloudWebhookCredentialsPatch) UnsetHmacSecret() {
 	o.HmacSecret.Unset()
 }
 
-// GetAccountId returns the AccountId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAccountId returns the AccountId field value if set, zero value otherwise.
 func (o *DbtCloudWebhookCredentialsPatch) GetAccountId() string {
-	if o == nil || IsNil(o.AccountId.Get()) {
+	if o == nil || IsNil(o.AccountId) {
 		var ret string
 		return ret
 	}
-	return *o.AccountId.Get()
+	return *o.AccountId
 }
 
 // GetAccountIdOk returns a tuple with the AccountId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DbtCloudWebhookCredentialsPatch) GetAccountIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AccountId) {
 		return nil, false
 	}
-	return o.AccountId.Get(), o.AccountId.IsSet()
+	return o.AccountId, true
 }
 
 // HasAccountId returns a boolean if a field has been set.
 func (o *DbtCloudWebhookCredentialsPatch) HasAccountId() bool {
-	if o != nil && o.AccountId.IsSet() {
+	if o != nil && !IsNil(o.AccountId) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccountId gets a reference to the given NullableString and assigns it to the AccountId field.
+// SetAccountId gets a reference to the given string and assigns it to the AccountId field.
 func (o *DbtCloudWebhookCredentialsPatch) SetAccountId(v string) {
-	o.AccountId.Set(&v)
+	o.AccountId = &v
 }
 
-// SetAccountIdNil sets the value for AccountId to be an explicit nil
-func (o *DbtCloudWebhookCredentialsPatch) SetAccountIdNil() {
-	o.AccountId.Set(nil)
-}
-
-// UnsetAccountId ensures that no value is present for AccountId, not even an explicit nil
-func (o *DbtCloudWebhookCredentialsPatch) UnsetAccountId() {
-	o.AccountId.Unset()
-}
-
-// GetWebhookId returns the WebhookId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWebhookId returns the WebhookId field value if set, zero value otherwise.
 func (o *DbtCloudWebhookCredentialsPatch) GetWebhookId() string {
-	if o == nil || IsNil(o.WebhookId.Get()) {
+	if o == nil || IsNil(o.WebhookId) {
 		var ret string
 		return ret
 	}
-	return *o.WebhookId.Get()
+	return *o.WebhookId
 }
 
 // GetWebhookIdOk returns a tuple with the WebhookId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DbtCloudWebhookCredentialsPatch) GetWebhookIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WebhookId) {
 		return nil, false
 	}
-	return o.WebhookId.Get(), o.WebhookId.IsSet()
+	return o.WebhookId, true
 }
 
 // HasWebhookId returns a boolean if a field has been set.
 func (o *DbtCloudWebhookCredentialsPatch) HasWebhookId() bool {
-	if o != nil && o.WebhookId.IsSet() {
+	if o != nil && !IsNil(o.WebhookId) {
 		return true
 	}
 
 	return false
 }
 
-// SetWebhookId gets a reference to the given NullableString and assigns it to the WebhookId field.
+// SetWebhookId gets a reference to the given string and assigns it to the WebhookId field.
 func (o *DbtCloudWebhookCredentialsPatch) SetWebhookId(v string) {
-	o.WebhookId.Set(&v)
-}
-
-// SetWebhookIdNil sets the value for WebhookId to be an explicit nil
-func (o *DbtCloudWebhookCredentialsPatch) SetWebhookIdNil() {
-	o.WebhookId.Set(nil)
-}
-
-// UnsetWebhookId ensures that no value is present for WebhookId, not even an explicit nil
-func (o *DbtCloudWebhookCredentialsPatch) UnsetWebhookId() {
-	o.WebhookId.Unset()
+	o.WebhookId = &v
 }
 
 // GetBaseUrl returns the BaseUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -279,11 +257,11 @@ func (o DbtCloudWebhookCredentialsPatch) ToMap() (map[string]interface{}, error)
 	if o.HmacSecret.IsSet() {
 		toSerialize["hmac_secret"] = o.HmacSecret.Get()
 	}
-	if o.AccountId.IsSet() {
-		toSerialize["account_id"] = o.AccountId.Get()
+	if !IsNil(o.AccountId) {
+		toSerialize["account_id"] = o.AccountId
 	}
-	if o.WebhookId.IsSet() {
-		toSerialize["webhook_id"] = o.WebhookId.Get()
+	if !IsNil(o.WebhookId) {
+		toSerialize["webhook_id"] = o.WebhookId
 	}
 	if o.BaseUrl.IsSet() {
 		toSerialize["base_url"] = o.BaseUrl.Get()

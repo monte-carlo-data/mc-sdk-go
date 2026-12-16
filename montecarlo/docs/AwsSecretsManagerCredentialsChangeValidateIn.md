@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **SqlWarehouseId** | Pointer to **NullableString** | Databricks SQL warehouse the connection runs queries on. Required for a &#x60;databricks-sql-warehouse&#x60; or &#x60;databricks-metastore-sql-warehouse&#x60; connection. | [optional] 
 **Catalog** | Pointer to **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Omit it to use the default, &#x60;AwsDataCatalog&#x60; for Athena. | [optional] 
 **Workgroup** | Pointer to **NullableString** | Athena workgroup to run queries in. Only for an &#x60;athena&#x60; connection. Omit it to use the &#x60;primary&#x60; workgroup. | [optional] 
-**AwsSecret** | Pointer to **NullableString** | Name or ARN of the AWS Secrets Manager secret holding the connection&#39;s credentials. | [optional] 
+**AwsSecret** | Pointer to **string** | Name or ARN of the AWS Secrets Manager secret holding the connection&#39;s credentials. | [optional] 
 **AwsRegion** | Pointer to **NullableString** | AWS region of the secret. Omit it to use the deployment&#39;s own region. | [optional] 
 **AssumableRole** | Pointer to **NullableString** | ARN of a role the deployment assumes to read the secret. Omit it to read as itself. | [optional] 
 **ExternalId** | Pointer to **NullableString** | External id the assumed role&#39;s trust policy requires, if it requires one. | [optional] 
@@ -218,16 +218,6 @@ SetAwsSecret sets AwsSecret field to given value.
 
 HasAwsSecret returns a boolean if a field has been set.
 
-### SetAwsSecretNil
-
-`func (o *AwsSecretsManagerCredentialsChangeValidateIn) SetAwsSecretNil(b bool)`
-
- SetAwsSecretNil sets the value for AwsSecret to be an explicit nil
-
-### UnsetAwsSecret
-`func (o *AwsSecretsManagerCredentialsChangeValidateIn) UnsetAwsSecret()`
-
-UnsetAwsSecret ensures that no value is present for AwsSecret, not even an explicit nil
 ### GetAwsRegion
 
 `func (o *AwsSecretsManagerCredentialsChangeValidateIn) GetAwsRegion() string`

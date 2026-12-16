@@ -20,7 +20,7 @@ var _ MappedNullable = &SalesforceCrmCredentialsPatch{}
 // SalesforceCrmCredentialsPatch A change to existing Salesforce CRM credentials.  A field left out is unchanged. A secret set to null is unchanged. `auth_mode` cannot be cleared. A new `auth_mode` drops the fields and the secrets of the old one, so send all of the new mode's fields with it. A field of the other mode, sent or stored, is refused. Clear it with null. Sending an empty body returns the credentials as they are.
 type SalesforceCrmCredentialsPatch struct {
 	// How Monte Carlo signs in. `password` takes `username`, `password` and `security_token`. `oauth_client_credentials` takes `consumer_key`, `consumer_secret` and `domain`.
-	AuthMode NullableSalesforceCrmAuthMode `json:"auth_mode,omitempty"`
+	AuthMode *SalesforceCrmAuthMode `json:"auth_mode,omitempty"`
 	// Salesforce user Monte Carlo signs in as, for `password`.
 	Username NullableString `json:"username,omitempty"`
 	// Password of `username`, for `password`. Stored by Monte Carlo and never returned.
@@ -52,47 +52,36 @@ func NewSalesforceCrmCredentialsPatchWithDefaults() *SalesforceCrmCredentialsPat
 	return &this
 }
 
-// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
 func (o *SalesforceCrmCredentialsPatch) GetAuthMode() SalesforceCrmAuthMode {
-	if o == nil || IsNil(o.AuthMode.Get()) {
+	if o == nil || IsNil(o.AuthMode) {
 		var ret SalesforceCrmAuthMode
 		return ret
 	}
-	return *o.AuthMode.Get()
+	return *o.AuthMode
 }
 
 // GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SalesforceCrmCredentialsPatch) GetAuthModeOk() (*SalesforceCrmAuthMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthMode) {
 		return nil, false
 	}
-	return o.AuthMode.Get(), o.AuthMode.IsSet()
+	return o.AuthMode, true
 }
 
 // HasAuthMode returns a boolean if a field has been set.
 func (o *SalesforceCrmCredentialsPatch) HasAuthMode() bool {
-	if o != nil && o.AuthMode.IsSet() {
+	if o != nil && !IsNil(o.AuthMode) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthMode gets a reference to the given NullableSalesforceCrmAuthMode and assigns it to the AuthMode field.
+// SetAuthMode gets a reference to the given SalesforceCrmAuthMode and assigns it to the AuthMode field.
 func (o *SalesforceCrmCredentialsPatch) SetAuthMode(v SalesforceCrmAuthMode) {
-	o.AuthMode.Set(&v)
-}
-
-// SetAuthModeNil sets the value for AuthMode to be an explicit nil
-func (o *SalesforceCrmCredentialsPatch) SetAuthModeNil() {
-	o.AuthMode.Set(nil)
-}
-
-// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
-func (o *SalesforceCrmCredentialsPatch) UnsetAuthMode() {
-	o.AuthMode.Unset()
+	o.AuthMode = &v
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -363,8 +352,8 @@ func (o SalesforceCrmCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o SalesforceCrmCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.AuthMode.IsSet() {
-		toSerialize["auth_mode"] = o.AuthMode.Get()
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
 	}
 	if o.Username.IsSet() {
 		toSerialize["username"] = o.Username.Get()

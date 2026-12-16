@@ -20,13 +20,13 @@ var _ MappedNullable = &S3CredentialsPatch{}
 // S3CredentialsPatch A change to existing S3 credentials.  A field left out is unchanged. `external_id` set to null is cleared. `bucket`, `prefix` and `assumable_role` cannot be cleared. Sending an empty body returns the credentials as they are.
 type S3CredentialsPatch struct {
 	// ARN of the IAM role in your AWS account that the deployment assumes.
-	AssumableRole NullableString `json:"assumable_role,omitempty" validate:"regexp=^arn:(aws[a-zA-Z-]*)?:iam::\\\\d{12}:role\\/.+$"`
+	AssumableRole *string `json:"assumable_role,omitempty" validate:"regexp=^arn:(aws[a-zA-Z-]*)?:iam::\\\\d{12}:role\\/.+$"`
 	// External id your role's trust policy requires, if it requires one. It is not the deployment's `aws_external_id`.
 	ExternalId NullableString `json:"external_id,omitempty"`
 	// S3 bucket Monte Carlo reads from.
-	Bucket NullableString `json:"bucket,omitempty" validate:"regexp=^[A-Za-z0-9._-]+$"`
+	Bucket *string `json:"bucket,omitempty" validate:"regexp=^[A-Za-z0-9._-]+$"`
 	// Key prefix the objects sit under, such as `emr/prod`. Leave out the bucket, a leading `/` and any `s3://` scheme.
-	Prefix NullableString `json:"prefix,omitempty" validate:"regexp=^([^\\/].*)?$"`
+	Prefix *string `json:"prefix,omitempty" validate:"regexp=^([^\\/].*)?$"`
 }
 
 // NewS3CredentialsPatch instantiates a new S3CredentialsPatch object
@@ -46,47 +46,36 @@ func NewS3CredentialsPatchWithDefaults() *S3CredentialsPatch {
 	return &this
 }
 
-// GetAssumableRole returns the AssumableRole field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAssumableRole returns the AssumableRole field value if set, zero value otherwise.
 func (o *S3CredentialsPatch) GetAssumableRole() string {
-	if o == nil || IsNil(o.AssumableRole.Get()) {
+	if o == nil || IsNil(o.AssumableRole) {
 		var ret string
 		return ret
 	}
-	return *o.AssumableRole.Get()
+	return *o.AssumableRole
 }
 
 // GetAssumableRoleOk returns a tuple with the AssumableRole field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *S3CredentialsPatch) GetAssumableRoleOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AssumableRole) {
 		return nil, false
 	}
-	return o.AssumableRole.Get(), o.AssumableRole.IsSet()
+	return o.AssumableRole, true
 }
 
 // HasAssumableRole returns a boolean if a field has been set.
 func (o *S3CredentialsPatch) HasAssumableRole() bool {
-	if o != nil && o.AssumableRole.IsSet() {
+	if o != nil && !IsNil(o.AssumableRole) {
 		return true
 	}
 
 	return false
 }
 
-// SetAssumableRole gets a reference to the given NullableString and assigns it to the AssumableRole field.
+// SetAssumableRole gets a reference to the given string and assigns it to the AssumableRole field.
 func (o *S3CredentialsPatch) SetAssumableRole(v string) {
-	o.AssumableRole.Set(&v)
-}
-
-// SetAssumableRoleNil sets the value for AssumableRole to be an explicit nil
-func (o *S3CredentialsPatch) SetAssumableRoleNil() {
-	o.AssumableRole.Set(nil)
-}
-
-// UnsetAssumableRole ensures that no value is present for AssumableRole, not even an explicit nil
-func (o *S3CredentialsPatch) UnsetAssumableRole() {
-	o.AssumableRole.Unset()
+	o.AssumableRole = &v
 }
 
 // GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -132,90 +121,68 @@ func (o *S3CredentialsPatch) UnsetExternalId() {
 	o.ExternalId.Unset()
 }
 
-// GetBucket returns the Bucket field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetBucket returns the Bucket field value if set, zero value otherwise.
 func (o *S3CredentialsPatch) GetBucket() string {
-	if o == nil || IsNil(o.Bucket.Get()) {
+	if o == nil || IsNil(o.Bucket) {
 		var ret string
 		return ret
 	}
-	return *o.Bucket.Get()
+	return *o.Bucket
 }
 
 // GetBucketOk returns a tuple with the Bucket field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *S3CredentialsPatch) GetBucketOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Bucket) {
 		return nil, false
 	}
-	return o.Bucket.Get(), o.Bucket.IsSet()
+	return o.Bucket, true
 }
 
 // HasBucket returns a boolean if a field has been set.
 func (o *S3CredentialsPatch) HasBucket() bool {
-	if o != nil && o.Bucket.IsSet() {
+	if o != nil && !IsNil(o.Bucket) {
 		return true
 	}
 
 	return false
 }
 
-// SetBucket gets a reference to the given NullableString and assigns it to the Bucket field.
+// SetBucket gets a reference to the given string and assigns it to the Bucket field.
 func (o *S3CredentialsPatch) SetBucket(v string) {
-	o.Bucket.Set(&v)
+	o.Bucket = &v
 }
 
-// SetBucketNil sets the value for Bucket to be an explicit nil
-func (o *S3CredentialsPatch) SetBucketNil() {
-	o.Bucket.Set(nil)
-}
-
-// UnsetBucket ensures that no value is present for Bucket, not even an explicit nil
-func (o *S3CredentialsPatch) UnsetBucket() {
-	o.Bucket.Unset()
-}
-
-// GetPrefix returns the Prefix field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetPrefix returns the Prefix field value if set, zero value otherwise.
 func (o *S3CredentialsPatch) GetPrefix() string {
-	if o == nil || IsNil(o.Prefix.Get()) {
+	if o == nil || IsNil(o.Prefix) {
 		var ret string
 		return ret
 	}
-	return *o.Prefix.Get()
+	return *o.Prefix
 }
 
 // GetPrefixOk returns a tuple with the Prefix field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *S3CredentialsPatch) GetPrefixOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Prefix) {
 		return nil, false
 	}
-	return o.Prefix.Get(), o.Prefix.IsSet()
+	return o.Prefix, true
 }
 
 // HasPrefix returns a boolean if a field has been set.
 func (o *S3CredentialsPatch) HasPrefix() bool {
-	if o != nil && o.Prefix.IsSet() {
+	if o != nil && !IsNil(o.Prefix) {
 		return true
 	}
 
 	return false
 }
 
-// SetPrefix gets a reference to the given NullableString and assigns it to the Prefix field.
+// SetPrefix gets a reference to the given string and assigns it to the Prefix field.
 func (o *S3CredentialsPatch) SetPrefix(v string) {
-	o.Prefix.Set(&v)
-}
-
-// SetPrefixNil sets the value for Prefix to be an explicit nil
-func (o *S3CredentialsPatch) SetPrefixNil() {
-	o.Prefix.Set(nil)
-}
-
-// UnsetPrefix ensures that no value is present for Prefix, not even an explicit nil
-func (o *S3CredentialsPatch) UnsetPrefix() {
-	o.Prefix.Unset()
+	o.Prefix = &v
 }
 
 func (o S3CredentialsPatch) MarshalJSON() ([]byte, error) {
@@ -228,17 +195,17 @@ func (o S3CredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o S3CredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.AssumableRole.IsSet() {
-		toSerialize["assumable_role"] = o.AssumableRole.Get()
+	if !IsNil(o.AssumableRole) {
+		toSerialize["assumable_role"] = o.AssumableRole
 	}
 	if o.ExternalId.IsSet() {
 		toSerialize["external_id"] = o.ExternalId.Get()
 	}
-	if o.Bucket.IsSet() {
-		toSerialize["bucket"] = o.Bucket.Get()
+	if !IsNil(o.Bucket) {
+		toSerialize["bucket"] = o.Bucket
 	}
-	if o.Prefix.IsSet() {
-		toSerialize["prefix"] = o.Prefix.Get()
+	if !IsNil(o.Prefix) {
+		toSerialize["prefix"] = o.Prefix
 	}
 	return toSerialize, nil
 }

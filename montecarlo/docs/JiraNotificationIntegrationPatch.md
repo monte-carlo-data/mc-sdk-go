@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Names need not be unique. | [optional] 
-**ServerUrl** | Pointer to **NullableString** | The address of your Jira site, such as &#x60;https://acme.atlassian.net&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**AuthType** | Pointer to [**NullableJiraAuthType**](JiraAuthType.md) | How Monte Carlo signs in to Jira. Changing it requires sending &#x60;token&#x60; again. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Names need not be unique. | [optional] 
+**ServerUrl** | Pointer to **string** | The address of your Jira site, such as &#x60;https://acme.atlassian.net&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**AuthType** | Pointer to [**JiraAuthType**](JiraAuthType.md) | How Monte Carlo signs in to Jira. Changing it requires sending &#x60;token&#x60; again. | [optional] 
 **Username** | Pointer to **NullableString** | The Jira user Monte Carlo signs in as, with basic authentication. Changing it requires sending &#x60;token&#x60; again. Basic authentication cannot do without one. | [optional] 
 **Token** | Pointer to **NullableString** | With basic authentication, the user&#39;s API token, or password on Jira Server and Data Center. With token authentication, a personal access token. Sent, it replaces the stored one. Left out or null, the stored one is kept. Stored by Monte Carlo and never returned. | [optional] 
 **DefaultTicketFields** | Pointer to **NullableString** | Values for Jira ticket fields that Monte Carlo fills in on every ticket it creates, as a JSON object keyed by field id. Null clears them. | [optional] 
-**WebhookEnabled** | Pointer to **NullableBool** | Whether Monte Carlo accepts ticket updates from Jira&#39;s webhook. | [optional] 
+**WebhookEnabled** | Pointer to **bool** | Whether Monte Carlo accepts ticket updates from Jira&#39;s webhook. | [optional] 
 **WebhookSecret** | Pointer to **NullableString** | The secret Jira signs its webhook events with. Sent, it replaces the stored one. Left out or null, the stored one is kept. Stored by Monte Carlo and never returned. | [optional] 
 **StatusMappings** | Pointer to **NullableString** | How Jira ticket statuses set alert status, as a JSON array of objects with &#x60;jira_status&#x60;, a list of Jira status names or ids, and &#x60;incident_feedback&#x60;, such as &#x60;FIXED&#x60;. Null clears them. | [optional] 
 
@@ -58,16 +58,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *JiraNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *JiraNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetServerUrl
 
 `func (o *JiraNotificationIntegrationPatch) GetServerUrl() string`
@@ -93,16 +83,6 @@ SetServerUrl sets ServerUrl field to given value.
 
 HasServerUrl returns a boolean if a field has been set.
 
-### SetServerUrlNil
-
-`func (o *JiraNotificationIntegrationPatch) SetServerUrlNil(b bool)`
-
- SetServerUrlNil sets the value for ServerUrl to be an explicit nil
-
-### UnsetServerUrl
-`func (o *JiraNotificationIntegrationPatch) UnsetServerUrl()`
-
-UnsetServerUrl ensures that no value is present for ServerUrl, not even an explicit nil
 ### GetAuthType
 
 `func (o *JiraNotificationIntegrationPatch) GetAuthType() JiraAuthType`
@@ -128,16 +108,6 @@ SetAuthType sets AuthType field to given value.
 
 HasAuthType returns a boolean if a field has been set.
 
-### SetAuthTypeNil
-
-`func (o *JiraNotificationIntegrationPatch) SetAuthTypeNil(b bool)`
-
- SetAuthTypeNil sets the value for AuthType to be an explicit nil
-
-### UnsetAuthType
-`func (o *JiraNotificationIntegrationPatch) UnsetAuthType()`
-
-UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetUsername
 
 `func (o *JiraNotificationIntegrationPatch) GetUsername() string`
@@ -268,16 +238,6 @@ SetWebhookEnabled sets WebhookEnabled field to given value.
 
 HasWebhookEnabled returns a boolean if a field has been set.
 
-### SetWebhookEnabledNil
-
-`func (o *JiraNotificationIntegrationPatch) SetWebhookEnabledNil(b bool)`
-
- SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-
-### UnsetWebhookEnabled
-`func (o *JiraNotificationIntegrationPatch) UnsetWebhookEnabled()`
-
-UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
 ### GetWebhookSecret
 
 `func (o *JiraNotificationIntegrationPatch) GetWebhookSecret() string`

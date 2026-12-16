@@ -20,11 +20,11 @@ var _ MappedNullable = &ServiceNowNotificationIntegrationPatch{}
 // ServiceNowNotificationIntegrationPatch Details to change on a ServiceNow integration. Only what you send is changed.
 type ServiceNowNotificationIntegrationPatch struct {
 	// The integration's name in Monte Carlo. Names need not be unique.
-	Name NullableString `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// Your ServiceNow instance, as in `https://<instance_name>.service-now.com`. Changing it requires sending the credentials' secrets again.
-	InstanceName NullableString `json:"instance_name,omitempty"`
+	InstanceName *string `json:"instance_name,omitempty"`
 	// How Monte Carlo signs in to ServiceNow. Changing it requires sending the secret of the same auth_type.
-	AuthType NullableServiceNowAuthType `json:"auth_type,omitempty"`
+	AuthType *ServiceNowAuthType `json:"auth_type,omitempty"`
 	// The ServiceNow user Monte Carlo signs in as, with `USERNAME_PASSWORD`. Changing it requires sending the secret of the same auth_type. Left out or null, the stored one is kept.
 	Username NullableString `json:"username,omitempty"`
 	// The ServiceNow user's password, with `USERNAME_PASSWORD`. Sent, it replaces the stored credentials. Left out or null, the stored one is kept. Stored by Monte Carlo and never returned.
@@ -40,7 +40,7 @@ type ServiceNowNotificationIntegrationPatch struct {
 	// Values for incident fields that Monte Carlo fills in on every incident it creates, as a JSON object keyed by field name. Null clears them.
 	DefaultIncidentFields NullableString `json:"default_incident_fields,omitempty"`
 	// Whether Monte Carlo accepts incident updates from ServiceNow's webhook.
-	WebhookEnabled NullableBool `json:"webhook_enabled,omitempty"`
+	WebhookEnabled *bool `json:"webhook_enabled,omitempty"`
 	// How ServiceNow incident states set alert status, as a JSON array of objects with `servicenow_incident_state`, a list of state values, and `incident_feedback`, such as `FIXED`. Null clears them.
 	StateMappings NullableString `json:"state_mappings,omitempty"`
 	// How alert statuses set the ServiceNow incident state, as a JSON array of objects with `incident_feedback`, a list of alert statuses, and `servicenow_incident_state`, one state value. Null clears them.
@@ -48,15 +48,15 @@ type ServiceNowNotificationIntegrationPatch struct {
 	// An address for links to incidents, with `{incident_sys_id}` or `{incident_number}` in it. Null links to the incident on the instance. Null clears it.
 	IncidentLinkUrlPattern NullableString `json:"incident_link_url_pattern,omitempty"`
 	// Whether Monte Carlo creates incidents. When false, it creates events that ServiceNow can promote to incidents.
-	CreateIncidents NullableBool `json:"create_incidents,omitempty"`
+	CreateIncidents *bool `json:"create_incidents,omitempty"`
 	// Whether Monte Carlo writes the alert to the incident's `description` field, rather than its comments.
-	SetDescriptionField NullableBool `json:"set_description_field,omitempty"`
+	SetDescriptionField *bool `json:"set_description_field,omitempty"`
 	// Whether the credentials can read the user table. `USERNAME_PASSWORD` needs it.
-	SupportsUserTable NullableBool `json:"supports_user_table,omitempty"`
+	SupportsUserTable *bool `json:"supports_user_table,omitempty"`
 	// Whether the credentials can read the incident table's field definitions.
-	SupportsFetchFields NullableBool `json:"supports_fetch_fields,omitempty"`
+	SupportsFetchFields *bool `json:"supports_fetch_fields,omitempty"`
 	// Whether the credentials can read incidents after creating them.
-	SupportsFetchIncident NullableBool `json:"supports_fetch_incident,omitempty"`
+	SupportsFetchIncident *bool `json:"supports_fetch_incident,omitempty"`
 }
 
 // NewServiceNowNotificationIntegrationPatch instantiates a new ServiceNowNotificationIntegrationPatch object
@@ -76,133 +76,100 @@ func NewServiceNowNotificationIntegrationPatchWithDefaults() *ServiceNowNotifica
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.Name.Get()
+	return *o.Name
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.Name.Get(), o.Name.IsSet()
+	return o.Name, true
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasName() bool {
-	if o != nil && o.Name.IsSet() {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *ServiceNowNotificationIntegrationPatch) SetName(v string) {
-	o.Name.Set(&v)
+	o.Name = &v
 }
 
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetInstanceName returns the InstanceName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetInstanceName returns the InstanceName field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetInstanceName() string {
-	if o == nil || IsNil(o.InstanceName.Get()) {
+	if o == nil || IsNil(o.InstanceName) {
 		var ret string
 		return ret
 	}
-	return *o.InstanceName.Get()
+	return *o.InstanceName
 }
 
 // GetInstanceNameOk returns a tuple with the InstanceName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetInstanceNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.InstanceName) {
 		return nil, false
 	}
-	return o.InstanceName.Get(), o.InstanceName.IsSet()
+	return o.InstanceName, true
 }
 
 // HasInstanceName returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasInstanceName() bool {
-	if o != nil && o.InstanceName.IsSet() {
+	if o != nil && !IsNil(o.InstanceName) {
 		return true
 	}
 
 	return false
 }
 
-// SetInstanceName gets a reference to the given NullableString and assigns it to the InstanceName field.
+// SetInstanceName gets a reference to the given string and assigns it to the InstanceName field.
 func (o *ServiceNowNotificationIntegrationPatch) SetInstanceName(v string) {
-	o.InstanceName.Set(&v)
+	o.InstanceName = &v
 }
 
-// SetInstanceNameNil sets the value for InstanceName to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetInstanceNameNil() {
-	o.InstanceName.Set(nil)
-}
-
-// UnsetInstanceName ensures that no value is present for InstanceName, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetInstanceName() {
-	o.InstanceName.Unset()
-}
-
-// GetAuthType returns the AuthType field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthType returns the AuthType field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetAuthType() ServiceNowAuthType {
-	if o == nil || IsNil(o.AuthType.Get()) {
+	if o == nil || IsNil(o.AuthType) {
 		var ret ServiceNowAuthType
 		return ret
 	}
-	return *o.AuthType.Get()
+	return *o.AuthType
 }
 
 // GetAuthTypeOk returns a tuple with the AuthType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetAuthTypeOk() (*ServiceNowAuthType, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthType) {
 		return nil, false
 	}
-	return o.AuthType.Get(), o.AuthType.IsSet()
+	return o.AuthType, true
 }
 
 // HasAuthType returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasAuthType() bool {
-	if o != nil && o.AuthType.IsSet() {
+	if o != nil && !IsNil(o.AuthType) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthType gets a reference to the given NullableServiceNowAuthType and assigns it to the AuthType field.
+// SetAuthType gets a reference to the given ServiceNowAuthType and assigns it to the AuthType field.
 func (o *ServiceNowNotificationIntegrationPatch) SetAuthType(v ServiceNowAuthType) {
-	o.AuthType.Set(&v)
-}
-
-// SetAuthTypeNil sets the value for AuthType to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetAuthTypeNil() {
-	o.AuthType.Set(nil)
-}
-
-// UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetAuthType() {
-	o.AuthType.Unset()
+	o.AuthType = &v
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -506,47 +473,36 @@ func (o *ServiceNowNotificationIntegrationPatch) UnsetDefaultIncidentFields() {
 	o.DefaultIncidentFields.Unset()
 }
 
-// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetWebhookEnabled() bool {
-	if o == nil || IsNil(o.WebhookEnabled.Get()) {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		var ret bool
 		return ret
 	}
-	return *o.WebhookEnabled.Get()
+	return *o.WebhookEnabled
 }
 
 // GetWebhookEnabledOk returns a tuple with the WebhookEnabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetWebhookEnabledOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		return nil, false
 	}
-	return o.WebhookEnabled.Get(), o.WebhookEnabled.IsSet()
+	return o.WebhookEnabled, true
 }
 
 // HasWebhookEnabled returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasWebhookEnabled() bool {
-	if o != nil && o.WebhookEnabled.IsSet() {
+	if o != nil && !IsNil(o.WebhookEnabled) {
 		return true
 	}
 
 	return false
 }
 
-// SetWebhookEnabled gets a reference to the given NullableBool and assigns it to the WebhookEnabled field.
+// SetWebhookEnabled gets a reference to the given bool and assigns it to the WebhookEnabled field.
 func (o *ServiceNowNotificationIntegrationPatch) SetWebhookEnabled(v bool) {
-	o.WebhookEnabled.Set(&v)
-}
-
-// SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetWebhookEnabledNil() {
-	o.WebhookEnabled.Set(nil)
-}
-
-// UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetWebhookEnabled() {
-	o.WebhookEnabled.Unset()
+	o.WebhookEnabled = &v
 }
 
 // GetStateMappings returns the StateMappings field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -678,219 +634,164 @@ func (o *ServiceNowNotificationIntegrationPatch) UnsetIncidentLinkUrlPattern() {
 	o.IncidentLinkUrlPattern.Unset()
 }
 
-// GetCreateIncidents returns the CreateIncidents field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetCreateIncidents returns the CreateIncidents field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetCreateIncidents() bool {
-	if o == nil || IsNil(o.CreateIncidents.Get()) {
+	if o == nil || IsNil(o.CreateIncidents) {
 		var ret bool
 		return ret
 	}
-	return *o.CreateIncidents.Get()
+	return *o.CreateIncidents
 }
 
 // GetCreateIncidentsOk returns a tuple with the CreateIncidents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetCreateIncidentsOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.CreateIncidents) {
 		return nil, false
 	}
-	return o.CreateIncidents.Get(), o.CreateIncidents.IsSet()
+	return o.CreateIncidents, true
 }
 
 // HasCreateIncidents returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasCreateIncidents() bool {
-	if o != nil && o.CreateIncidents.IsSet() {
+	if o != nil && !IsNil(o.CreateIncidents) {
 		return true
 	}
 
 	return false
 }
 
-// SetCreateIncidents gets a reference to the given NullableBool and assigns it to the CreateIncidents field.
+// SetCreateIncidents gets a reference to the given bool and assigns it to the CreateIncidents field.
 func (o *ServiceNowNotificationIntegrationPatch) SetCreateIncidents(v bool) {
-	o.CreateIncidents.Set(&v)
+	o.CreateIncidents = &v
 }
 
-// SetCreateIncidentsNil sets the value for CreateIncidents to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetCreateIncidentsNil() {
-	o.CreateIncidents.Set(nil)
-}
-
-// UnsetCreateIncidents ensures that no value is present for CreateIncidents, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetCreateIncidents() {
-	o.CreateIncidents.Unset()
-}
-
-// GetSetDescriptionField returns the SetDescriptionField field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSetDescriptionField returns the SetDescriptionField field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetSetDescriptionField() bool {
-	if o == nil || IsNil(o.SetDescriptionField.Get()) {
+	if o == nil || IsNil(o.SetDescriptionField) {
 		var ret bool
 		return ret
 	}
-	return *o.SetDescriptionField.Get()
+	return *o.SetDescriptionField
 }
 
 // GetSetDescriptionFieldOk returns a tuple with the SetDescriptionField field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetSetDescriptionFieldOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SetDescriptionField) {
 		return nil, false
 	}
-	return o.SetDescriptionField.Get(), o.SetDescriptionField.IsSet()
+	return o.SetDescriptionField, true
 }
 
 // HasSetDescriptionField returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasSetDescriptionField() bool {
-	if o != nil && o.SetDescriptionField.IsSet() {
+	if o != nil && !IsNil(o.SetDescriptionField) {
 		return true
 	}
 
 	return false
 }
 
-// SetSetDescriptionField gets a reference to the given NullableBool and assigns it to the SetDescriptionField field.
+// SetSetDescriptionField gets a reference to the given bool and assigns it to the SetDescriptionField field.
 func (o *ServiceNowNotificationIntegrationPatch) SetSetDescriptionField(v bool) {
-	o.SetDescriptionField.Set(&v)
+	o.SetDescriptionField = &v
 }
 
-// SetSetDescriptionFieldNil sets the value for SetDescriptionField to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetSetDescriptionFieldNil() {
-	o.SetDescriptionField.Set(nil)
-}
-
-// UnsetSetDescriptionField ensures that no value is present for SetDescriptionField, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetSetDescriptionField() {
-	o.SetDescriptionField.Unset()
-}
-
-// GetSupportsUserTable returns the SupportsUserTable field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSupportsUserTable returns the SupportsUserTable field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetSupportsUserTable() bool {
-	if o == nil || IsNil(o.SupportsUserTable.Get()) {
+	if o == nil || IsNil(o.SupportsUserTable) {
 		var ret bool
 		return ret
 	}
-	return *o.SupportsUserTable.Get()
+	return *o.SupportsUserTable
 }
 
 // GetSupportsUserTableOk returns a tuple with the SupportsUserTable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetSupportsUserTableOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SupportsUserTable) {
 		return nil, false
 	}
-	return o.SupportsUserTable.Get(), o.SupportsUserTable.IsSet()
+	return o.SupportsUserTable, true
 }
 
 // HasSupportsUserTable returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasSupportsUserTable() bool {
-	if o != nil && o.SupportsUserTable.IsSet() {
+	if o != nil && !IsNil(o.SupportsUserTable) {
 		return true
 	}
 
 	return false
 }
 
-// SetSupportsUserTable gets a reference to the given NullableBool and assigns it to the SupportsUserTable field.
+// SetSupportsUserTable gets a reference to the given bool and assigns it to the SupportsUserTable field.
 func (o *ServiceNowNotificationIntegrationPatch) SetSupportsUserTable(v bool) {
-	o.SupportsUserTable.Set(&v)
+	o.SupportsUserTable = &v
 }
 
-// SetSupportsUserTableNil sets the value for SupportsUserTable to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetSupportsUserTableNil() {
-	o.SupportsUserTable.Set(nil)
-}
-
-// UnsetSupportsUserTable ensures that no value is present for SupportsUserTable, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetSupportsUserTable() {
-	o.SupportsUserTable.Unset()
-}
-
-// GetSupportsFetchFields returns the SupportsFetchFields field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSupportsFetchFields returns the SupportsFetchFields field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetSupportsFetchFields() bool {
-	if o == nil || IsNil(o.SupportsFetchFields.Get()) {
+	if o == nil || IsNil(o.SupportsFetchFields) {
 		var ret bool
 		return ret
 	}
-	return *o.SupportsFetchFields.Get()
+	return *o.SupportsFetchFields
 }
 
 // GetSupportsFetchFieldsOk returns a tuple with the SupportsFetchFields field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetSupportsFetchFieldsOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SupportsFetchFields) {
 		return nil, false
 	}
-	return o.SupportsFetchFields.Get(), o.SupportsFetchFields.IsSet()
+	return o.SupportsFetchFields, true
 }
 
 // HasSupportsFetchFields returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasSupportsFetchFields() bool {
-	if o != nil && o.SupportsFetchFields.IsSet() {
+	if o != nil && !IsNil(o.SupportsFetchFields) {
 		return true
 	}
 
 	return false
 }
 
-// SetSupportsFetchFields gets a reference to the given NullableBool and assigns it to the SupportsFetchFields field.
+// SetSupportsFetchFields gets a reference to the given bool and assigns it to the SupportsFetchFields field.
 func (o *ServiceNowNotificationIntegrationPatch) SetSupportsFetchFields(v bool) {
-	o.SupportsFetchFields.Set(&v)
+	o.SupportsFetchFields = &v
 }
 
-// SetSupportsFetchFieldsNil sets the value for SupportsFetchFields to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetSupportsFetchFieldsNil() {
-	o.SupportsFetchFields.Set(nil)
-}
-
-// UnsetSupportsFetchFields ensures that no value is present for SupportsFetchFields, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetSupportsFetchFields() {
-	o.SupportsFetchFields.Unset()
-}
-
-// GetSupportsFetchIncident returns the SupportsFetchIncident field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSupportsFetchIncident returns the SupportsFetchIncident field value if set, zero value otherwise.
 func (o *ServiceNowNotificationIntegrationPatch) GetSupportsFetchIncident() bool {
-	if o == nil || IsNil(o.SupportsFetchIncident.Get()) {
+	if o == nil || IsNil(o.SupportsFetchIncident) {
 		var ret bool
 		return ret
 	}
-	return *o.SupportsFetchIncident.Get()
+	return *o.SupportsFetchIncident
 }
 
 // GetSupportsFetchIncidentOk returns a tuple with the SupportsFetchIncident field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceNowNotificationIntegrationPatch) GetSupportsFetchIncidentOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SupportsFetchIncident) {
 		return nil, false
 	}
-	return o.SupportsFetchIncident.Get(), o.SupportsFetchIncident.IsSet()
+	return o.SupportsFetchIncident, true
 }
 
 // HasSupportsFetchIncident returns a boolean if a field has been set.
 func (o *ServiceNowNotificationIntegrationPatch) HasSupportsFetchIncident() bool {
-	if o != nil && o.SupportsFetchIncident.IsSet() {
+	if o != nil && !IsNil(o.SupportsFetchIncident) {
 		return true
 	}
 
 	return false
 }
 
-// SetSupportsFetchIncident gets a reference to the given NullableBool and assigns it to the SupportsFetchIncident field.
+// SetSupportsFetchIncident gets a reference to the given bool and assigns it to the SupportsFetchIncident field.
 func (o *ServiceNowNotificationIntegrationPatch) SetSupportsFetchIncident(v bool) {
-	o.SupportsFetchIncident.Set(&v)
-}
-
-// SetSupportsFetchIncidentNil sets the value for SupportsFetchIncident to be an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) SetSupportsFetchIncidentNil() {
-	o.SupportsFetchIncident.Set(nil)
-}
-
-// UnsetSupportsFetchIncident ensures that no value is present for SupportsFetchIncident, not even an explicit nil
-func (o *ServiceNowNotificationIntegrationPatch) UnsetSupportsFetchIncident() {
-	o.SupportsFetchIncident.Unset()
+	o.SupportsFetchIncident = &v
 }
 
 func (o ServiceNowNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
@@ -903,14 +804,14 @@ func (o ServiceNowNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
 
 func (o ServiceNowNotificationIntegrationPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
-	if o.InstanceName.IsSet() {
-		toSerialize["instance_name"] = o.InstanceName.Get()
+	if !IsNil(o.InstanceName) {
+		toSerialize["instance_name"] = o.InstanceName
 	}
-	if o.AuthType.IsSet() {
-		toSerialize["auth_type"] = o.AuthType.Get()
+	if !IsNil(o.AuthType) {
+		toSerialize["auth_type"] = o.AuthType
 	}
 	if o.Username.IsSet() {
 		toSerialize["username"] = o.Username.Get()
@@ -933,8 +834,8 @@ func (o ServiceNowNotificationIntegrationPatch) ToMap() (map[string]interface{},
 	if o.DefaultIncidentFields.IsSet() {
 		toSerialize["default_incident_fields"] = o.DefaultIncidentFields.Get()
 	}
-	if o.WebhookEnabled.IsSet() {
-		toSerialize["webhook_enabled"] = o.WebhookEnabled.Get()
+	if !IsNil(o.WebhookEnabled) {
+		toSerialize["webhook_enabled"] = o.WebhookEnabled
 	}
 	if o.StateMappings.IsSet() {
 		toSerialize["state_mappings"] = o.StateMappings.Get()
@@ -945,20 +846,20 @@ func (o ServiceNowNotificationIntegrationPatch) ToMap() (map[string]interface{},
 	if o.IncidentLinkUrlPattern.IsSet() {
 		toSerialize["incident_link_url_pattern"] = o.IncidentLinkUrlPattern.Get()
 	}
-	if o.CreateIncidents.IsSet() {
-		toSerialize["create_incidents"] = o.CreateIncidents.Get()
+	if !IsNil(o.CreateIncidents) {
+		toSerialize["create_incidents"] = o.CreateIncidents
 	}
-	if o.SetDescriptionField.IsSet() {
-		toSerialize["set_description_field"] = o.SetDescriptionField.Get()
+	if !IsNil(o.SetDescriptionField) {
+		toSerialize["set_description_field"] = o.SetDescriptionField
 	}
-	if o.SupportsUserTable.IsSet() {
-		toSerialize["supports_user_table"] = o.SupportsUserTable.Get()
+	if !IsNil(o.SupportsUserTable) {
+		toSerialize["supports_user_table"] = o.SupportsUserTable
 	}
-	if o.SupportsFetchFields.IsSet() {
-		toSerialize["supports_fetch_fields"] = o.SupportsFetchFields.Get()
+	if !IsNil(o.SupportsFetchFields) {
+		toSerialize["supports_fetch_fields"] = o.SupportsFetchFields
 	}
-	if o.SupportsFetchIncident.IsSet() {
-		toSerialize["supports_fetch_incident"] = o.SupportsFetchIncident.Get()
+	if !IsNil(o.SupportsFetchIncident) {
+		toSerialize["supports_fetch_incident"] = o.SupportsFetchIncident
 	}
 	return toSerialize, nil
 }

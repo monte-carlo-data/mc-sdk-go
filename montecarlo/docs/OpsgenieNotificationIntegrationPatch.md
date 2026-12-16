@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **NullableString** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**Name** | Pointer to **string** | The integration&#39;s name in Monte Carlo. Left out, the name is kept. It can&#39;t be cleared: null answers 422. | [optional] 
 **ApiKey** | Pointer to **NullableString** | A new API key, which replaces the stored one. Notification channels that use the integration send with the new key. Left out or null, the stored key is kept. Never returned. | [optional] 
-**Region** | Pointer to [**NullableOpsgenieRegion**](OpsgenieRegion.md) | A new Opsgenie region. Changing it requires sending &#x60;api_key&#x60; too, so the stored key is never sent to another region. Left out, the region is kept. It can&#39;t be cleared: null answers 422. | [optional] 
-**WebhookEnabled** | Pointer to **NullableBool** | Whether Monte Carlo applies alert updates that Opsgenie sends to &#x60;webhook_url&#x60;. Left out, the setting is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**Region** | Pointer to [**OpsgenieRegion**](OpsgenieRegion.md) | A new Opsgenie region. Changing it requires sending &#x60;api_key&#x60; too, so the stored key is never sent to another region. Left out, the region is kept. It can&#39;t be cleared: null answers 422. | [optional] 
+**WebhookEnabled** | Pointer to **bool** | Whether Monte Carlo applies alert updates that Opsgenie sends to &#x60;webhook_url&#x60;. Left out, the setting is kept. It can&#39;t be cleared: null answers 422. | [optional] 
 **WebhookSecretName** | Pointer to **NullableString** | A new header for the webhook secret. Left out, it is kept. Null clears it and the stored webhook secret, and answers 422 when sent with a new &#x60;webhook_secret&#x60;. | [optional] 
 **WebhookSecret** | Pointer to **NullableString** | A new webhook secret, which replaces the stored one. It requires a &#x60;webhook_secret_name&#x60;, sent or stored. Printable ASCII with no spaces. Left out or null, the stored secret is kept. Never returned. | [optional] 
 
@@ -55,16 +55,6 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### SetNameNil
-
-`func (o *OpsgenieNotificationIntegrationPatch) SetNameNil(b bool)`
-
- SetNameNil sets the value for Name to be an explicit nil
-
-### UnsetName
-`func (o *OpsgenieNotificationIntegrationPatch) UnsetName()`
-
-UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetApiKey
 
 `func (o *OpsgenieNotificationIntegrationPatch) GetApiKey() string`
@@ -125,16 +115,6 @@ SetRegion sets Region field to given value.
 
 HasRegion returns a boolean if a field has been set.
 
-### SetRegionNil
-
-`func (o *OpsgenieNotificationIntegrationPatch) SetRegionNil(b bool)`
-
- SetRegionNil sets the value for Region to be an explicit nil
-
-### UnsetRegion
-`func (o *OpsgenieNotificationIntegrationPatch) UnsetRegion()`
-
-UnsetRegion ensures that no value is present for Region, not even an explicit nil
 ### GetWebhookEnabled
 
 `func (o *OpsgenieNotificationIntegrationPatch) GetWebhookEnabled() bool`
@@ -160,16 +140,6 @@ SetWebhookEnabled sets WebhookEnabled field to given value.
 
 HasWebhookEnabled returns a boolean if a field has been set.
 
-### SetWebhookEnabledNil
-
-`func (o *OpsgenieNotificationIntegrationPatch) SetWebhookEnabledNil(b bool)`
-
- SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-
-### UnsetWebhookEnabled
-`func (o *OpsgenieNotificationIntegrationPatch) UnsetWebhookEnabled()`
-
-UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
 ### GetWebhookSecretName
 
 `func (o *OpsgenieNotificationIntegrationPatch) GetWebhookSecretName() string`

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**ProjectId** | Pointer to **NullableString** | Google Cloud project that holds the Dataform repositories. | [optional] 
+**ProjectId** | Pointer to **string** | Google Cloud project that holds the Dataform repositories. | [optional] 
 **Locations** | Pointer to **[]string** | Google Cloud regions to read Dataform repositories in, such as us-central1. | [optional] 
 **ServiceAccountKey** | Pointer to **NullableString** | The service account&#39;s JSON key file, as its text. It needs Dataform API access. Stored by Monte Carlo and never returned. | [optional] 
 
@@ -73,16 +73,6 @@ SetProjectId sets ProjectId field to given value.
 
 HasProjectId returns a boolean if a field has been set.
 
-### SetProjectIdNil
-
-`func (o *GcpDataformCredentialsChangeValidateIn) SetProjectIdNil(b bool)`
-
- SetProjectIdNil sets the value for ProjectId to be an explicit nil
-
-### UnsetProjectId
-`func (o *GcpDataformCredentialsChangeValidateIn) UnsetProjectId()`
-
-UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetLocations
 
 `func (o *GcpDataformCredentialsChangeValidateIn) GetLocations() []string`
@@ -108,16 +98,6 @@ SetLocations sets Locations field to given value.
 
 HasLocations returns a boolean if a field has been set.
 
-### SetLocationsNil
-
-`func (o *GcpDataformCredentialsChangeValidateIn) SetLocationsNil(b bool)`
-
- SetLocationsNil sets the value for Locations to be an explicit nil
-
-### UnsetLocations
-`func (o *GcpDataformCredentialsChangeValidateIn) UnsetLocations()`
-
-UnsetLocations ensures that no value is present for Locations, not even an explicit nil
 ### GetServiceAccountKey
 
 `func (o *GcpDataformCredentialsChangeValidateIn) GetServiceAccountKey() string`

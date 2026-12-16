@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **SqlWarehouseId** | Pointer to **NullableString** | Databricks SQL warehouse the connection runs queries on. Required for a &#x60;databricks-sql-warehouse&#x60; or &#x60;databricks-metastore-sql-warehouse&#x60; connection. | [optional] 
 **Catalog** | Pointer to **NullableString** | Data catalog to query, for an &#x60;athena&#x60; or &#x60;presto&#x60; connection. Omit it to use the default, &#x60;AwsDataCatalog&#x60; for Athena. | [optional] 
 **Workgroup** | Pointer to **NullableString** | Athena workgroup to run queries in. Only for an &#x60;athena&#x60; connection. Omit it to use the &#x60;primary&#x60; workgroup. | [optional] 
-**EnvVarName** | Pointer to **NullableString** | Name of the environment variable on the deployment that holds the connection&#39;s credentials. Must start with &#x60;MCD_&#x60;. | [optional] 
+**EnvVarName** | Pointer to **string** | Name of the environment variable on the deployment that holds the connection&#39;s credentials. Must start with &#x60;MCD_&#x60;. | [optional] 
 **KmsKeyId** | Pointer to **NullableString** | AWS KMS key the variable&#39;s value is encrypted with. Omit it for a value stored in the clear. | [optional] 
 
 ## Methods
@@ -195,16 +195,6 @@ SetEnvVarName sets EnvVarName field to given value.
 
 HasEnvVarName returns a boolean if a field has been set.
 
-### SetEnvVarNameNil
-
-`func (o *EnvVarCredentialsPatch) SetEnvVarNameNil(b bool)`
-
- SetEnvVarNameNil sets the value for EnvVarName to be an explicit nil
-
-### UnsetEnvVarName
-`func (o *EnvVarCredentialsPatch) UnsetEnvVarName()`
-
-UnsetEnvVarName ensures that no value is present for EnvVarName, not even an explicit nil
 ### GetKmsKeyId
 
 `func (o *EnvVarCredentialsPatch) GetKmsKeyId() string`

@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Password** | Pointer to **NullableString** | Password of &#x60;username&#x60;. Send this, a personal access token, or a connected app. Stored by Monte Carlo and never returned. | [optional] 
 **TokenValue** | Pointer to **NullableString** | Secret of the personal access token in &#x60;token_name&#x60;. Stored by Monte Carlo and never returned. | [optional] 
 **ConnectedAppSecretValue** | Pointer to **NullableString** | Value of the connected app&#39;s secret in &#x60;connected_app_secret_id&#x60;. Stored by Monte Carlo and never returned. | [optional] 
-**ServerName** | Pointer to **NullableString** | URL of the Tableau server, starting with https:// or http://. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**ServerName** | Pointer to **string** | URL of the Tableau server, starting with https:// or http://. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 
 ## Methods
 
@@ -395,16 +395,6 @@ SetServerName sets ServerName field to given value.
 
 HasServerName returns a boolean if a field has been set.
 
-### SetServerNameNil
-
-`func (o *TableauCredentialsChangeValidateIn) SetServerNameNil(b bool)`
-
- SetServerNameNil sets the value for ServerName to be an explicit nil
-
-### UnsetServerName
-`func (o *TableauCredentialsChangeValidateIn) UnsetServerName()`
-
-UnsetServerName ensures that no value is present for ServerName, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -24,7 +24,7 @@ type SalesforceCrmCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// How Monte Carlo signs in. `password` takes `username`, `password` and `security_token`. `oauth_client_credentials` takes `consumer_key`, `consumer_secret` and `domain`.
-	AuthMode NullableSalesforceCrmAuthMode `json:"auth_mode,omitempty"`
+	AuthMode *SalesforceCrmAuthMode `json:"auth_mode,omitempty"`
 	// Salesforce user Monte Carlo signs in as, for `password`.
 	Username NullableString `json:"username,omitempty"`
 	// Password of `username`, for `password`. Stored by Monte Carlo and never returned.
@@ -83,47 +83,36 @@ func (o *SalesforceCrmCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
 }
 
-// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
 func (o *SalesforceCrmCredentialsChangeValidateIn) GetAuthMode() SalesforceCrmAuthMode {
-	if o == nil || IsNil(o.AuthMode.Get()) {
+	if o == nil || IsNil(o.AuthMode) {
 		var ret SalesforceCrmAuthMode
 		return ret
 	}
-	return *o.AuthMode.Get()
+	return *o.AuthMode
 }
 
 // GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SalesforceCrmCredentialsChangeValidateIn) GetAuthModeOk() (*SalesforceCrmAuthMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthMode) {
 		return nil, false
 	}
-	return o.AuthMode.Get(), o.AuthMode.IsSet()
+	return o.AuthMode, true
 }
 
 // HasAuthMode returns a boolean if a field has been set.
 func (o *SalesforceCrmCredentialsChangeValidateIn) HasAuthMode() bool {
-	if o != nil && o.AuthMode.IsSet() {
+	if o != nil && !IsNil(o.AuthMode) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthMode gets a reference to the given NullableSalesforceCrmAuthMode and assigns it to the AuthMode field.
+// SetAuthMode gets a reference to the given SalesforceCrmAuthMode and assigns it to the AuthMode field.
 func (o *SalesforceCrmCredentialsChangeValidateIn) SetAuthMode(v SalesforceCrmAuthMode) {
-	o.AuthMode.Set(&v)
-}
-
-// SetAuthModeNil sets the value for AuthMode to be an explicit nil
-func (o *SalesforceCrmCredentialsChangeValidateIn) SetAuthModeNil() {
-	o.AuthMode.Set(nil)
-}
-
-// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
-func (o *SalesforceCrmCredentialsChangeValidateIn) UnsetAuthMode() {
-	o.AuthMode.Unset()
+	o.AuthMode = &v
 }
 
 // GetUsername returns the Username field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -395,8 +384,8 @@ func (o SalesforceCrmCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) 
 func (o SalesforceCrmCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.AuthMode.IsSet() {
-		toSerialize["auth_mode"] = o.AuthMode.Get()
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
 	}
 	if o.Username.IsSet() {
 		toSerialize["username"] = o.Username.Get()

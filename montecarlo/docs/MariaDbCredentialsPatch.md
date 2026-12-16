@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Host** | Pointer to **NullableString** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port the database listens on. | [optional] 
+**Host** | Pointer to **string** | Hostname of the database endpoint. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Port** | Pointer to **int32** | Port the database listens on. | [optional] 
 **DbName** | Pointer to **NullableString** | Database to connect to. | [optional] 
-**User** | Pointer to **NullableString** | Database user Monte Carlo logs in as. | [optional] 
+**User** | Pointer to **string** | Database user Monte Carlo logs in as. | [optional] 
 **Password** | Pointer to **NullableString** | New password of the database user. | [optional] 
 
 ## Methods
@@ -54,16 +54,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *MariaDbCredentialsPatch) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *MariaDbCredentialsPatch) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *MariaDbCredentialsPatch) GetPort() int32`
@@ -89,16 +79,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *MariaDbCredentialsPatch) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *MariaDbCredentialsPatch) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetDbName
 
 `func (o *MariaDbCredentialsPatch) GetDbName() string`
@@ -159,16 +139,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *MariaDbCredentialsPatch) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *MariaDbCredentialsPatch) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPassword
 
 `func (o *MariaDbCredentialsPatch) GetPassword() string`

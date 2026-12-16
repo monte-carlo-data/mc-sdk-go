@@ -20,7 +20,7 @@ var _ MappedNullable = &MotherDuckCredentialsPatch{}
 // MotherDuckCredentialsPatch A change to existing MotherDuck credentials.  A field left out is unchanged. `token` set to null is unchanged. `db_name` cannot be cleared. Sending an empty body returns the credentials as they are.
 type MotherDuckCredentialsPatch struct {
 	// MotherDuck database to connect to.
-	DbName NullableString `json:"db_name,omitempty"`
+	DbName *string `json:"db_name,omitempty"`
 	// New access token.
 	Token NullableString `json:"token,omitempty"`
 }
@@ -42,47 +42,36 @@ func NewMotherDuckCredentialsPatchWithDefaults() *MotherDuckCredentialsPatch {
 	return &this
 }
 
-// GetDbName returns the DbName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDbName returns the DbName field value if set, zero value otherwise.
 func (o *MotherDuckCredentialsPatch) GetDbName() string {
-	if o == nil || IsNil(o.DbName.Get()) {
+	if o == nil || IsNil(o.DbName) {
 		var ret string
 		return ret
 	}
-	return *o.DbName.Get()
+	return *o.DbName
 }
 
 // GetDbNameOk returns a tuple with the DbName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MotherDuckCredentialsPatch) GetDbNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.DbName) {
 		return nil, false
 	}
-	return o.DbName.Get(), o.DbName.IsSet()
+	return o.DbName, true
 }
 
 // HasDbName returns a boolean if a field has been set.
 func (o *MotherDuckCredentialsPatch) HasDbName() bool {
-	if o != nil && o.DbName.IsSet() {
+	if o != nil && !IsNil(o.DbName) {
 		return true
 	}
 
 	return false
 }
 
-// SetDbName gets a reference to the given NullableString and assigns it to the DbName field.
+// SetDbName gets a reference to the given string and assigns it to the DbName field.
 func (o *MotherDuckCredentialsPatch) SetDbName(v string) {
-	o.DbName.Set(&v)
-}
-
-// SetDbNameNil sets the value for DbName to be an explicit nil
-func (o *MotherDuckCredentialsPatch) SetDbNameNil() {
-	o.DbName.Set(nil)
-}
-
-// UnsetDbName ensures that no value is present for DbName, not even an explicit nil
-func (o *MotherDuckCredentialsPatch) UnsetDbName() {
-	o.DbName.Unset()
+	o.DbName = &v
 }
 
 // GetToken returns the Token field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -138,8 +127,8 @@ func (o MotherDuckCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o MotherDuckCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.DbName.IsSet() {
-		toSerialize["db_name"] = o.DbName.Get()
+	if !IsNil(o.DbName) {
+		toSerialize["db_name"] = o.DbName
 	}
 	if o.Token.IsSet() {
 		toSerialize["token"] = o.Token.Get()

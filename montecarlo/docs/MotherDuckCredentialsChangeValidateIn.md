@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**DbName** | Pointer to **NullableString** | MotherDuck database to connect to. | [optional] 
+**DbName** | Pointer to **string** | MotherDuck database to connect to. | [optional] 
 **Token** | Pointer to **NullableString** | New access token. | [optional] 
 
 ## Methods
@@ -72,16 +72,6 @@ SetDbName sets DbName field to given value.
 
 HasDbName returns a boolean if a field has been set.
 
-### SetDbNameNil
-
-`func (o *MotherDuckCredentialsChangeValidateIn) SetDbNameNil(b bool)`
-
- SetDbNameNil sets the value for DbName to be an explicit nil
-
-### UnsetDbName
-`func (o *MotherDuckCredentialsChangeValidateIn) UnsetDbName()`
-
-UnsetDbName ensures that no value is present for DbName, not even an explicit nil
 ### GetToken
 
 `func (o *MotherDuckCredentialsChangeValidateIn) GetToken() string`

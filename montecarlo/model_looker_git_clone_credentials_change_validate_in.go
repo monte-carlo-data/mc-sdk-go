@@ -34,7 +34,7 @@ type LookerGitCloneCredentialsChangeValidateIn struct {
 	// Private key for an SSH clone, as PEM text including its BEGIN and END lines. Send this or `username` and `token`. Stored by Monte Carlo and never returned.
 	SshKey NullableString `json:"ssh_key,omitempty"`
 	// Clone URL of the LookML repository, over HTTPS or SSH. Changing it requires sending the credentials' secrets again.
-	RepoUrl NullableString `json:"repo_url,omitempty"`
+	RepoUrl *string `json:"repo_url,omitempty"`
 }
 
 type _LookerGitCloneCredentialsChangeValidateIn LookerGitCloneCredentialsChangeValidateIn
@@ -296,47 +296,36 @@ func (o *LookerGitCloneCredentialsChangeValidateIn) UnsetSshKey() {
 	o.SshKey.Unset()
 }
 
-// GetRepoUrl returns the RepoUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetRepoUrl returns the RepoUrl field value if set, zero value otherwise.
 func (o *LookerGitCloneCredentialsChangeValidateIn) GetRepoUrl() string {
-	if o == nil || IsNil(o.RepoUrl.Get()) {
+	if o == nil || IsNil(o.RepoUrl) {
 		var ret string
 		return ret
 	}
-	return *o.RepoUrl.Get()
+	return *o.RepoUrl
 }
 
 // GetRepoUrlOk returns a tuple with the RepoUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *LookerGitCloneCredentialsChangeValidateIn) GetRepoUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RepoUrl) {
 		return nil, false
 	}
-	return o.RepoUrl.Get(), o.RepoUrl.IsSet()
+	return o.RepoUrl, true
 }
 
 // HasRepoUrl returns a boolean if a field has been set.
 func (o *LookerGitCloneCredentialsChangeValidateIn) HasRepoUrl() bool {
-	if o != nil && o.RepoUrl.IsSet() {
+	if o != nil && !IsNil(o.RepoUrl) {
 		return true
 	}
 
 	return false
 }
 
-// SetRepoUrl gets a reference to the given NullableString and assigns it to the RepoUrl field.
+// SetRepoUrl gets a reference to the given string and assigns it to the RepoUrl field.
 func (o *LookerGitCloneCredentialsChangeValidateIn) SetRepoUrl(v string) {
-	o.RepoUrl.Set(&v)
-}
-
-// SetRepoUrlNil sets the value for RepoUrl to be an explicit nil
-func (o *LookerGitCloneCredentialsChangeValidateIn) SetRepoUrlNil() {
-	o.RepoUrl.Set(nil)
-}
-
-// UnsetRepoUrl ensures that no value is present for RepoUrl, not even an explicit nil
-func (o *LookerGitCloneCredentialsChangeValidateIn) UnsetRepoUrl() {
-	o.RepoUrl.Unset()
+	o.RepoUrl = &v
 }
 
 func (o LookerGitCloneCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
@@ -365,8 +354,8 @@ func (o LookerGitCloneCredentialsChangeValidateIn) ToMap() (map[string]interface
 	if o.SshKey.IsSet() {
 		toSerialize["ssh_key"] = o.SshKey.Get()
 	}
-	if o.RepoUrl.IsSet() {
-		toSerialize["repo_url"] = o.RepoUrl.Get()
+	if !IsNil(o.RepoUrl) {
+		toSerialize["repo_url"] = o.RepoUrl
 	}
 	return toSerialize, nil
 }

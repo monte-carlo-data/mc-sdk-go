@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Account** | Pointer to **NullableString** | New Snowflake account identifier, without the &#x60;.snowflakecomputing.com&#x60; suffix. Letters, digits, &#x60;_&#x60;, &#x60;.&#x60; and &#x60;-&#x60; only. | [optional] 
-**User** | Pointer to **NullableString** | New Snowflake user. | [optional] 
+**Account** | Pointer to **string** | New Snowflake account identifier, without the &#x60;.snowflakecomputing.com&#x60; suffix. Letters, digits, &#x60;_&#x60;, &#x60;.&#x60; and &#x60;-&#x60; only. | [optional] 
+**User** | Pointer to **string** | New Snowflake user. | [optional] 
 **PrivateKey** | Pointer to **NullableString** | New private key, as PEM text. Replaces the stored key and its passphrase; send &#x60;private_key_passphrase&#x60; in the same request if the new key has one. | [optional] 
 **PrivateKeyPassphrase** | Pointer to **NullableString** | Passphrase of the new private key. Only accepted together with &#x60;private_key&#x60;. | [optional] 
 **Warehouse** | Pointer to **NullableString** | New Snowflake virtual warehouse. An explicit null clears it; queries then run in the user&#39;s default. | [optional] 
@@ -54,16 +54,6 @@ SetAccount sets Account field to given value.
 
 HasAccount returns a boolean if a field has been set.
 
-### SetAccountNil
-
-`func (o *SnowflakeCredentialsPatch) SetAccountNil(b bool)`
-
- SetAccountNil sets the value for Account to be an explicit nil
-
-### UnsetAccount
-`func (o *SnowflakeCredentialsPatch) UnsetAccount()`
-
-UnsetAccount ensures that no value is present for Account, not even an explicit nil
 ### GetUser
 
 `func (o *SnowflakeCredentialsPatch) GetUser() string`
@@ -89,16 +79,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *SnowflakeCredentialsPatch) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *SnowflakeCredentialsPatch) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPrivateKey
 
 `func (o *SnowflakeCredentialsPatch) GetPrivateKey() string`

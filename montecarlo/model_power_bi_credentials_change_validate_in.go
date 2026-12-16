@@ -30,11 +30,11 @@ type PowerBiCredentialsChangeValidateIn struct {
 	// Password of `username`, for `primary_user`. Stored by Monte Carlo and never returned.
 	Password NullableString `json:"password,omitempty"`
 	// Microsoft Entra ID tenant the Power BI service belongs to.
-	TenantId NullableString `json:"tenant_id,omitempty"`
+	TenantId *string `json:"tenant_id,omitempty"`
 	// Client ID of the Entra ID app registration Monte Carlo signs in with.
-	AppClientId NullableString `json:"app_client_id,omitempty"`
+	AppClientId *string `json:"app_client_id,omitempty"`
 	// How Monte Carlo signs in. `service_principal` takes `app_client_secret`. `primary_user` takes `username` and `password`.
-	AuthMode NullablePowerBiAuthMode `json:"auth_mode,omitempty"`
+	AuthMode *PowerBiAuthMode `json:"auth_mode,omitempty"`
 }
 
 type _PowerBiCredentialsChangeValidateIn PowerBiCredentialsChangeValidateIn
@@ -210,133 +210,100 @@ func (o *PowerBiCredentialsChangeValidateIn) UnsetPassword() {
 	o.Password.Unset()
 }
 
-// GetTenantId returns the TenantId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
 func (o *PowerBiCredentialsChangeValidateIn) GetTenantId() string {
-	if o == nil || IsNil(o.TenantId.Get()) {
+	if o == nil || IsNil(o.TenantId) {
 		var ret string
 		return ret
 	}
-	return *o.TenantId.Get()
+	return *o.TenantId
 }
 
 // GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PowerBiCredentialsChangeValidateIn) GetTenantIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TenantId) {
 		return nil, false
 	}
-	return o.TenantId.Get(), o.TenantId.IsSet()
+	return o.TenantId, true
 }
 
 // HasTenantId returns a boolean if a field has been set.
 func (o *PowerBiCredentialsChangeValidateIn) HasTenantId() bool {
-	if o != nil && o.TenantId.IsSet() {
+	if o != nil && !IsNil(o.TenantId) {
 		return true
 	}
 
 	return false
 }
 
-// SetTenantId gets a reference to the given NullableString and assigns it to the TenantId field.
+// SetTenantId gets a reference to the given string and assigns it to the TenantId field.
 func (o *PowerBiCredentialsChangeValidateIn) SetTenantId(v string) {
-	o.TenantId.Set(&v)
+	o.TenantId = &v
 }
 
-// SetTenantIdNil sets the value for TenantId to be an explicit nil
-func (o *PowerBiCredentialsChangeValidateIn) SetTenantIdNil() {
-	o.TenantId.Set(nil)
-}
-
-// UnsetTenantId ensures that no value is present for TenantId, not even an explicit nil
-func (o *PowerBiCredentialsChangeValidateIn) UnsetTenantId() {
-	o.TenantId.Unset()
-}
-
-// GetAppClientId returns the AppClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAppClientId returns the AppClientId field value if set, zero value otherwise.
 func (o *PowerBiCredentialsChangeValidateIn) GetAppClientId() string {
-	if o == nil || IsNil(o.AppClientId.Get()) {
+	if o == nil || IsNil(o.AppClientId) {
 		var ret string
 		return ret
 	}
-	return *o.AppClientId.Get()
+	return *o.AppClientId
 }
 
 // GetAppClientIdOk returns a tuple with the AppClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PowerBiCredentialsChangeValidateIn) GetAppClientIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AppClientId) {
 		return nil, false
 	}
-	return o.AppClientId.Get(), o.AppClientId.IsSet()
+	return o.AppClientId, true
 }
 
 // HasAppClientId returns a boolean if a field has been set.
 func (o *PowerBiCredentialsChangeValidateIn) HasAppClientId() bool {
-	if o != nil && o.AppClientId.IsSet() {
+	if o != nil && !IsNil(o.AppClientId) {
 		return true
 	}
 
 	return false
 }
 
-// SetAppClientId gets a reference to the given NullableString and assigns it to the AppClientId field.
+// SetAppClientId gets a reference to the given string and assigns it to the AppClientId field.
 func (o *PowerBiCredentialsChangeValidateIn) SetAppClientId(v string) {
-	o.AppClientId.Set(&v)
+	o.AppClientId = &v
 }
 
-// SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-func (o *PowerBiCredentialsChangeValidateIn) SetAppClientIdNil() {
-	o.AppClientId.Set(nil)
-}
-
-// UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
-func (o *PowerBiCredentialsChangeValidateIn) UnsetAppClientId() {
-	o.AppClientId.Unset()
-}
-
-// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
 func (o *PowerBiCredentialsChangeValidateIn) GetAuthMode() PowerBiAuthMode {
-	if o == nil || IsNil(o.AuthMode.Get()) {
+	if o == nil || IsNil(o.AuthMode) {
 		var ret PowerBiAuthMode
 		return ret
 	}
-	return *o.AuthMode.Get()
+	return *o.AuthMode
 }
 
 // GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PowerBiCredentialsChangeValidateIn) GetAuthModeOk() (*PowerBiAuthMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthMode) {
 		return nil, false
 	}
-	return o.AuthMode.Get(), o.AuthMode.IsSet()
+	return o.AuthMode, true
 }
 
 // HasAuthMode returns a boolean if a field has been set.
 func (o *PowerBiCredentialsChangeValidateIn) HasAuthMode() bool {
-	if o != nil && o.AuthMode.IsSet() {
+	if o != nil && !IsNil(o.AuthMode) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthMode gets a reference to the given NullablePowerBiAuthMode and assigns it to the AuthMode field.
+// SetAuthMode gets a reference to the given PowerBiAuthMode and assigns it to the AuthMode field.
 func (o *PowerBiCredentialsChangeValidateIn) SetAuthMode(v PowerBiAuthMode) {
-	o.AuthMode.Set(&v)
-}
-
-// SetAuthModeNil sets the value for AuthMode to be an explicit nil
-func (o *PowerBiCredentialsChangeValidateIn) SetAuthModeNil() {
-	o.AuthMode.Set(nil)
-}
-
-// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
-func (o *PowerBiCredentialsChangeValidateIn) UnsetAuthMode() {
-	o.AuthMode.Unset()
+	o.AuthMode = &v
 }
 
 func (o PowerBiCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
@@ -359,14 +326,14 @@ func (o PowerBiCredentialsChangeValidateIn) ToMap() (map[string]interface{}, err
 	if o.Password.IsSet() {
 		toSerialize["password"] = o.Password.Get()
 	}
-	if o.TenantId.IsSet() {
-		toSerialize["tenant_id"] = o.TenantId.Get()
+	if !IsNil(o.TenantId) {
+		toSerialize["tenant_id"] = o.TenantId
 	}
-	if o.AppClientId.IsSet() {
-		toSerialize["app_client_id"] = o.AppClientId.Get()
+	if !IsNil(o.AppClientId) {
+		toSerialize["app_client_id"] = o.AppClientId
 	}
-	if o.AuthMode.IsSet() {
-		toSerialize["auth_mode"] = o.AuthMode.Get()
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
 	}
 	return toSerialize, nil
 }

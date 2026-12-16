@@ -20,15 +20,15 @@ var _ MappedNullable = &MicrosoftFabricCredentialsPatch{}
 // MicrosoftFabricCredentialsPatch A change to existing Microsoft Fabric credentials.  A field left out is unchanged. `app_client_secret` set to null is unchanged. No other field can be cleared. Sending an empty body returns the credentials as they are.
 type MicrosoftFabricCredentialsPatch struct {
 	// Hostname of the Fabric warehouse or lakehouse SQL analytics endpoint, as Fabric shows it under SQL connection string, such as `abc123.datawarehouse.fabric.microsoft.com`. It goes unquoted into the connection string Monte Carlo builds, so it cannot contain whitespace or any of `;`, `{`, `}` and `=`. Changing it requires sending the credentials' secrets again.
-	Host NullableString `json:"host,omitempty" validate:"regexp=^[^;{}=\\\\s]+$"`
+	Host *string `json:"host,omitempty" validate:"regexp=^[^;{}=\\\\s]+$"`
 	// Port of the SQL endpoint. Fabric serves it on 1433.
-	Port NullableInt32 `json:"port,omitempty"`
+	Port *int32 `json:"port,omitempty"`
 	// Warehouse or lakehouse to connect to. It goes unquoted into the connection string Monte Carlo builds, so it cannot contain whitespace or any of `;`, `{`, `}` and `=`.
-	DbName NullableString `json:"db_name,omitempty" validate:"regexp=^[^;{}=\\\\s]+$"`
+	DbName *string `json:"db_name,omitempty" validate:"regexp=^[^;{}=\\\\s]+$"`
 	// Microsoft Entra ID tenant the Fabric workspace belongs to.
-	TenantId NullableString `json:"tenant_id,omitempty"`
+	TenantId *string `json:"tenant_id,omitempty"`
 	// Client ID of the Entra ID app registration Monte Carlo signs in with.
-	AppClientId NullableString `json:"app_client_id,omitempty"`
+	AppClientId *string `json:"app_client_id,omitempty"`
 	// Secret of the app registration. Stored by Monte Carlo and never returned.
 	AppClientSecret NullableString `json:"app_client_secret,omitempty"`
 }
@@ -50,219 +50,164 @@ func NewMicrosoftFabricCredentialsPatchWithDefaults() *MicrosoftFabricCredential
 	return &this
 }
 
-// GetHost returns the Host field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHost returns the Host field value if set, zero value otherwise.
 func (o *MicrosoftFabricCredentialsPatch) GetHost() string {
-	if o == nil || IsNil(o.Host.Get()) {
+	if o == nil || IsNil(o.Host) {
 		var ret string
 		return ret
 	}
-	return *o.Host.Get()
+	return *o.Host
 }
 
 // GetHostOk returns a tuple with the Host field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MicrosoftFabricCredentialsPatch) GetHostOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Host) {
 		return nil, false
 	}
-	return o.Host.Get(), o.Host.IsSet()
+	return o.Host, true
 }
 
 // HasHost returns a boolean if a field has been set.
 func (o *MicrosoftFabricCredentialsPatch) HasHost() bool {
-	if o != nil && o.Host.IsSet() {
+	if o != nil && !IsNil(o.Host) {
 		return true
 	}
 
 	return false
 }
 
-// SetHost gets a reference to the given NullableString and assigns it to the Host field.
+// SetHost gets a reference to the given string and assigns it to the Host field.
 func (o *MicrosoftFabricCredentialsPatch) SetHost(v string) {
-	o.Host.Set(&v)
+	o.Host = &v
 }
 
-// SetHostNil sets the value for Host to be an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) SetHostNil() {
-	o.Host.Set(nil)
-}
-
-// UnsetHost ensures that no value is present for Host, not even an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) UnsetHost() {
-	o.Host.Unset()
-}
-
-// GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetPort returns the Port field value if set, zero value otherwise.
 func (o *MicrosoftFabricCredentialsPatch) GetPort() int32 {
-	if o == nil || IsNil(o.Port.Get()) {
+	if o == nil || IsNil(o.Port) {
 		var ret int32
 		return ret
 	}
-	return *o.Port.Get()
+	return *o.Port
 }
 
 // GetPortOk returns a tuple with the Port field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MicrosoftFabricCredentialsPatch) GetPortOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Port) {
 		return nil, false
 	}
-	return o.Port.Get(), o.Port.IsSet()
+	return o.Port, true
 }
 
 // HasPort returns a boolean if a field has been set.
 func (o *MicrosoftFabricCredentialsPatch) HasPort() bool {
-	if o != nil && o.Port.IsSet() {
+	if o != nil && !IsNil(o.Port) {
 		return true
 	}
 
 	return false
 }
 
-// SetPort gets a reference to the given NullableInt32 and assigns it to the Port field.
+// SetPort gets a reference to the given int32 and assigns it to the Port field.
 func (o *MicrosoftFabricCredentialsPatch) SetPort(v int32) {
-	o.Port.Set(&v)
+	o.Port = &v
 }
 
-// SetPortNil sets the value for Port to be an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) SetPortNil() {
-	o.Port.Set(nil)
-}
-
-// UnsetPort ensures that no value is present for Port, not even an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) UnsetPort() {
-	o.Port.Unset()
-}
-
-// GetDbName returns the DbName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDbName returns the DbName field value if set, zero value otherwise.
 func (o *MicrosoftFabricCredentialsPatch) GetDbName() string {
-	if o == nil || IsNil(o.DbName.Get()) {
+	if o == nil || IsNil(o.DbName) {
 		var ret string
 		return ret
 	}
-	return *o.DbName.Get()
+	return *o.DbName
 }
 
 // GetDbNameOk returns a tuple with the DbName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MicrosoftFabricCredentialsPatch) GetDbNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.DbName) {
 		return nil, false
 	}
-	return o.DbName.Get(), o.DbName.IsSet()
+	return o.DbName, true
 }
 
 // HasDbName returns a boolean if a field has been set.
 func (o *MicrosoftFabricCredentialsPatch) HasDbName() bool {
-	if o != nil && o.DbName.IsSet() {
+	if o != nil && !IsNil(o.DbName) {
 		return true
 	}
 
 	return false
 }
 
-// SetDbName gets a reference to the given NullableString and assigns it to the DbName field.
+// SetDbName gets a reference to the given string and assigns it to the DbName field.
 func (o *MicrosoftFabricCredentialsPatch) SetDbName(v string) {
-	o.DbName.Set(&v)
+	o.DbName = &v
 }
 
-// SetDbNameNil sets the value for DbName to be an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) SetDbNameNil() {
-	o.DbName.Set(nil)
-}
-
-// UnsetDbName ensures that no value is present for DbName, not even an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) UnsetDbName() {
-	o.DbName.Unset()
-}
-
-// GetTenantId returns the TenantId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
 func (o *MicrosoftFabricCredentialsPatch) GetTenantId() string {
-	if o == nil || IsNil(o.TenantId.Get()) {
+	if o == nil || IsNil(o.TenantId) {
 		var ret string
 		return ret
 	}
-	return *o.TenantId.Get()
+	return *o.TenantId
 }
 
 // GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MicrosoftFabricCredentialsPatch) GetTenantIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.TenantId) {
 		return nil, false
 	}
-	return o.TenantId.Get(), o.TenantId.IsSet()
+	return o.TenantId, true
 }
 
 // HasTenantId returns a boolean if a field has been set.
 func (o *MicrosoftFabricCredentialsPatch) HasTenantId() bool {
-	if o != nil && o.TenantId.IsSet() {
+	if o != nil && !IsNil(o.TenantId) {
 		return true
 	}
 
 	return false
 }
 
-// SetTenantId gets a reference to the given NullableString and assigns it to the TenantId field.
+// SetTenantId gets a reference to the given string and assigns it to the TenantId field.
 func (o *MicrosoftFabricCredentialsPatch) SetTenantId(v string) {
-	o.TenantId.Set(&v)
+	o.TenantId = &v
 }
 
-// SetTenantIdNil sets the value for TenantId to be an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) SetTenantIdNil() {
-	o.TenantId.Set(nil)
-}
-
-// UnsetTenantId ensures that no value is present for TenantId, not even an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) UnsetTenantId() {
-	o.TenantId.Unset()
-}
-
-// GetAppClientId returns the AppClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAppClientId returns the AppClientId field value if set, zero value otherwise.
 func (o *MicrosoftFabricCredentialsPatch) GetAppClientId() string {
-	if o == nil || IsNil(o.AppClientId.Get()) {
+	if o == nil || IsNil(o.AppClientId) {
 		var ret string
 		return ret
 	}
-	return *o.AppClientId.Get()
+	return *o.AppClientId
 }
 
 // GetAppClientIdOk returns a tuple with the AppClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MicrosoftFabricCredentialsPatch) GetAppClientIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AppClientId) {
 		return nil, false
 	}
-	return o.AppClientId.Get(), o.AppClientId.IsSet()
+	return o.AppClientId, true
 }
 
 // HasAppClientId returns a boolean if a field has been set.
 func (o *MicrosoftFabricCredentialsPatch) HasAppClientId() bool {
-	if o != nil && o.AppClientId.IsSet() {
+	if o != nil && !IsNil(o.AppClientId) {
 		return true
 	}
 
 	return false
 }
 
-// SetAppClientId gets a reference to the given NullableString and assigns it to the AppClientId field.
+// SetAppClientId gets a reference to the given string and assigns it to the AppClientId field.
 func (o *MicrosoftFabricCredentialsPatch) SetAppClientId(v string) {
-	o.AppClientId.Set(&v)
-}
-
-// SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) SetAppClientIdNil() {
-	o.AppClientId.Set(nil)
-}
-
-// UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
-func (o *MicrosoftFabricCredentialsPatch) UnsetAppClientId() {
-	o.AppClientId.Unset()
+	o.AppClientId = &v
 }
 
 // GetAppClientSecret returns the AppClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -318,20 +263,20 @@ func (o MicrosoftFabricCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o MicrosoftFabricCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Host.IsSet() {
-		toSerialize["host"] = o.Host.Get()
+	if !IsNil(o.Host) {
+		toSerialize["host"] = o.Host
 	}
-	if o.Port.IsSet() {
-		toSerialize["port"] = o.Port.Get()
+	if !IsNil(o.Port) {
+		toSerialize["port"] = o.Port
 	}
-	if o.DbName.IsSet() {
-		toSerialize["db_name"] = o.DbName.Get()
+	if !IsNil(o.DbName) {
+		toSerialize["db_name"] = o.DbName
 	}
-	if o.TenantId.IsSet() {
-		toSerialize["tenant_id"] = o.TenantId.Get()
+	if !IsNil(o.TenantId) {
+		toSerialize["tenant_id"] = o.TenantId
 	}
-	if o.AppClientId.IsSet() {
-		toSerialize["app_client_id"] = o.AppClientId.Get()
+	if !IsNil(o.AppClientId) {
+		toSerialize["app_client_id"] = o.AppClientId
 	}
 	if o.AppClientSecret.IsSet() {
 		toSerialize["app_client_secret"] = o.AppClientSecret.Get()

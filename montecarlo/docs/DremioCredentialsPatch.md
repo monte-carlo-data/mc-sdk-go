@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DbName** | Pointer to **NullableString** | Dremio project or space to connect to. | [optional] 
 **Tls** | Pointer to **NullableBool** | Connect over TLS. Dremio Cloud requires it. | [optional] 
-**Host** | Pointer to **NullableString** | Hostname of the Dremio Arrow Flight endpoint, such as &#x60;data.dremio.cloud&#x60; for Dremio Cloud (&#x60;data.eu.dremio.cloud&#x60; in the EU). Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port Dremio serves Arrow Flight on. | [optional] 
+**Host** | Pointer to **string** | Hostname of the Dremio Arrow Flight endpoint, such as &#x60;data.dremio.cloud&#x60; for Dremio Cloud (&#x60;data.eu.dremio.cloud&#x60; in the EU). Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Port** | Pointer to **int32** | Port Dremio serves Arrow Flight on. | [optional] 
 **Token** | Pointer to **NullableString** | New personal access token. | [optional] 
 
 ## Methods
@@ -124,16 +124,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *DremioCredentialsPatch) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *DremioCredentialsPatch) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *DremioCredentialsPatch) GetPort() int32`
@@ -159,16 +149,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *DremioCredentialsPatch) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *DremioCredentialsPatch) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetToken
 
 `func (o *DremioCredentialsPatch) GetToken() string`

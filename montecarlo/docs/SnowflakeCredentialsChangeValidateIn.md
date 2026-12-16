@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**Account** | Pointer to **NullableString** | New Snowflake account identifier, without the &#x60;.snowflakecomputing.com&#x60; suffix. Letters, digits, &#x60;_&#x60;, &#x60;.&#x60; and &#x60;-&#x60; only. | [optional] 
-**User** | Pointer to **NullableString** | New Snowflake user. | [optional] 
+**Account** | Pointer to **string** | New Snowflake account identifier, without the &#x60;.snowflakecomputing.com&#x60; suffix. Letters, digits, &#x60;_&#x60;, &#x60;.&#x60; and &#x60;-&#x60; only. | [optional] 
+**User** | Pointer to **string** | New Snowflake user. | [optional] 
 **PrivateKey** | Pointer to **NullableString** | New private key, as PEM text. Replaces the stored key and its passphrase; send &#x60;private_key_passphrase&#x60; in the same request if the new key has one. | [optional] 
 **PrivateKeyPassphrase** | Pointer to **NullableString** | Passphrase of the new private key. Only accepted together with &#x60;private_key&#x60;. | [optional] 
 **Warehouse** | Pointer to **NullableString** | New Snowflake virtual warehouse. An explicit null clears it; queries then run in the user&#39;s default. | [optional] 
@@ -75,16 +75,6 @@ SetAccount sets Account field to given value.
 
 HasAccount returns a boolean if a field has been set.
 
-### SetAccountNil
-
-`func (o *SnowflakeCredentialsChangeValidateIn) SetAccountNil(b bool)`
-
- SetAccountNil sets the value for Account to be an explicit nil
-
-### UnsetAccount
-`func (o *SnowflakeCredentialsChangeValidateIn) UnsetAccount()`
-
-UnsetAccount ensures that no value is present for Account, not even an explicit nil
 ### GetUser
 
 `func (o *SnowflakeCredentialsChangeValidateIn) GetUser() string`
@@ -110,16 +100,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *SnowflakeCredentialsChangeValidateIn) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *SnowflakeCredentialsChangeValidateIn) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPrivateKey
 
 `func (o *SnowflakeCredentialsChangeValidateIn) GetPrivateKey() string`

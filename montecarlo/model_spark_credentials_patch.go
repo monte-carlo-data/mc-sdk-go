@@ -28,9 +28,9 @@ type SparkCredentialsPatch struct {
 	// URL of the Thrift server's HTTP endpoint, for `http`, such as `https://thrift.example.com:10001/cliservice`. Its path is the HTTP path. For a Databricks cluster, use `https://<workspace-host>:443/sql/protocolv1/o/<org-id>/<cluster-id>`, not the `jdbc:` URL. It cannot hold a user, a password, a query or a fragment. Changing it requires sending `password` again when the credentials hold one.
 	Url NullableString `json:"url,omitempty" validate:"regexp=^https?:\\/\\/"`
 	// How Monte Carlo reaches the Spark Thrift server. `binary` takes `host`, `port` and `db_name`. `http` takes `url` and `password`.
-	Mode NullableSparkMode `json:"mode,omitempty"`
+	Mode *SparkMode `json:"mode,omitempty"`
 	// User Monte Carlo signs in as.
-	User NullableString `json:"user,omitempty"`
+	User *string `json:"user,omitempty"`
 	// New password of `user`.
 	Password NullableString `json:"password,omitempty"`
 }
@@ -224,90 +224,68 @@ func (o *SparkCredentialsPatch) UnsetUrl() {
 	o.Url.Unset()
 }
 
-// GetMode returns the Mode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetMode returns the Mode field value if set, zero value otherwise.
 func (o *SparkCredentialsPatch) GetMode() SparkMode {
-	if o == nil || IsNil(o.Mode.Get()) {
+	if o == nil || IsNil(o.Mode) {
 		var ret SparkMode
 		return ret
 	}
-	return *o.Mode.Get()
+	return *o.Mode
 }
 
 // GetModeOk returns a tuple with the Mode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SparkCredentialsPatch) GetModeOk() (*SparkMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Mode) {
 		return nil, false
 	}
-	return o.Mode.Get(), o.Mode.IsSet()
+	return o.Mode, true
 }
 
 // HasMode returns a boolean if a field has been set.
 func (o *SparkCredentialsPatch) HasMode() bool {
-	if o != nil && o.Mode.IsSet() {
+	if o != nil && !IsNil(o.Mode) {
 		return true
 	}
 
 	return false
 }
 
-// SetMode gets a reference to the given NullableSparkMode and assigns it to the Mode field.
+// SetMode gets a reference to the given SparkMode and assigns it to the Mode field.
 func (o *SparkCredentialsPatch) SetMode(v SparkMode) {
-	o.Mode.Set(&v)
+	o.Mode = &v
 }
 
-// SetModeNil sets the value for Mode to be an explicit nil
-func (o *SparkCredentialsPatch) SetModeNil() {
-	o.Mode.Set(nil)
-}
-
-// UnsetMode ensures that no value is present for Mode, not even an explicit nil
-func (o *SparkCredentialsPatch) UnsetMode() {
-	o.Mode.Unset()
-}
-
-// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUser returns the User field value if set, zero value otherwise.
 func (o *SparkCredentialsPatch) GetUser() string {
-	if o == nil || IsNil(o.User.Get()) {
+	if o == nil || IsNil(o.User) {
 		var ret string
 		return ret
 	}
-	return *o.User.Get()
+	return *o.User
 }
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SparkCredentialsPatch) GetUserOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
-	return o.User.Get(), o.User.IsSet()
+	return o.User, true
 }
 
 // HasUser returns a boolean if a field has been set.
 func (o *SparkCredentialsPatch) HasUser() bool {
-	if o != nil && o.User.IsSet() {
+	if o != nil && !IsNil(o.User) {
 		return true
 	}
 
 	return false
 }
 
-// SetUser gets a reference to the given NullableString and assigns it to the User field.
+// SetUser gets a reference to the given string and assigns it to the User field.
 func (o *SparkCredentialsPatch) SetUser(v string) {
-	o.User.Set(&v)
-}
-
-// SetUserNil sets the value for User to be an explicit nil
-func (o *SparkCredentialsPatch) SetUserNil() {
-	o.User.Set(nil)
-}
-
-// UnsetUser ensures that no value is present for User, not even an explicit nil
-func (o *SparkCredentialsPatch) UnsetUser() {
-	o.User.Unset()
+	o.User = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -375,11 +353,11 @@ func (o SparkCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	if o.Url.IsSet() {
 		toSerialize["url"] = o.Url.Get()
 	}
-	if o.Mode.IsSet() {
-		toSerialize["mode"] = o.Mode.Get()
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
 	}
-	if o.User.IsSet() {
-		toSerialize["user"] = o.User.Get()
+	if !IsNil(o.User) {
+		toSerialize["user"] = o.User
 	}
 	if o.Password.IsSet() {
 		toSerialize["password"] = o.Password.Get()

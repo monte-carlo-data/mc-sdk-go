@@ -24,11 +24,11 @@ type MulesoftCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// Client ID of the Anypoint connected app. The app needs the View Environment, Read Deployments and Exchange Viewer scopes.
-	AppClientId NullableString `json:"app_client_id,omitempty"`
+	AppClientId *string `json:"app_client_id,omitempty"`
 	// Secret of the Anypoint connected app. Stored by Monte Carlo and never returned.
 	AppClientSecret NullableString `json:"app_client_secret,omitempty"`
 	// Anypoint Platform instance the organization lives on.
-	Region NullableMulesoftRegion `json:"region,omitempty"`
+	Region *MulesoftRegion `json:"region,omitempty"`
 	// Anypoint organization or business group to collect from. Set it when your Mule applications are deployed in a business group. Leave it out to collect the organization that owns the connected app.
 	OrgId NullableString `json:"org_id,omitempty"`
 }
@@ -77,47 +77,36 @@ func (o *MulesoftCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
 }
 
-// GetAppClientId returns the AppClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAppClientId returns the AppClientId field value if set, zero value otherwise.
 func (o *MulesoftCredentialsChangeValidateIn) GetAppClientId() string {
-	if o == nil || IsNil(o.AppClientId.Get()) {
+	if o == nil || IsNil(o.AppClientId) {
 		var ret string
 		return ret
 	}
-	return *o.AppClientId.Get()
+	return *o.AppClientId
 }
 
 // GetAppClientIdOk returns a tuple with the AppClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MulesoftCredentialsChangeValidateIn) GetAppClientIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AppClientId) {
 		return nil, false
 	}
-	return o.AppClientId.Get(), o.AppClientId.IsSet()
+	return o.AppClientId, true
 }
 
 // HasAppClientId returns a boolean if a field has been set.
 func (o *MulesoftCredentialsChangeValidateIn) HasAppClientId() bool {
-	if o != nil && o.AppClientId.IsSet() {
+	if o != nil && !IsNil(o.AppClientId) {
 		return true
 	}
 
 	return false
 }
 
-// SetAppClientId gets a reference to the given NullableString and assigns it to the AppClientId field.
+// SetAppClientId gets a reference to the given string and assigns it to the AppClientId field.
 func (o *MulesoftCredentialsChangeValidateIn) SetAppClientId(v string) {
-	o.AppClientId.Set(&v)
-}
-
-// SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-func (o *MulesoftCredentialsChangeValidateIn) SetAppClientIdNil() {
-	o.AppClientId.Set(nil)
-}
-
-// UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
-func (o *MulesoftCredentialsChangeValidateIn) UnsetAppClientId() {
-	o.AppClientId.Unset()
+	o.AppClientId = &v
 }
 
 // GetAppClientSecret returns the AppClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -163,47 +152,36 @@ func (o *MulesoftCredentialsChangeValidateIn) UnsetAppClientSecret() {
 	o.AppClientSecret.Unset()
 }
 
-// GetRegion returns the Region field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetRegion returns the Region field value if set, zero value otherwise.
 func (o *MulesoftCredentialsChangeValidateIn) GetRegion() MulesoftRegion {
-	if o == nil || IsNil(o.Region.Get()) {
+	if o == nil || IsNil(o.Region) {
 		var ret MulesoftRegion
 		return ret
 	}
-	return *o.Region.Get()
+	return *o.Region
 }
 
 // GetRegionOk returns a tuple with the Region field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MulesoftCredentialsChangeValidateIn) GetRegionOk() (*MulesoftRegion, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Region) {
 		return nil, false
 	}
-	return o.Region.Get(), o.Region.IsSet()
+	return o.Region, true
 }
 
 // HasRegion returns a boolean if a field has been set.
 func (o *MulesoftCredentialsChangeValidateIn) HasRegion() bool {
-	if o != nil && o.Region.IsSet() {
+	if o != nil && !IsNil(o.Region) {
 		return true
 	}
 
 	return false
 }
 
-// SetRegion gets a reference to the given NullableMulesoftRegion and assigns it to the Region field.
+// SetRegion gets a reference to the given MulesoftRegion and assigns it to the Region field.
 func (o *MulesoftCredentialsChangeValidateIn) SetRegion(v MulesoftRegion) {
-	o.Region.Set(&v)
-}
-
-// SetRegionNil sets the value for Region to be an explicit nil
-func (o *MulesoftCredentialsChangeValidateIn) SetRegionNil() {
-	o.Region.Set(nil)
-}
-
-// UnsetRegion ensures that no value is present for Region, not even an explicit nil
-func (o *MulesoftCredentialsChangeValidateIn) UnsetRegion() {
-	o.Region.Unset()
+	o.Region = &v
 }
 
 // GetOrgId returns the OrgId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -260,14 +238,14 @@ func (o MulesoftCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 func (o MulesoftCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.AppClientId.IsSet() {
-		toSerialize["app_client_id"] = o.AppClientId.Get()
+	if !IsNil(o.AppClientId) {
+		toSerialize["app_client_id"] = o.AppClientId
 	}
 	if o.AppClientSecret.IsSet() {
 		toSerialize["app_client_secret"] = o.AppClientSecret.Get()
 	}
-	if o.Region.IsSet() {
-		toSerialize["region"] = o.Region.Get()
+	if !IsNil(o.Region) {
+		toSerialize["region"] = o.Region
 	}
 	if o.OrgId.IsSet() {
 		toSerialize["org_id"] = o.OrgId.Get()

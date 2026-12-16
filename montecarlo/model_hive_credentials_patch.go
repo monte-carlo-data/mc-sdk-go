@@ -20,11 +20,11 @@ var _ MappedNullable = &HiveCredentialsPatch{}
 // HiveCredentialsPatch A change to existing HiveServer2 credentials.  A field left out is unchanged. `port` and `db_name` set to null are cleared, and `auth_mode` set to null goes back to `SASL`. `host` and `user` cannot be cleared. Sending an empty body returns the credentials as they are.
 type HiveCredentialsPatch struct {
 	// Hostname of the HiveServer2.
-	Host NullableString `json:"host,omitempty"`
+	Host *string `json:"host,omitempty"`
 	// Port the HiveServer2 listens on in binary mode.
 	Port NullableInt32 `json:"port,omitempty"`
 	// User Monte Carlo signs in as. Hive takes no password.
-	User NullableString `json:"user,omitempty"`
+	User *string `json:"user,omitempty"`
 	// Database Monte Carlo connects to.
 	DbName NullableString `json:"db_name,omitempty"`
 	// How Monte Carlo signs in. Omit it for `SASL`.
@@ -48,47 +48,36 @@ func NewHiveCredentialsPatchWithDefaults() *HiveCredentialsPatch {
 	return &this
 }
 
-// GetHost returns the Host field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHost returns the Host field value if set, zero value otherwise.
 func (o *HiveCredentialsPatch) GetHost() string {
-	if o == nil || IsNil(o.Host.Get()) {
+	if o == nil || IsNil(o.Host) {
 		var ret string
 		return ret
 	}
-	return *o.Host.Get()
+	return *o.Host
 }
 
 // GetHostOk returns a tuple with the Host field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HiveCredentialsPatch) GetHostOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Host) {
 		return nil, false
 	}
-	return o.Host.Get(), o.Host.IsSet()
+	return o.Host, true
 }
 
 // HasHost returns a boolean if a field has been set.
 func (o *HiveCredentialsPatch) HasHost() bool {
-	if o != nil && o.Host.IsSet() {
+	if o != nil && !IsNil(o.Host) {
 		return true
 	}
 
 	return false
 }
 
-// SetHost gets a reference to the given NullableString and assigns it to the Host field.
+// SetHost gets a reference to the given string and assigns it to the Host field.
 func (o *HiveCredentialsPatch) SetHost(v string) {
-	o.Host.Set(&v)
-}
-
-// SetHostNil sets the value for Host to be an explicit nil
-func (o *HiveCredentialsPatch) SetHostNil() {
-	o.Host.Set(nil)
-}
-
-// UnsetHost ensures that no value is present for Host, not even an explicit nil
-func (o *HiveCredentialsPatch) UnsetHost() {
-	o.Host.Unset()
+	o.Host = &v
 }
 
 // GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -134,47 +123,36 @@ func (o *HiveCredentialsPatch) UnsetPort() {
 	o.Port.Unset()
 }
 
-// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUser returns the User field value if set, zero value otherwise.
 func (o *HiveCredentialsPatch) GetUser() string {
-	if o == nil || IsNil(o.User.Get()) {
+	if o == nil || IsNil(o.User) {
 		var ret string
 		return ret
 	}
-	return *o.User.Get()
+	return *o.User
 }
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HiveCredentialsPatch) GetUserOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
-	return o.User.Get(), o.User.IsSet()
+	return o.User, true
 }
 
 // HasUser returns a boolean if a field has been set.
 func (o *HiveCredentialsPatch) HasUser() bool {
-	if o != nil && o.User.IsSet() {
+	if o != nil && !IsNil(o.User) {
 		return true
 	}
 
 	return false
 }
 
-// SetUser gets a reference to the given NullableString and assigns it to the User field.
+// SetUser gets a reference to the given string and assigns it to the User field.
 func (o *HiveCredentialsPatch) SetUser(v string) {
-	o.User.Set(&v)
-}
-
-// SetUserNil sets the value for User to be an explicit nil
-func (o *HiveCredentialsPatch) SetUserNil() {
-	o.User.Set(nil)
-}
-
-// UnsetUser ensures that no value is present for User, not even an explicit nil
-func (o *HiveCredentialsPatch) UnsetUser() {
-	o.User.Unset()
+	o.User = &v
 }
 
 // GetDbName returns the DbName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -273,14 +251,14 @@ func (o HiveCredentialsPatch) MarshalJSON() ([]byte, error) {
 
 func (o HiveCredentialsPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Host.IsSet() {
-		toSerialize["host"] = o.Host.Get()
+	if !IsNil(o.Host) {
+		toSerialize["host"] = o.Host
 	}
 	if o.Port.IsSet() {
 		toSerialize["port"] = o.Port.Get()
 	}
-	if o.User.IsSet() {
-		toSerialize["user"] = o.User.Get()
+	if !IsNil(o.User) {
+		toSerialize["user"] = o.User
 	}
 	if o.DbName.IsSet() {
 		toSerialize["db_name"] = o.DbName.Get()

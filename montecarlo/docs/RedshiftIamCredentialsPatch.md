@@ -9,9 +9,9 @@ Name | Type | Description | Notes
 **SslVerifyCert** | Pointer to **NullableBool** | Check the server&#39;s certificate against the CA. | [optional] 
 **SslVerifyIdentity** | Pointer to **NullableBool** | Check the certificate and that it names the host. | [optional] 
 **SslSkipCertVerification** | Pointer to **NullableBool** | Encrypt the connection without checking the server&#39;s certificate. | [optional] 
-**Host** | Pointer to **NullableString** | Hostname of the database endpoint. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port the database listens on. | [optional] 
-**DbName** | Pointer to **NullableString** | Redshift database to connect to. | [optional] 
+**Host** | Pointer to **string** | Hostname of the database endpoint. | [optional] 
+**Port** | Pointer to **int32** | Port the database listens on. | [optional] 
+**DbName** | Pointer to **string** | Redshift database to connect to. | [optional] 
 **User** | Pointer to **NullableString** | Database user Monte Carlo signs in as. Credentials on &#x60;password&#x60; need one, sent or already stored. With &#x60;iam&#x60; or &#x60;iam_assume_role&#x60;, null clears it, and Monte Carlo then signs in as the IAM identity. | [optional] 
 **AuthType** | [**RedshiftIamAuthType**](RedshiftIamAuthType.md) | How Monte Carlo signs in. &#x60;iam&#x60; uses the collection agent&#39;s own AWS role, and needs a deployment with an AWS collection agent. &#x60;iam_assume_role&#x60; assumes &#x60;assumable_role&#x60; first. Send the current mode to keep it. | 
 **AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account to assume. Required with &#x60;iam_assume_role&#x60;, and refused with &#x60;password&#x60; and &#x60;iam&#x60;. | [optional] 
@@ -239,16 +239,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *RedshiftIamCredentialsPatch) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *RedshiftIamCredentialsPatch) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *RedshiftIamCredentialsPatch) GetPort() int32`
@@ -274,16 +264,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *RedshiftIamCredentialsPatch) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *RedshiftIamCredentialsPatch) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetDbName
 
 `func (o *RedshiftIamCredentialsPatch) GetDbName() string`
@@ -309,16 +289,6 @@ SetDbName sets DbName field to given value.
 
 HasDbName returns a boolean if a field has been set.
 
-### SetDbNameNil
-
-`func (o *RedshiftIamCredentialsPatch) SetDbNameNil(b bool)`
-
- SetDbNameNil sets the value for DbName to be an explicit nil
-
-### UnsetDbName
-`func (o *RedshiftIamCredentialsPatch) UnsetDbName()`
-
-UnsetDbName ensures that no value is present for DbName, not even an explicit nil
 ### GetUser
 
 `func (o *RedshiftIamCredentialsPatch) GetUser() string`

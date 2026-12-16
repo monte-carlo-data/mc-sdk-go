@@ -24,9 +24,9 @@ type LookerCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// URL of the Looker API, such as https://acme.cloud.looker.com. Changing it requires sending the credentials' secrets again.
-	BaseUrl NullableString `json:"base_url,omitempty"`
+	BaseUrl *string `json:"base_url,omitempty"`
 	// Client ID of the Looker API key.
-	ApiClientId NullableString `json:"api_client_id,omitempty"`
+	ApiClientId *string `json:"api_client_id,omitempty"`
 	// Client secret of the Looker API key. Stored by Monte Carlo and never returned.
 	ApiClientSecret NullableString `json:"api_client_secret,omitempty"`
 	// Whether to verify Looker's TLS certificate. Verified when left out.
@@ -77,90 +77,68 @@ func (o *LookerCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
 }
 
-// GetBaseUrl returns the BaseUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetBaseUrl returns the BaseUrl field value if set, zero value otherwise.
 func (o *LookerCredentialsChangeValidateIn) GetBaseUrl() string {
-	if o == nil || IsNil(o.BaseUrl.Get()) {
+	if o == nil || IsNil(o.BaseUrl) {
 		var ret string
 		return ret
 	}
-	return *o.BaseUrl.Get()
+	return *o.BaseUrl
 }
 
 // GetBaseUrlOk returns a tuple with the BaseUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *LookerCredentialsChangeValidateIn) GetBaseUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.BaseUrl) {
 		return nil, false
 	}
-	return o.BaseUrl.Get(), o.BaseUrl.IsSet()
+	return o.BaseUrl, true
 }
 
 // HasBaseUrl returns a boolean if a field has been set.
 func (o *LookerCredentialsChangeValidateIn) HasBaseUrl() bool {
-	if o != nil && o.BaseUrl.IsSet() {
+	if o != nil && !IsNil(o.BaseUrl) {
 		return true
 	}
 
 	return false
 }
 
-// SetBaseUrl gets a reference to the given NullableString and assigns it to the BaseUrl field.
+// SetBaseUrl gets a reference to the given string and assigns it to the BaseUrl field.
 func (o *LookerCredentialsChangeValidateIn) SetBaseUrl(v string) {
-	o.BaseUrl.Set(&v)
+	o.BaseUrl = &v
 }
 
-// SetBaseUrlNil sets the value for BaseUrl to be an explicit nil
-func (o *LookerCredentialsChangeValidateIn) SetBaseUrlNil() {
-	o.BaseUrl.Set(nil)
-}
-
-// UnsetBaseUrl ensures that no value is present for BaseUrl, not even an explicit nil
-func (o *LookerCredentialsChangeValidateIn) UnsetBaseUrl() {
-	o.BaseUrl.Unset()
-}
-
-// GetApiClientId returns the ApiClientId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetApiClientId returns the ApiClientId field value if set, zero value otherwise.
 func (o *LookerCredentialsChangeValidateIn) GetApiClientId() string {
-	if o == nil || IsNil(o.ApiClientId.Get()) {
+	if o == nil || IsNil(o.ApiClientId) {
 		var ret string
 		return ret
 	}
-	return *o.ApiClientId.Get()
+	return *o.ApiClientId
 }
 
 // GetApiClientIdOk returns a tuple with the ApiClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *LookerCredentialsChangeValidateIn) GetApiClientIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ApiClientId) {
 		return nil, false
 	}
-	return o.ApiClientId.Get(), o.ApiClientId.IsSet()
+	return o.ApiClientId, true
 }
 
 // HasApiClientId returns a boolean if a field has been set.
 func (o *LookerCredentialsChangeValidateIn) HasApiClientId() bool {
-	if o != nil && o.ApiClientId.IsSet() {
+	if o != nil && !IsNil(o.ApiClientId) {
 		return true
 	}
 
 	return false
 }
 
-// SetApiClientId gets a reference to the given NullableString and assigns it to the ApiClientId field.
+// SetApiClientId gets a reference to the given string and assigns it to the ApiClientId field.
 func (o *LookerCredentialsChangeValidateIn) SetApiClientId(v string) {
-	o.ApiClientId.Set(&v)
-}
-
-// SetApiClientIdNil sets the value for ApiClientId to be an explicit nil
-func (o *LookerCredentialsChangeValidateIn) SetApiClientIdNil() {
-	o.ApiClientId.Set(nil)
-}
-
-// UnsetApiClientId ensures that no value is present for ApiClientId, not even an explicit nil
-func (o *LookerCredentialsChangeValidateIn) UnsetApiClientId() {
-	o.ApiClientId.Unset()
+	o.ApiClientId = &v
 }
 
 // GetApiClientSecret returns the ApiClientSecret field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -260,11 +238,11 @@ func (o LookerCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 func (o LookerCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.BaseUrl.IsSet() {
-		toSerialize["base_url"] = o.BaseUrl.Get()
+	if !IsNil(o.BaseUrl) {
+		toSerialize["base_url"] = o.BaseUrl
 	}
-	if o.ApiClientId.IsSet() {
-		toSerialize["api_client_id"] = o.ApiClientId.Get()
+	if !IsNil(o.ApiClientId) {
+		toSerialize["api_client_id"] = o.ApiClientId
 	}
 	if o.ApiClientSecret.IsSet() {
 		toSerialize["api_client_secret"] = o.ApiClientSecret.Get()

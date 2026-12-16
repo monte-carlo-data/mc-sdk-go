@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**Environment** | Pointer to **NullableString** | Pinecone environment the project runs in, such as &#x60;us-east-1-aws&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**ProjectId** | Pointer to **NullableString** | Id of the Pinecone project. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Environment** | Pointer to **string** | Pinecone environment the project runs in, such as &#x60;us-east-1-aws&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**ProjectId** | Pointer to **string** | Id of the Pinecone project. Changing it requires sending the credentials&#39; secrets again. | [optional] 
 **ApiKey** | Pointer to **NullableString** | New API key of the Pinecone project. | [optional] 
 
 ## Methods
@@ -73,16 +73,6 @@ SetEnvironment sets Environment field to given value.
 
 HasEnvironment returns a boolean if a field has been set.
 
-### SetEnvironmentNil
-
-`func (o *PineconeCredentialsChangeValidateIn) SetEnvironmentNil(b bool)`
-
- SetEnvironmentNil sets the value for Environment to be an explicit nil
-
-### UnsetEnvironment
-`func (o *PineconeCredentialsChangeValidateIn) UnsetEnvironment()`
-
-UnsetEnvironment ensures that no value is present for Environment, not even an explicit nil
 ### GetProjectId
 
 `func (o *PineconeCredentialsChangeValidateIn) GetProjectId() string`
@@ -108,16 +98,6 @@ SetProjectId sets ProjectId field to given value.
 
 HasProjectId returns a boolean if a field has been set.
 
-### SetProjectIdNil
-
-`func (o *PineconeCredentialsChangeValidateIn) SetProjectIdNil(b bool)`
-
- SetProjectIdNil sets the value for ProjectId to be an explicit nil
-
-### UnsetProjectId
-`func (o *PineconeCredentialsChangeValidateIn) UnsetProjectId()`
-
-UnsetProjectId ensures that no value is present for ProjectId, not even an explicit nil
 ### GetApiKey
 
 `func (o *PineconeCredentialsChangeValidateIn) GetApiKey() string`

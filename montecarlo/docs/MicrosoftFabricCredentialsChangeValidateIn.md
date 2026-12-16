@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeploymentId** | **string** | Deployment that runs the validations. It has to be one &#x60;GET /deployments&#x60; lists, and it has to be able to reach the system the credentials are for. | 
-**Host** | Pointer to **NullableString** | Hostname of the Fabric warehouse or lakehouse SQL analytics endpoint, as Fabric shows it under SQL connection string, such as &#x60;abc123.datawarehouse.fabric.microsoft.com&#x60;. It goes unquoted into the connection string Monte Carlo builds, so it cannot contain whitespace or any of &#x60;;&#x60;, &#x60;{&#x60;, &#x60;}&#x60; and &#x60;&#x3D;&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port of the SQL endpoint. Fabric serves it on 1433. | [optional] 
-**DbName** | Pointer to **NullableString** | Warehouse or lakehouse to connect to. It goes unquoted into the connection string Monte Carlo builds, so it cannot contain whitespace or any of &#x60;;&#x60;, &#x60;{&#x60;, &#x60;}&#x60; and &#x60;&#x3D;&#x60;. | [optional] 
-**TenantId** | Pointer to **NullableString** | Microsoft Entra ID tenant the Fabric workspace belongs to. | [optional] 
-**AppClientId** | Pointer to **NullableString** | Client ID of the Entra ID app registration Monte Carlo signs in with. | [optional] 
+**Host** | Pointer to **string** | Hostname of the Fabric warehouse or lakehouse SQL analytics endpoint, as Fabric shows it under SQL connection string, such as &#x60;abc123.datawarehouse.fabric.microsoft.com&#x60;. It goes unquoted into the connection string Monte Carlo builds, so it cannot contain whitespace or any of &#x60;;&#x60;, &#x60;{&#x60;, &#x60;}&#x60; and &#x60;&#x3D;&#x60;. Changing it requires sending the credentials&#39; secrets again. | [optional] 
+**Port** | Pointer to **int32** | Port of the SQL endpoint. Fabric serves it on 1433. | [optional] 
+**DbName** | Pointer to **string** | Warehouse or lakehouse to connect to. It goes unquoted into the connection string Monte Carlo builds, so it cannot contain whitespace or any of &#x60;;&#x60;, &#x60;{&#x60;, &#x60;}&#x60; and &#x60;&#x3D;&#x60;. | [optional] 
+**TenantId** | Pointer to **string** | Microsoft Entra ID tenant the Fabric workspace belongs to. | [optional] 
+**AppClientId** | Pointer to **string** | Client ID of the Entra ID app registration Monte Carlo signs in with. | [optional] 
 **AppClientSecret** | Pointer to **NullableString** | Secret of the app registration. Stored by Monte Carlo and never returned. | [optional] 
 
 ## Methods
@@ -76,16 +76,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *MicrosoftFabricCredentialsChangeValidateIn) GetPort() int32`
@@ -111,16 +101,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetDbName
 
 `func (o *MicrosoftFabricCredentialsChangeValidateIn) GetDbName() string`
@@ -146,16 +126,6 @@ SetDbName sets DbName field to given value.
 
 HasDbName returns a boolean if a field has been set.
 
-### SetDbNameNil
-
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) SetDbNameNil(b bool)`
-
- SetDbNameNil sets the value for DbName to be an explicit nil
-
-### UnsetDbName
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) UnsetDbName()`
-
-UnsetDbName ensures that no value is present for DbName, not even an explicit nil
 ### GetTenantId
 
 `func (o *MicrosoftFabricCredentialsChangeValidateIn) GetTenantId() string`
@@ -181,16 +151,6 @@ SetTenantId sets TenantId field to given value.
 
 HasTenantId returns a boolean if a field has been set.
 
-### SetTenantIdNil
-
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) SetTenantIdNil(b bool)`
-
- SetTenantIdNil sets the value for TenantId to be an explicit nil
-
-### UnsetTenantId
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) UnsetTenantId()`
-
-UnsetTenantId ensures that no value is present for TenantId, not even an explicit nil
 ### GetAppClientId
 
 `func (o *MicrosoftFabricCredentialsChangeValidateIn) GetAppClientId() string`
@@ -216,16 +176,6 @@ SetAppClientId sets AppClientId field to given value.
 
 HasAppClientId returns a boolean if a field has been set.
 
-### SetAppClientIdNil
-
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) SetAppClientIdNil(b bool)`
-
- SetAppClientIdNil sets the value for AppClientId to be an explicit nil
-
-### UnsetAppClientId
-`func (o *MicrosoftFabricCredentialsChangeValidateIn) UnsetAppClientId()`
-
-UnsetAppClientId ensures that no value is present for AppClientId, not even an explicit nil
 ### GetAppClientSecret
 
 `func (o *MicrosoftFabricCredentialsChangeValidateIn) GetAppClientSecret() string`

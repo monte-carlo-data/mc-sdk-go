@@ -20,13 +20,13 @@ var _ MappedNullable = &OpsgenieNotificationIntegrationPatch{}
 // OpsgenieNotificationIntegrationPatch Details to change on an Opsgenie integration. Only what you send is changed.
 type OpsgenieNotificationIntegrationPatch struct {
 	// The integration's name in Monte Carlo. Left out, the name is kept. It can't be cleared: null answers 422.
-	Name NullableString `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// A new API key, which replaces the stored one. Notification channels that use the integration send with the new key. Left out or null, the stored key is kept. Never returned.
 	ApiKey NullableString `json:"api_key,omitempty"`
 	// A new Opsgenie region. Changing it requires sending `api_key` too, so the stored key is never sent to another region. Left out, the region is kept. It can't be cleared: null answers 422.
-	Region NullableOpsgenieRegion `json:"region,omitempty"`
+	Region *OpsgenieRegion `json:"region,omitempty"`
 	// Whether Monte Carlo applies alert updates that Opsgenie sends to `webhook_url`. Left out, the setting is kept. It can't be cleared: null answers 422.
-	WebhookEnabled NullableBool `json:"webhook_enabled,omitempty"`
+	WebhookEnabled *bool `json:"webhook_enabled,omitempty"`
 	// A new header for the webhook secret. Left out, it is kept. Null clears it and the stored webhook secret, and answers 422 when sent with a new `webhook_secret`.
 	WebhookSecretName NullableString "json:\"webhook_secret_name,omitempty\" validate:\"regexp=^[A-Za-z0-9!#$%&'*+.^_`|~-]+$\""
 	// A new webhook secret, which replaces the stored one. It requires a `webhook_secret_name`, sent or stored. Printable ASCII with no spaces. Left out or null, the stored secret is kept. Never returned.
@@ -50,47 +50,36 @@ func NewOpsgenieNotificationIntegrationPatchWithDefaults() *OpsgenieNotification
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *OpsgenieNotificationIntegrationPatch) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.Name.Get()
+	return *o.Name
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OpsgenieNotificationIntegrationPatch) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.Name.Get(), o.Name.IsSet()
+	return o.Name, true
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *OpsgenieNotificationIntegrationPatch) HasName() bool {
-	if o != nil && o.Name.IsSet() {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *OpsgenieNotificationIntegrationPatch) SetName(v string) {
-	o.Name.Set(&v)
-}
-
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *OpsgenieNotificationIntegrationPatch) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *OpsgenieNotificationIntegrationPatch) UnsetName() {
-	o.Name.Unset()
+	o.Name = &v
 }
 
 // GetApiKey returns the ApiKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -136,90 +125,68 @@ func (o *OpsgenieNotificationIntegrationPatch) UnsetApiKey() {
 	o.ApiKey.Unset()
 }
 
-// GetRegion returns the Region field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetRegion returns the Region field value if set, zero value otherwise.
 func (o *OpsgenieNotificationIntegrationPatch) GetRegion() OpsgenieRegion {
-	if o == nil || IsNil(o.Region.Get()) {
+	if o == nil || IsNil(o.Region) {
 		var ret OpsgenieRegion
 		return ret
 	}
-	return *o.Region.Get()
+	return *o.Region
 }
 
 // GetRegionOk returns a tuple with the Region field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OpsgenieNotificationIntegrationPatch) GetRegionOk() (*OpsgenieRegion, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Region) {
 		return nil, false
 	}
-	return o.Region.Get(), o.Region.IsSet()
+	return o.Region, true
 }
 
 // HasRegion returns a boolean if a field has been set.
 func (o *OpsgenieNotificationIntegrationPatch) HasRegion() bool {
-	if o != nil && o.Region.IsSet() {
+	if o != nil && !IsNil(o.Region) {
 		return true
 	}
 
 	return false
 }
 
-// SetRegion gets a reference to the given NullableOpsgenieRegion and assigns it to the Region field.
+// SetRegion gets a reference to the given OpsgenieRegion and assigns it to the Region field.
 func (o *OpsgenieNotificationIntegrationPatch) SetRegion(v OpsgenieRegion) {
-	o.Region.Set(&v)
+	o.Region = &v
 }
 
-// SetRegionNil sets the value for Region to be an explicit nil
-func (o *OpsgenieNotificationIntegrationPatch) SetRegionNil() {
-	o.Region.Set(nil)
-}
-
-// UnsetRegion ensures that no value is present for Region, not even an explicit nil
-func (o *OpsgenieNotificationIntegrationPatch) UnsetRegion() {
-	o.Region.Unset()
-}
-
-// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWebhookEnabled returns the WebhookEnabled field value if set, zero value otherwise.
 func (o *OpsgenieNotificationIntegrationPatch) GetWebhookEnabled() bool {
-	if o == nil || IsNil(o.WebhookEnabled.Get()) {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		var ret bool
 		return ret
 	}
-	return *o.WebhookEnabled.Get()
+	return *o.WebhookEnabled
 }
 
 // GetWebhookEnabledOk returns a tuple with the WebhookEnabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OpsgenieNotificationIntegrationPatch) GetWebhookEnabledOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WebhookEnabled) {
 		return nil, false
 	}
-	return o.WebhookEnabled.Get(), o.WebhookEnabled.IsSet()
+	return o.WebhookEnabled, true
 }
 
 // HasWebhookEnabled returns a boolean if a field has been set.
 func (o *OpsgenieNotificationIntegrationPatch) HasWebhookEnabled() bool {
-	if o != nil && o.WebhookEnabled.IsSet() {
+	if o != nil && !IsNil(o.WebhookEnabled) {
 		return true
 	}
 
 	return false
 }
 
-// SetWebhookEnabled gets a reference to the given NullableBool and assigns it to the WebhookEnabled field.
+// SetWebhookEnabled gets a reference to the given bool and assigns it to the WebhookEnabled field.
 func (o *OpsgenieNotificationIntegrationPatch) SetWebhookEnabled(v bool) {
-	o.WebhookEnabled.Set(&v)
-}
-
-// SetWebhookEnabledNil sets the value for WebhookEnabled to be an explicit nil
-func (o *OpsgenieNotificationIntegrationPatch) SetWebhookEnabledNil() {
-	o.WebhookEnabled.Set(nil)
-}
-
-// UnsetWebhookEnabled ensures that no value is present for WebhookEnabled, not even an explicit nil
-func (o *OpsgenieNotificationIntegrationPatch) UnsetWebhookEnabled() {
-	o.WebhookEnabled.Unset()
+	o.WebhookEnabled = &v
 }
 
 // GetWebhookSecretName returns the WebhookSecretName field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -318,17 +285,17 @@ func (o OpsgenieNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
 
 func (o OpsgenieNotificationIntegrationPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
 	if o.ApiKey.IsSet() {
 		toSerialize["api_key"] = o.ApiKey.Get()
 	}
-	if o.Region.IsSet() {
-		toSerialize["region"] = o.Region.Get()
+	if !IsNil(o.Region) {
+		toSerialize["region"] = o.Region
 	}
-	if o.WebhookEnabled.IsSet() {
-		toSerialize["webhook_enabled"] = o.WebhookEnabled.Get()
+	if !IsNil(o.WebhookEnabled) {
+		toSerialize["webhook_enabled"] = o.WebhookEnabled
 	}
 	if o.WebhookSecretName.IsSet() {
 		toSerialize["webhook_secret_name"] = o.WebhookSecretName.Get()

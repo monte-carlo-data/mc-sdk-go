@@ -24,9 +24,9 @@ type DatabricksSqlWarehouseCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// URL of the Databricks workspace, or its host name. Changing it requires sending the credentials' secrets again.
-	WorkspaceUrl NullableString `json:"workspace_url,omitempty"`
+	WorkspaceUrl *string `json:"workspace_url,omitempty"`
 	// ID of the Databricks SQL warehouse the connection runs on.
-	SqlWarehouseId NullableString `json:"sql_warehouse_id,omitempty"`
+	SqlWarehouseId *string `json:"sql_warehouse_id,omitempty"`
 	// ID of the Databricks workspace.
 	WorkspaceId NullableString `json:"workspace_id,omitempty"`
 	// Personal access token or service principal token. Send this, or `oauth_client_id` and `oauth_client_secret`. Stored by Monte Carlo and never returned.
@@ -85,90 +85,68 @@ func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) SetDeploymentId(v st
 	o.DeploymentId = v
 }
 
-// GetWorkspaceUrl returns the WorkspaceUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetWorkspaceUrl returns the WorkspaceUrl field value if set, zero value otherwise.
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) GetWorkspaceUrl() string {
-	if o == nil || IsNil(o.WorkspaceUrl.Get()) {
+	if o == nil || IsNil(o.WorkspaceUrl) {
 		var ret string
 		return ret
 	}
-	return *o.WorkspaceUrl.Get()
+	return *o.WorkspaceUrl
 }
 
 // GetWorkspaceUrlOk returns a tuple with the WorkspaceUrl field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) GetWorkspaceUrlOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WorkspaceUrl) {
 		return nil, false
 	}
-	return o.WorkspaceUrl.Get(), o.WorkspaceUrl.IsSet()
+	return o.WorkspaceUrl, true
 }
 
 // HasWorkspaceUrl returns a boolean if a field has been set.
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) HasWorkspaceUrl() bool {
-	if o != nil && o.WorkspaceUrl.IsSet() {
+	if o != nil && !IsNil(o.WorkspaceUrl) {
 		return true
 	}
 
 	return false
 }
 
-// SetWorkspaceUrl gets a reference to the given NullableString and assigns it to the WorkspaceUrl field.
+// SetWorkspaceUrl gets a reference to the given string and assigns it to the WorkspaceUrl field.
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) SetWorkspaceUrl(v string) {
-	o.WorkspaceUrl.Set(&v)
+	o.WorkspaceUrl = &v
 }
 
-// SetWorkspaceUrlNil sets the value for WorkspaceUrl to be an explicit nil
-func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) SetWorkspaceUrlNil() {
-	o.WorkspaceUrl.Set(nil)
-}
-
-// UnsetWorkspaceUrl ensures that no value is present for WorkspaceUrl, not even an explicit nil
-func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) UnsetWorkspaceUrl() {
-	o.WorkspaceUrl.Unset()
-}
-
-// GetSqlWarehouseId returns the SqlWarehouseId field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSqlWarehouseId returns the SqlWarehouseId field value if set, zero value otherwise.
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) GetSqlWarehouseId() string {
-	if o == nil || IsNil(o.SqlWarehouseId.Get()) {
+	if o == nil || IsNil(o.SqlWarehouseId) {
 		var ret string
 		return ret
 	}
-	return *o.SqlWarehouseId.Get()
+	return *o.SqlWarehouseId
 }
 
 // GetSqlWarehouseIdOk returns a tuple with the SqlWarehouseId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) GetSqlWarehouseIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SqlWarehouseId) {
 		return nil, false
 	}
-	return o.SqlWarehouseId.Get(), o.SqlWarehouseId.IsSet()
+	return o.SqlWarehouseId, true
 }
 
 // HasSqlWarehouseId returns a boolean if a field has been set.
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) HasSqlWarehouseId() bool {
-	if o != nil && o.SqlWarehouseId.IsSet() {
+	if o != nil && !IsNil(o.SqlWarehouseId) {
 		return true
 	}
 
 	return false
 }
 
-// SetSqlWarehouseId gets a reference to the given NullableString and assigns it to the SqlWarehouseId field.
+// SetSqlWarehouseId gets a reference to the given string and assigns it to the SqlWarehouseId field.
 func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) SetSqlWarehouseId(v string) {
-	o.SqlWarehouseId.Set(&v)
-}
-
-// SetSqlWarehouseIdNil sets the value for SqlWarehouseId to be an explicit nil
-func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) SetSqlWarehouseIdNil() {
-	o.SqlWarehouseId.Set(nil)
-}
-
-// UnsetSqlWarehouseId ensures that no value is present for SqlWarehouseId, not even an explicit nil
-func (o *DatabricksSqlWarehouseCredentialsChangeValidateIn) UnsetSqlWarehouseId() {
-	o.SqlWarehouseId.Unset()
+	o.SqlWarehouseId = &v
 }
 
 // GetWorkspaceId returns the WorkspaceId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -440,11 +418,11 @@ func (o DatabricksSqlWarehouseCredentialsChangeValidateIn) MarshalJSON() ([]byte
 func (o DatabricksSqlWarehouseCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.WorkspaceUrl.IsSet() {
-		toSerialize["workspace_url"] = o.WorkspaceUrl.Get()
+	if !IsNil(o.WorkspaceUrl) {
+		toSerialize["workspace_url"] = o.WorkspaceUrl
 	}
-	if o.SqlWarehouseId.IsSet() {
-		toSerialize["sql_warehouse_id"] = o.SqlWarehouseId.Get()
+	if !IsNil(o.SqlWarehouseId) {
+		toSerialize["sql_warehouse_id"] = o.SqlWarehouseId
 	}
 	if o.WorkspaceId.IsSet() {
 		toSerialize["workspace_id"] = o.WorkspaceId.Get()

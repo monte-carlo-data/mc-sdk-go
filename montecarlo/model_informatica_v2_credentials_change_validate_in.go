@@ -46,7 +46,7 @@ type InformaticaV2CredentialsChangeValidateIn struct {
 	// Password of `oauth_username`, for the `password` grant. Stored by Monte Carlo and never returned.
 	OauthPassword NullableString `json:"oauth_password,omitempty"`
 	// How Monte Carlo signs in. `password` takes `username` and `password`. `oauth` takes `org_id` and the `oauth_*` fields.
-	AuthMode NullableInformaticaV2AuthMode `json:"auth_mode,omitempty"`
+	AuthMode *InformaticaV2AuthMode `json:"auth_mode,omitempty"`
 }
 
 type _InformaticaV2CredentialsChangeValidateIn InformaticaV2CredentialsChangeValidateIn
@@ -566,47 +566,36 @@ func (o *InformaticaV2CredentialsChangeValidateIn) UnsetOauthPassword() {
 	o.OauthPassword.Unset()
 }
 
-// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
 func (o *InformaticaV2CredentialsChangeValidateIn) GetAuthMode() InformaticaV2AuthMode {
-	if o == nil || IsNil(o.AuthMode.Get()) {
+	if o == nil || IsNil(o.AuthMode) {
 		var ret InformaticaV2AuthMode
 		return ret
 	}
-	return *o.AuthMode.Get()
+	return *o.AuthMode
 }
 
 // GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *InformaticaV2CredentialsChangeValidateIn) GetAuthModeOk() (*InformaticaV2AuthMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthMode) {
 		return nil, false
 	}
-	return o.AuthMode.Get(), o.AuthMode.IsSet()
+	return o.AuthMode, true
 }
 
 // HasAuthMode returns a boolean if a field has been set.
 func (o *InformaticaV2CredentialsChangeValidateIn) HasAuthMode() bool {
-	if o != nil && o.AuthMode.IsSet() {
+	if o != nil && !IsNil(o.AuthMode) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthMode gets a reference to the given NullableInformaticaV2AuthMode and assigns it to the AuthMode field.
+// SetAuthMode gets a reference to the given InformaticaV2AuthMode and assigns it to the AuthMode field.
 func (o *InformaticaV2CredentialsChangeValidateIn) SetAuthMode(v InformaticaV2AuthMode) {
-	o.AuthMode.Set(&v)
-}
-
-// SetAuthModeNil sets the value for AuthMode to be an explicit nil
-func (o *InformaticaV2CredentialsChangeValidateIn) SetAuthModeNil() {
-	o.AuthMode.Set(nil)
-}
-
-// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
-func (o *InformaticaV2CredentialsChangeValidateIn) UnsetAuthMode() {
-	o.AuthMode.Unset()
+	o.AuthMode = &v
 }
 
 func (o InformaticaV2CredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
@@ -653,8 +642,8 @@ func (o InformaticaV2CredentialsChangeValidateIn) ToMap() (map[string]interface{
 	if o.OauthPassword.IsSet() {
 		toSerialize["oauth_password"] = o.OauthPassword.Get()
 	}
-	if o.AuthMode.IsSet() {
-		toSerialize["auth_mode"] = o.AuthMode.Get()
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
 	}
 	return toSerialize, nil
 }

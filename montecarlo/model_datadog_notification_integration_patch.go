@@ -20,9 +20,9 @@ var _ MappedNullable = &DatadogNotificationIntegrationPatch{}
 // DatadogNotificationIntegrationPatch Details to change on a Datadog integration. Only what you send is changed.
 type DatadogNotificationIntegrationPatch struct {
 	// The integration's name in Monte Carlo. Names need not be unique.
-	Name NullableString `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// Your Datadog site, such as `datadoghq.com`, `datadoghq.eu` or `us5.datadoghq.com`. Changing it requires sending the credentials' secrets again.
-	Site NullableString `json:"site,omitempty"`
+	Site *string `json:"site,omitempty"`
 	// A Datadog API key. Send it with `application_key` to replace the stored keys. Left out or null, the stored keys are kept. Stored by Monte Carlo and never returned.
 	ApiKey NullableString `json:"api_key,omitempty"`
 	// A Datadog application key with the `user_access_read`, `incident_write`, `teams_read` and `apm_service_catalog_read` scopes. Send it with `api_key` to replace the stored keys. Left out or null, the stored keys are kept. Stored by Monte Carlo and never returned.
@@ -50,90 +50,68 @@ func NewDatadogNotificationIntegrationPatchWithDefaults() *DatadogNotificationIn
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *DatadogNotificationIntegrationPatch) GetName() string {
-	if o == nil || IsNil(o.Name.Get()) {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.Name.Get()
+	return *o.Name
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatadogNotificationIntegrationPatch) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.Name.Get(), o.Name.IsSet()
+	return o.Name, true
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *DatadogNotificationIntegrationPatch) HasName() bool {
-	if o != nil && o.Name.IsSet() {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given NullableString and assigns it to the Name field.
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *DatadogNotificationIntegrationPatch) SetName(v string) {
-	o.Name.Set(&v)
+	o.Name = &v
 }
 
-// SetNameNil sets the value for Name to be an explicit nil
-func (o *DatadogNotificationIntegrationPatch) SetNameNil() {
-	o.Name.Set(nil)
-}
-
-// UnsetName ensures that no value is present for Name, not even an explicit nil
-func (o *DatadogNotificationIntegrationPatch) UnsetName() {
-	o.Name.Unset()
-}
-
-// GetSite returns the Site field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetSite returns the Site field value if set, zero value otherwise.
 func (o *DatadogNotificationIntegrationPatch) GetSite() string {
-	if o == nil || IsNil(o.Site.Get()) {
+	if o == nil || IsNil(o.Site) {
 		var ret string
 		return ret
 	}
-	return *o.Site.Get()
+	return *o.Site
 }
 
 // GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DatadogNotificationIntegrationPatch) GetSiteOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Site) {
 		return nil, false
 	}
-	return o.Site.Get(), o.Site.IsSet()
+	return o.Site, true
 }
 
 // HasSite returns a boolean if a field has been set.
 func (o *DatadogNotificationIntegrationPatch) HasSite() bool {
-	if o != nil && o.Site.IsSet() {
+	if o != nil && !IsNil(o.Site) {
 		return true
 	}
 
 	return false
 }
 
-// SetSite gets a reference to the given NullableString and assigns it to the Site field.
+// SetSite gets a reference to the given string and assigns it to the Site field.
 func (o *DatadogNotificationIntegrationPatch) SetSite(v string) {
-	o.Site.Set(&v)
-}
-
-// SetSiteNil sets the value for Site to be an explicit nil
-func (o *DatadogNotificationIntegrationPatch) SetSiteNil() {
-	o.Site.Set(nil)
-}
-
-// UnsetSite ensures that no value is present for Site, not even an explicit nil
-func (o *DatadogNotificationIntegrationPatch) UnsetSite() {
-	o.Site.Unset()
+	o.Site = &v
 }
 
 // GetApiKey returns the ApiKey field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -318,11 +296,11 @@ func (o DatadogNotificationIntegrationPatch) MarshalJSON() ([]byte, error) {
 
 func (o DatadogNotificationIntegrationPatch) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Name.IsSet() {
-		toSerialize["name"] = o.Name.Get()
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
-	if o.Site.IsSet() {
-		toSerialize["site"] = o.Site.Get()
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if o.ApiKey.IsSet() {
 		toSerialize["api_key"] = o.ApiKey.Get()

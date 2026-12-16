@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Host** | Pointer to **NullableString** | Hostname of the Presto or Trino coordinator. Changing it requires sending &#x60;password&#x60; again when one is stored. | [optional] 
-**Port** | Pointer to **NullableInt32** | Port the coordinator listens on. | [optional] 
-**User** | Pointer to **NullableString** | User Monte Carlo signs in as. | [optional] 
+**Host** | Pointer to **string** | Hostname of the Presto or Trino coordinator. Changing it requires sending &#x60;password&#x60; again when one is stored. | [optional] 
+**Port** | Pointer to **int32** | Port the coordinator listens on. | [optional] 
+**User** | Pointer to **string** | User Monte Carlo signs in as. | [optional] 
 **Password** | Pointer to **NullableString** | New password of &#x60;user&#x60;. | [optional] 
 **Catalog** | Pointer to **NullableString** | Catalog Monte Carlo queries. | [optional] 
 **Schema** | Pointer to **NullableString** | Schema Monte Carlo queries by default. | [optional] 
@@ -58,16 +58,6 @@ SetHost sets Host field to given value.
 
 HasHost returns a boolean if a field has been set.
 
-### SetHostNil
-
-`func (o *PrestoCredentialsPatch) SetHostNil(b bool)`
-
- SetHostNil sets the value for Host to be an explicit nil
-
-### UnsetHost
-`func (o *PrestoCredentialsPatch) UnsetHost()`
-
-UnsetHost ensures that no value is present for Host, not even an explicit nil
 ### GetPort
 
 `func (o *PrestoCredentialsPatch) GetPort() int32`
@@ -93,16 +83,6 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
-### SetPortNil
-
-`func (o *PrestoCredentialsPatch) SetPortNil(b bool)`
-
- SetPortNil sets the value for Port to be an explicit nil
-
-### UnsetPort
-`func (o *PrestoCredentialsPatch) UnsetPort()`
-
-UnsetPort ensures that no value is present for Port, not even an explicit nil
 ### GetUser
 
 `func (o *PrestoCredentialsPatch) GetUser() string`
@@ -128,16 +108,6 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
-### SetUserNil
-
-`func (o *PrestoCredentialsPatch) SetUserNil(b bool)`
-
- SetUserNil sets the value for User to be an explicit nil
-
-### UnsetUser
-`func (o *PrestoCredentialsPatch) UnsetUser()`
-
-UnsetUser ensures that no value is present for User, not even an explicit nil
 ### GetPassword
 
 `func (o *PrestoCredentialsPatch) GetPassword() string`

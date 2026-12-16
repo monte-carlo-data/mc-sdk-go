@@ -24,13 +24,13 @@ type PostgresCredentialsChangeValidateIn struct {
 	// Deployment that runs the validations. It has to be one `GET /deployments` lists, and it has to be able to reach the system the credentials are for.
 	DeploymentId string `json:"deployment_id"`
 	// Hostname of the database endpoint. Changing it requires sending the credentials' secrets again.
-	Host NullableString `json:"host,omitempty"`
+	Host *string `json:"host,omitempty"`
 	// Port the database listens on.
-	Port NullableInt32 `json:"port,omitempty"`
+	Port *int32 `json:"port,omitempty"`
 	// Database to connect to.
-	DbName NullableString `json:"db_name,omitempty"`
+	DbName *string `json:"db_name,omitempty"`
 	// Database user Monte Carlo logs in as.
-	User NullableString `json:"user,omitempty"`
+	User *string `json:"user,omitempty"`
 	// New password of the database user.
 	Password NullableString `json:"password,omitempty"`
 	// PEM text of the CA certificate the server's certificate is checked against.
@@ -46,7 +46,7 @@ type PostgresCredentialsChangeValidateIn struct {
 	// Whether `host` is an Amazon RDS Proxy endpoint.
 	RdsProxy NullableBool `json:"rds_proxy,omitempty"`
 	// How Monte Carlo signs in. `password` takes `password`. `managed_identity` is for Azure Database for PostgreSQL: it signs in as the Azure managed identity of the deployment's collection agent, which must run in Azure. It takes no secret, and an optional `identity_client_id`. `user` is then the PostgreSQL role the identity signs in as. Its `host` must end in `.postgres.database.azure.com`, `.postgres.database.usgovcloudapi.net`, `.postgres.database.chinacloudapi.cn`, and it cannot be combined with `rds_proxy` or `ssl_disabled`.
-	AuthMode NullablePostgresAuthMode `json:"auth_mode,omitempty"`
+	AuthMode *PostgresAuthMode `json:"auth_mode,omitempty"`
 	// Client ID of the user-assigned managed identity Monte Carlo signs in as, for `managed_identity`. Leave it out to sign in as the agent's system-assigned identity.
 	IdentityClientId NullableString `json:"identity_client_id,omitempty" validate:"regexp=^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"`
 }
@@ -95,176 +95,132 @@ func (o *PostgresCredentialsChangeValidateIn) SetDeploymentId(v string) {
 	o.DeploymentId = v
 }
 
-// GetHost returns the Host field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHost returns the Host field value if set, zero value otherwise.
 func (o *PostgresCredentialsChangeValidateIn) GetHost() string {
-	if o == nil || IsNil(o.Host.Get()) {
+	if o == nil || IsNil(o.Host) {
 		var ret string
 		return ret
 	}
-	return *o.Host.Get()
+	return *o.Host
 }
 
 // GetHostOk returns a tuple with the Host field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostgresCredentialsChangeValidateIn) GetHostOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Host) {
 		return nil, false
 	}
-	return o.Host.Get(), o.Host.IsSet()
+	return o.Host, true
 }
 
 // HasHost returns a boolean if a field has been set.
 func (o *PostgresCredentialsChangeValidateIn) HasHost() bool {
-	if o != nil && o.Host.IsSet() {
+	if o != nil && !IsNil(o.Host) {
 		return true
 	}
 
 	return false
 }
 
-// SetHost gets a reference to the given NullableString and assigns it to the Host field.
+// SetHost gets a reference to the given string and assigns it to the Host field.
 func (o *PostgresCredentialsChangeValidateIn) SetHost(v string) {
-	o.Host.Set(&v)
+	o.Host = &v
 }
 
-// SetHostNil sets the value for Host to be an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) SetHostNil() {
-	o.Host.Set(nil)
-}
-
-// UnsetHost ensures that no value is present for Host, not even an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) UnsetHost() {
-	o.Host.Unset()
-}
-
-// GetPort returns the Port field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetPort returns the Port field value if set, zero value otherwise.
 func (o *PostgresCredentialsChangeValidateIn) GetPort() int32 {
-	if o == nil || IsNil(o.Port.Get()) {
+	if o == nil || IsNil(o.Port) {
 		var ret int32
 		return ret
 	}
-	return *o.Port.Get()
+	return *o.Port
 }
 
 // GetPortOk returns a tuple with the Port field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostgresCredentialsChangeValidateIn) GetPortOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Port) {
 		return nil, false
 	}
-	return o.Port.Get(), o.Port.IsSet()
+	return o.Port, true
 }
 
 // HasPort returns a boolean if a field has been set.
 func (o *PostgresCredentialsChangeValidateIn) HasPort() bool {
-	if o != nil && o.Port.IsSet() {
+	if o != nil && !IsNil(o.Port) {
 		return true
 	}
 
 	return false
 }
 
-// SetPort gets a reference to the given NullableInt32 and assigns it to the Port field.
+// SetPort gets a reference to the given int32 and assigns it to the Port field.
 func (o *PostgresCredentialsChangeValidateIn) SetPort(v int32) {
-	o.Port.Set(&v)
+	o.Port = &v
 }
 
-// SetPortNil sets the value for Port to be an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) SetPortNil() {
-	o.Port.Set(nil)
-}
-
-// UnsetPort ensures that no value is present for Port, not even an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) UnsetPort() {
-	o.Port.Unset()
-}
-
-// GetDbName returns the DbName field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetDbName returns the DbName field value if set, zero value otherwise.
 func (o *PostgresCredentialsChangeValidateIn) GetDbName() string {
-	if o == nil || IsNil(o.DbName.Get()) {
+	if o == nil || IsNil(o.DbName) {
 		var ret string
 		return ret
 	}
-	return *o.DbName.Get()
+	return *o.DbName
 }
 
 // GetDbNameOk returns a tuple with the DbName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostgresCredentialsChangeValidateIn) GetDbNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.DbName) {
 		return nil, false
 	}
-	return o.DbName.Get(), o.DbName.IsSet()
+	return o.DbName, true
 }
 
 // HasDbName returns a boolean if a field has been set.
 func (o *PostgresCredentialsChangeValidateIn) HasDbName() bool {
-	if o != nil && o.DbName.IsSet() {
+	if o != nil && !IsNil(o.DbName) {
 		return true
 	}
 
 	return false
 }
 
-// SetDbName gets a reference to the given NullableString and assigns it to the DbName field.
+// SetDbName gets a reference to the given string and assigns it to the DbName field.
 func (o *PostgresCredentialsChangeValidateIn) SetDbName(v string) {
-	o.DbName.Set(&v)
+	o.DbName = &v
 }
 
-// SetDbNameNil sets the value for DbName to be an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) SetDbNameNil() {
-	o.DbName.Set(nil)
-}
-
-// UnsetDbName ensures that no value is present for DbName, not even an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) UnsetDbName() {
-	o.DbName.Unset()
-}
-
-// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUser returns the User field value if set, zero value otherwise.
 func (o *PostgresCredentialsChangeValidateIn) GetUser() string {
-	if o == nil || IsNil(o.User.Get()) {
+	if o == nil || IsNil(o.User) {
 		var ret string
 		return ret
 	}
-	return *o.User.Get()
+	return *o.User
 }
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostgresCredentialsChangeValidateIn) GetUserOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.User) {
 		return nil, false
 	}
-	return o.User.Get(), o.User.IsSet()
+	return o.User, true
 }
 
 // HasUser returns a boolean if a field has been set.
 func (o *PostgresCredentialsChangeValidateIn) HasUser() bool {
-	if o != nil && o.User.IsSet() {
+	if o != nil && !IsNil(o.User) {
 		return true
 	}
 
 	return false
 }
 
-// SetUser gets a reference to the given NullableString and assigns it to the User field.
+// SetUser gets a reference to the given string and assigns it to the User field.
 func (o *PostgresCredentialsChangeValidateIn) SetUser(v string) {
-	o.User.Set(&v)
-}
-
-// SetUserNil sets the value for User to be an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) SetUserNil() {
-	o.User.Set(nil)
-}
-
-// UnsetUser ensures that no value is present for User, not even an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) UnsetUser() {
-	o.User.Unset()
+	o.User = &v
 }
 
 // GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -568,47 +524,36 @@ func (o *PostgresCredentialsChangeValidateIn) UnsetRdsProxy() {
 	o.RdsProxy.Unset()
 }
 
-// GetAuthMode returns the AuthMode field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetAuthMode returns the AuthMode field value if set, zero value otherwise.
 func (o *PostgresCredentialsChangeValidateIn) GetAuthMode() PostgresAuthMode {
-	if o == nil || IsNil(o.AuthMode.Get()) {
+	if o == nil || IsNil(o.AuthMode) {
 		var ret PostgresAuthMode
 		return ret
 	}
-	return *o.AuthMode.Get()
+	return *o.AuthMode
 }
 
 // GetAuthModeOk returns a tuple with the AuthMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PostgresCredentialsChangeValidateIn) GetAuthModeOk() (*PostgresAuthMode, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AuthMode) {
 		return nil, false
 	}
-	return o.AuthMode.Get(), o.AuthMode.IsSet()
+	return o.AuthMode, true
 }
 
 // HasAuthMode returns a boolean if a field has been set.
 func (o *PostgresCredentialsChangeValidateIn) HasAuthMode() bool {
-	if o != nil && o.AuthMode.IsSet() {
+	if o != nil && !IsNil(o.AuthMode) {
 		return true
 	}
 
 	return false
 }
 
-// SetAuthMode gets a reference to the given NullablePostgresAuthMode and assigns it to the AuthMode field.
+// SetAuthMode gets a reference to the given PostgresAuthMode and assigns it to the AuthMode field.
 func (o *PostgresCredentialsChangeValidateIn) SetAuthMode(v PostgresAuthMode) {
-	o.AuthMode.Set(&v)
-}
-
-// SetAuthModeNil sets the value for AuthMode to be an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) SetAuthModeNil() {
-	o.AuthMode.Set(nil)
-}
-
-// UnsetAuthMode ensures that no value is present for AuthMode, not even an explicit nil
-func (o *PostgresCredentialsChangeValidateIn) UnsetAuthMode() {
-	o.AuthMode.Unset()
+	o.AuthMode = &v
 }
 
 // GetIdentityClientId returns the IdentityClientId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -665,17 +610,17 @@ func (o PostgresCredentialsChangeValidateIn) MarshalJSON() ([]byte, error) {
 func (o PostgresCredentialsChangeValidateIn) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["deployment_id"] = o.DeploymentId
-	if o.Host.IsSet() {
-		toSerialize["host"] = o.Host.Get()
+	if !IsNil(o.Host) {
+		toSerialize["host"] = o.Host
 	}
-	if o.Port.IsSet() {
-		toSerialize["port"] = o.Port.Get()
+	if !IsNil(o.Port) {
+		toSerialize["port"] = o.Port
 	}
-	if o.DbName.IsSet() {
-		toSerialize["db_name"] = o.DbName.Get()
+	if !IsNil(o.DbName) {
+		toSerialize["db_name"] = o.DbName
 	}
-	if o.User.IsSet() {
-		toSerialize["user"] = o.User.Get()
+	if !IsNil(o.User) {
+		toSerialize["user"] = o.User
 	}
 	if o.Password.IsSet() {
 		toSerialize["password"] = o.Password.Get()
@@ -698,8 +643,8 @@ func (o PostgresCredentialsChangeValidateIn) ToMap() (map[string]interface{}, er
 	if o.RdsProxy.IsSet() {
 		toSerialize["rds_proxy"] = o.RdsProxy.Get()
 	}
-	if o.AuthMode.IsSet() {
-		toSerialize["auth_mode"] = o.AuthMode.Get()
+	if !IsNil(o.AuthMode) {
+		toSerialize["auth_mode"] = o.AuthMode
 	}
 	if o.IdentityClientId.IsSet() {
 		toSerialize["identity_client_id"] = o.IdentityClientId.Get()

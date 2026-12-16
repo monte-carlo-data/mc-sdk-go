@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssumableRole** | Pointer to **NullableString** | ARN of the IAM role in your AWS account that the deployment assumes. | [optional] 
+**AssumableRole** | Pointer to **string** | ARN of the IAM role in your AWS account that the deployment assumes. | [optional] 
 **ExternalId** | Pointer to **NullableString** | External id your role&#39;s trust policy requires, if it requires one. It is not the deployment&#39;s &#x60;aws_external_id&#x60;. | [optional] 
-**Bucket** | Pointer to **NullableString** | S3 bucket Monte Carlo reads from. | [optional] 
-**Prefix** | Pointer to **NullableString** | Key prefix of the EMR log root, such as &#x60;emr/prod&#x60;. Leave out the bucket, a leading &#x60;/&#x60; and any &#x60;s3://&#x60; scheme. Send an empty string when the cluster&#39;s EMR log URI is the bucket root. Monte Carlo reads each cluster&#39;s Hive logs under &#x60;&lt;prefix&gt;/&lt;cluster-id&gt;/node/&lt;instance-id&gt;/applications/hive/&#x60;. | [optional] 
+**Bucket** | Pointer to **string** | S3 bucket Monte Carlo reads from. | [optional] 
+**Prefix** | Pointer to **string** | Key prefix of the EMR log root, such as &#x60;emr/prod&#x60;. Leave out the bucket, a leading &#x60;/&#x60; and any &#x60;s3://&#x60; scheme. Send an empty string when the cluster&#39;s EMR log URI is the bucket root. Monte Carlo reads each cluster&#39;s Hive logs under &#x60;&lt;prefix&gt;/&lt;cluster-id&gt;/node/&lt;instance-id&gt;/applications/hive/&#x60;. | [optional] 
 
 ## Methods
 
@@ -53,16 +53,6 @@ SetAssumableRole sets AssumableRole field to given value.
 
 HasAssumableRole returns a boolean if a field has been set.
 
-### SetAssumableRoleNil
-
-`func (o *HiveS3CredentialsPatch) SetAssumableRoleNil(b bool)`
-
- SetAssumableRoleNil sets the value for AssumableRole to be an explicit nil
-
-### UnsetAssumableRole
-`func (o *HiveS3CredentialsPatch) UnsetAssumableRole()`
-
-UnsetAssumableRole ensures that no value is present for AssumableRole, not even an explicit nil
 ### GetExternalId
 
 `func (o *HiveS3CredentialsPatch) GetExternalId() string`
@@ -123,16 +113,6 @@ SetBucket sets Bucket field to given value.
 
 HasBucket returns a boolean if a field has been set.
 
-### SetBucketNil
-
-`func (o *HiveS3CredentialsPatch) SetBucketNil(b bool)`
-
- SetBucketNil sets the value for Bucket to be an explicit nil
-
-### UnsetBucket
-`func (o *HiveS3CredentialsPatch) UnsetBucket()`
-
-UnsetBucket ensures that no value is present for Bucket, not even an explicit nil
 ### GetPrefix
 
 `func (o *HiveS3CredentialsPatch) GetPrefix() string`
@@ -158,16 +138,6 @@ SetPrefix sets Prefix field to given value.
 
 HasPrefix returns a boolean if a field has been set.
 
-### SetPrefixNil
-
-`func (o *HiveS3CredentialsPatch) SetPrefixNil(b bool)`
-
- SetPrefixNil sets the value for Prefix to be an explicit nil
-
-### UnsetPrefix
-`func (o *HiveS3CredentialsPatch) UnsetPrefix()`
-
-UnsetPrefix ensures that no value is present for Prefix, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
