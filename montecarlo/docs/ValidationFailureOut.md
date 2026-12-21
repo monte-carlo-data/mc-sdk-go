@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **FriendlyMessage** | **NullableString** | What went wrong, in terms a reader can act on. Null when none was given. | 
 **Resolution** | **NullableString** | What to change to fix it. Null when there is no specific step to suggest. | 
 **Cause** | **NullableString** | The underlying error the check ran into, as the system reported it. Values that look like passwords or tokens are masked, and long text is shortened. Null when none was reported. | 
-**StackTrace** | **NullableString** | The call stack the system reported with the error, ending at the most recent call. Values that look like passwords or tokens are masked, and a long trace keeps only its end. Null when none was reported. | 
+**StackTrace** | **NullableString** | Always null. Kept for compatibility. Read &#x60;cause&#x60; instead. | 
 
 ## Methods
 
