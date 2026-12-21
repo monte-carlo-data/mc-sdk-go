@@ -26,7 +26,7 @@ type ValidationFailureOut struct {
 	Resolution NullableString `json:"resolution"`
 	// The underlying error the check ran into, as the system reported it. Values that look like passwords or tokens are masked, and long text is shortened. Null when none was reported.
 	Cause NullableString `json:"cause"`
-	// The call stack the system reported with the error, ending at the most recent call. Values that look like passwords or tokens are masked, and a long trace keeps only its end. Null when none was reported.
+	// Always null. Kept for compatibility. Read `cause` instead.
 	StackTrace           NullableString `json:"stack_trace"`
 	AdditionalProperties map[string]interface{}
 }
